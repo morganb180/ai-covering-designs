@@ -1,0 +1,2 @@
+design c66_18_2/witness18_doubled.txt: v=66 k=18 b=18 r0=4 s0=3 low points=6
+  10 blocks through low points: all facts hold, all A values [2, 6] allowed by DP  -> OK

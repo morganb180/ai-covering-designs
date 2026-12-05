@@ -1,0 +1,2 @@
+design c69_19_2/witness18_perona.txt: v=69 k=19 b=18 r0=4 s0=4 low points=4
+  7 blocks through low points: all facts hold, all A values [2, 4] allowed by DP  -> OK

@@ -28,3 +28,9 @@ Reference: https://www.coveringrepository.com/
 The original third-party construction and checker are not redistributed here pending license review. The search source and full research logs are not yet included.
 
 This repository's own files are released under the MIT License. The 302-block design was found by local search starting from the de Heer–Muir 303-block covering in the La Jolla Covering Repository (CC-BY-4.0); that source design is not redistributed here.
+
+## Candidate pair-covering exact values
+
+[pair-covering-exact-values/](pair-covering-exact-values/) records thirteen candidate new exact values: C(73,17,2)=23, C(36,10,2)=18, C(46,13,2)=17, C(52,14,2)=19, C(56,15,2)=19, C(66,18,2)=18, C(69,19,2)=18, C(80,22,2)=18, C(67,18,2)=19, C(70,15,2)=28, C(73,13,2)=39, C(62,17,2)=18, and C(65,14,2)=28.
+
+These are candidate new exact values; no prior proof found in the sources listed in [NOVELTY.md](pair-covering-exact-values/NOVELTY.md); not peer reviewed; not submitted. The method is a generalization of Thomas Ball's degree-counting argument for C(41,9,2). Cases already settled by Adam Brink (Zenodo 10.5281/zenodo.24484544), Thomas Ball (Zenodo 10.5281/zenodo.24697581), or Zhiyu Xiong (Zenodo 10.5281/zenodo.24550537) are not claimed. Todorov, Combinatorica 9 (1989), could not be read in full; nothing found suggests it covers these cases, but that cannot be fully excluded without the full text. Upper-bound sources, which designs were re-verified here, and reproduction steps are in the folder [README](pair-covering-exact-values/README.md). The pure-Python checks are `bash pair-covering-exact-values/run_all_checks.sh`.

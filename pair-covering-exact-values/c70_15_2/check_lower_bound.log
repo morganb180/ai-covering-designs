@@ -1,0 +1,15 @@
+C(70,15,2), b=27: r0=5 s0=1 E=55; >= 15 low points
+  A= 4 low/11 non-low: possible e = [18, 19, 20]..55
+  A= 5 low/10 non-low: possible e = []
+  A= 6 low/ 9 non-low: possible e = []
+  A= 7 low/ 8 non-low: possible e = []
+  A= 8 low/ 7 non-low: possible e = []
+  A= 9 low/ 6 non-low: possible e = []
+  A=10 low/ 5 non-low: possible e = []
+  A=11 low/ 4 non-low: possible e = []
+  A=12 low/ 3 non-low: possible e = []
+  A=13 low/ 2 non-low: possible e = []
+  A=14 low/ 1 non-low: possible e = []
+  A=15 low/ 0 non-low: possible e = []
+  surviving L: []
+RESULT: IMPOSSIBLE => C(70,15,2) >= 28

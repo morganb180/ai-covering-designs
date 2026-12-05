@@ -1,0 +1,2 @@
+design c80_22_2/witness18_ljcr.txt: v=80 k=22 b=18 r0=4 s0=5 low points=4
+  6 blocks through low points: all facts hold, all A values [2, 4] allowed by DP  -> OK

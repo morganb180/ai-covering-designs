@@ -1,0 +1,16 @@
+name: Pair covering lower-bound checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pure-python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run check_lower_bound.py for every case
+        run: bash pair-covering-exact-values/run_all_checks.sh

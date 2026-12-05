@@ -1,0 +1,11 @@
+Step 1: min degree r0=5, low-point excess s0=8, total degree excess E=9, so >= 64 low points, <= 9 non-low points
+Step 2 (local lemma): a block through a low point cannot contain A low points for A>=14
+  A=12 low, h=5 non-low: min sum a(a+c) = 144, limit 144 -> possible
+  A=13 low, h=4 non-low: min sum a(a+c) = 164, limit 156 -> IMPOSSIBLE
+  A=14 low, h=3 non-low: min sum a(a+c) = 182, limit 168 -> IMPOSSIBLE
+  A=15 low, h=2 non-low: min sum a(a+c) = 198, limit 180 -> IMPOSSIBLE
+  A=16 low, h=1 non-low: min sum a(a+c) = 211, limit 192 -> IMPOSSIBLE
+  A=17 low, h=0 non-low: min sum a(a+c) = 224, limit 204 -> IMPOSSIBLE
+  => every block through a low point has >= 5 non-low points
+Step 3: a low point's 5 blocks need >= 25 non-low slots; at most 9 non-low points + 8 repeated slots = 17
+RESULT: contradiction => C(73,17,2) >= 23; with the 23-block design (Franco Atzeni), C(73,17,2) = 23

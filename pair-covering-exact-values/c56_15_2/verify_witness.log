@@ -1,0 +1,2 @@
+design c56_15_2/witness19_from_57_15.txt: v=56 k=15 b=19 r0=4 s0=1 low points=0
+  0 blocks through low points: all facts hold, all A values [] allowed by DP  -> OK
