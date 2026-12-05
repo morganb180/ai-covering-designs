@@ -42,10 +42,10 @@ Real record designs were also checked against the lemma's ingredients (tool/veri
 | C(56,12,2) | 28 | Thomas Ball, Zenodo 10.5281/zenodo.24697581 (30 Nov 2026) |
 | C(41,11,2), C(45,12,2), C(77,20,2) | 19, 19, 20 | Zhiyu Xiong, Zenodo 10.5281/zenodo.24550537 (26 Nov 2026), Remark 2.1 (q-cut bound) |
 
-## Dropped (checks disagree, so not claimed)
-| case | reason |
-|---|---|
-| C(58,16,2) b=17, C(48,13,2) b=18, C(76,21,2) b=17 | CP rules it out, but the weaker MILP model does not. Not counted. |
+## Disagreement cases RESOLVED (round 2) - supplementary, not in the thirteen
+| case | upper bound U (LJCR 1.2.1 designs, verified: supplementary/) | finding |
+|---|---|---|
+| C(58,16,2) b=17, C(48,13,2) b=18, C(76,21,2) b=17 | 18, 19, 18 | CP-SAT uses a per-point local model (F4); MILP and DP use pooled (F2),(F3). F4 is sound and strictly stronger (ablation: only the pooled budget over the non-low points matters; e_min(A=6)=15 per-point vs 12 pooled for (58,16)). HiGHS re-solve of the per-point model (tool/perpoint_milp.py, case_perpoint_milp.py) agrees with CP-SAT: all three ruled out. DP (pooled) leaves L = 19-21, 7-9, 24-25. So the per-point model gives C(58,16,2)=18, C(48,13,2)=19, C(76,21,2)=18, but there is no third independent (solver-free) implementation of F4, so they are NOT added to the thirteen. |
 
 ## Pending
 - C(91,25,2) b=17 and C(81,21,2) b=19: CP and MILP agree, DP still running (tool/sa_*.log). Upper bound for (81,21) rebuilt and verified (three copies of (27,7,2)), in c81_21_2/.

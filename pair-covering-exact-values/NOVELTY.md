@@ -80,3 +80,7 @@ Bryant, Buchanan, Horsley, Maenhaut, Scharaschkin, Combinatorica 31(5) 507-528:
 - 'Well-known' C>=L+1 if (v-1)=0 mod (k-1) and v(v-1)=1 mod k: fails for (73,13) (=4 mod 13) and (81,21) (=12 mod 21).
 VERDICT: neither paper proves any of our 13 lower bounds (nor (91,25), (81,21)). Weaker bounds: (56,15)>=16 (BBHMS), (73,13)>=38 and (81,21)>=19 (Todorov 3.1(A)). Nothing beyond Schoenheim for the other 12. No claim downgraded.
 The earlier 'Todorov unresolved' caveat is closed for these papers. Still unread: Todorov's 1985/1984 papers, Mills' survey.
+
+
+## Round 2 additions (5 Dec 2026, evening): free literature review of the remaining sources
+See LITERATURE.md. Mills 1979 (blocks < 14 / n <= 3k for t=2), Todorov 1981 (finite planes), 1984 (GF(p) construction, values p^2+p+1), 1985 JCTA and 13-block papers (m <= 13), Todorov's 1986 table (n <= 30): reviews and citations only; all lie outside our parameters (>= 17 blocks, v >= 36, v/k > 3, values not of the form q^2+q+1). Full texts not obtained. Claim kept qualified: 'to our knowledge, no prior proof'.

@@ -18,4 +18,8 @@ python3 $V c73_13_2/witness39_ljcr121.txt 73 13 39
 python3 $V c73_17_2/witness23_atzeni.txt 73 17 23
 python3 $V c80_22_2/witness18_ljcr.txt 80 22 18
 python3 $V c81_21_2/witness20_tripled.txt 81 21 20
+# supplementary candidates (not among the thirteen): LJCR 1.2.1 designs
+python3 $V supplementary/witness19_c48_13_ljcr121.txt 48 13 19
+python3 $V supplementary/witness18_c58_16_ljcr121.txt 58 16 18
+python3 $V supplementary/witness18_c76_21_ljcr121.txt 76 21 18
 echo "all witnesses OK"

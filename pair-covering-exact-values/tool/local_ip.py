@@ -22,7 +22,7 @@ def params(v,k,b):
     Stot=(k-1)*b*k - v*(v-1)
     return r0,s0,E,Stot
 
-def local_feasible(v,k,b,l,e,timeout=10.0):
+def local_feasible(v,k,b,l,e,timeout=10.0,use_cross_upper=True,per_point=True):
     """Is there a block B0 = {x (low)} + l low + (k-1-l) non-low points with total extra degree e?"""
     r0,s0,E,Stot=params(v,k,b)
     h=k-1-l
@@ -53,7 +53,7 @@ def local_feasible(v,k,b,l,e,timeout=10.0):
     # outside-point aggregate bound
     cross=sum(c[n]*n*(k-n) for n in range(1,k+1))
     SB0=sum(sy)
-    m.Add(cross <= k*(v-k) + Stot - SB0)
+    if use_cross_upper: m.Add(cross <= k*(v-k) + Stot - SB0)
     # and cross must be >= k(v-k) (each pair B0 x outside covered)  -- implied but add
     m.Add(cross >= k*(v-k))
     sol=cp_model.CpSolver(); sol.parameters.max_time_in_seconds=timeout; sol.parameters.num_workers=8

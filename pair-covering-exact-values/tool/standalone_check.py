@@ -12,7 +12,7 @@ import sys
 def main(v,k,b,verbose=True):
     r0=-(-(v-1)//(k-1)); s0=r0*(k-1)-(v-1); E=b*k-v*r0
     if verbose: print(f"C({v},{k},2), b={b}: r0={r0} s0={s0} E={E}; >= {v-E} low points")
-    assert E>=0 and v-E>=1
+    assert 2<=k<=v and 0<=E<v   # domain of the method (paper, Section 2)
     NB=b-1; feas={}
     for A in range(1,k+1):
         h=k-A; SA=(r0-1)*A

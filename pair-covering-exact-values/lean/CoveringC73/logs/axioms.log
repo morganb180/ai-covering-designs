@@ -1,0 +1,24 @@
+2026-12-05T17:09:05+02:00
+$ lake env lean Axioms.lean
+coveringNumber_73_17_2 : coveringNumber 73 17 2 = 23
+isLeast_73_17_2 : IsLeast {b | Covers 73 17 2 b} 23
+Lower.no_family : ∀ (B : Fin 22 → Finset (Fin 73)),
+  (∀ (i : Fin 22), (B i).card = 17) → (∀ (x y : Fin 73), x ≠ y → ∃ i, x ∈ B i ∧ y ∈ B i) → False
+'CoveringC73.coveringNumber_73_17_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_73_17_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.not_covers_73_17_2_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Lower.no_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Lower.local_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Lower.card_NL_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Lower.deg_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Lower.sum_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Lower.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_73_17_2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.witness_covers_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.witness_isCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.covers_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Covers.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isCovering_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.lt_coveringNumber_of_not_covers' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+$ time lake env leanchecker CoveringC73.Defs
+
+real	0m11.479s
+user	0m1.685s
+sys	0m3.192s
+exit=0
+$ time lake env leanchecker CoveringC73.Upper
+
+real	0m39.339s
+user	0m16.760s
+sys	0m4.902s
+exit=0
+$ time lake env leanchecker CoveringC73.Lower
+
+real	0m7.794s
+user	0m1.795s
+sys	0m3.493s
+exit=0
+$ time lake env leanchecker CoveringC73.Main
+
+real	0m7.146s
+user	0m1.604s
+sys	0m3.208s
+exit=0

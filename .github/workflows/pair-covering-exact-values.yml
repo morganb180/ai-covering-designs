@@ -1,4 +1,4 @@
-name: Pair covering lower-bound checks
+name: Pair covering checks
 
 on:
   push:
@@ -12,5 +12,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run lower-bound checks and witness verification
+      - name: Quick archive verification
+        run: bash pair-covering-exact-values/verify_all.sh --quick
+      - name: All thirteen solver-free lower-bound checks
         run: bash pair-covering-exact-values/run_all_checks.sh
+  lean-covering-c73:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the C(73,17,2) proof
+        working-directory: pair-covering-exact-values/lean/CoveringC73
+        run: |
+          lake exe cache get
+          lake build
