@@ -1,0 +1,14 @@
+import CoveringC73.Cases.C73_17
+import CoveringC73.Cases.C36_10
+import CoveringC73.Cases.C46_13
+import CoveringC73.Cases.C52_14
+import CoveringC73.Cases.C56_15
+import CoveringC73.Cases.C66_18
+import CoveringC73.Cases.C69_19
+import CoveringC73.Cases.C80_22
+import CoveringC73.Cases.C67_18
+import CoveringC73.Cases.C70_15
+import CoveringC73.Cases.C73_13
+import CoveringC73.Cases.C62_17
+import CoveringC73.Cases.C65_14
+import CoveringC73.Cases.C48_13

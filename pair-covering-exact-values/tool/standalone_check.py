@@ -9,7 +9,9 @@ Third, independent implementation (exhaustive DP + exhaustive knapsack). Uses on
  F3 the r0 blocks through a low point hold v-1+s0 slots covering all v-1 other points.
 """
 import sys
-def main(v,k,b,verbose=True):
+def main(v,k,b,verbose=True,exclude=()):
+    # exclude: iterable of (A,e) cells proved infeasible by an external argument (e.g. perpoint_dp.py); default none
+    exclude=set(exclude)
     r0=-(-(v-1)//(k-1)); s0=r0*(k-1)-(v-1); E=b*k-v*r0
     if verbose: print(f"C({v},{k},2), b={b}: r0={r0} s0={s0} E={E}; >= {v-E} low points")
     assert 2<=k<=v and 0<=E<v   # domain of the method (paper, Section 2)
@@ -34,6 +36,10 @@ def main(v,k,b,verbose=True):
             best=nb
         es=[0] if h==0 else range(h,E+1)
         feas[A]=[e for e in es if any(p<=s0*A and q<=k*s0+(k-1)*e for (p,q) in best.get((SA,(r0-1)*h+e),()))]
+        for (A_,e_) in exclude:
+            if A_==A:
+                assert e_ in feas[A], f'excluded cell {(A_,e_)} was not DP-feasible'
+                feas[A]=[e for e in feas[A] if e!=e_]
         if verbose and feas[A]!=list(es): print(f"  A={A:2d} low/{h:2d} non-low: possible e = {feas[A] if len(feas[A])<12 else str(feas[A][:3])+'..'+str(feas[A][-1])}")
     surv=[]
     for L in range(v-E,v+1):

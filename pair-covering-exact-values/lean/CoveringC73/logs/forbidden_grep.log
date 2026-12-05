@@ -1,22 +1,4 @@
-$ grep -rnE "sorry|admit|axiom|native_decide|ofReduceBool|implemented_by|extern|unsafe|opaque" --include=*.lean CoveringC73 CoveringC73.lean Axioms.lean
+$ grep -rnwE "sorry|admit|native_decide|axiom|implemented_by|extern|unsafe|opaque|ofReduceBool" --include=*.lean CoveringC73 CoveringC73.lean Axioms.lean
 CoveringC73/Upper.lean:10:`decide +kernel`: the Lean kernel itself evaluates the decision procedure. No `native_decide`, no compiled code
 CoveringC73/Upper.lean:11:and no `Lean.ofReduceBool` axiom are involved.
-Axioms.lean:8:#print axioms coveringNumber_73_17_2
-Axioms.lean:9:#print axioms isLeast_73_17_2
-Axioms.lean:10:#print axioms not_covers_73_17_2_22
-Axioms.lean:11:#print axioms Lower.no_family
-Axioms.lean:12:#print axioms Lower.local_lemma
-Axioms.lean:13:#print axioms Lower.card_NL_le
-Axioms.lean:14:#print axioms Lower.deg_ge
-Axioms.lean:15:#print axioms Lower.sum_deg
-Axioms.lean:16:#print axioms Lower.star
-Axioms.lean:17:#print axioms coveringNumber_73_17_2_le
-Axioms.lean:18:#print axioms witness_card
-Axioms.lean:19:#print axioms witness_covers_pairs
-Axioms.lean:20:#print axioms witness_isCovering
-Axioms.lean:21:#print axioms covers_exists
-Axioms.lean:22:#print axioms coveringNumber_spec
-Axioms.lean:23:#print axioms Covers.mono
-Axioms.lean:24:#print axioms isCovering_two_iff
-Axioms.lean:25:#print axioms lt_coveringNumber_of_not_covers
-(only matches above are prose in docstrings / #print axioms commands)
+(end of matches)

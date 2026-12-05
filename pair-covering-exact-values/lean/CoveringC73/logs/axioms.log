@@ -1,24 +1,115 @@
-2026-12-05T17:09:05+02:00
 $ lake env lean Axioms.lean
 coveringNumber_73_17_2 : coveringNumber 73 17 2 = 23
 isLeast_73_17_2 : IsLeast {b | Covers 73 17 2 b} 23
-Lower.no_family : ∀ (B : Fin 22 → Finset (Fin 73)),
-  (∀ (i : Fin 22), (B i).card = 17) → (∀ (x y : Fin 73), x ≠ y → ∃ i, x ∈ B i ∧ y ∈ B i) → False
 'CoveringC73.coveringNumber_73_17_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoveringC73.isLeast_73_17_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.not_covers_73_17_2_22' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.Lower.no_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.Lower.local_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.Lower.card_NL_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.Lower.deg_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.Lower.sum_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.Lower.star' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.coveringNumber_73_17_2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.witness_covers_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.witness_isCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+@not_covers_of_caseOK : ∀ {v k b r0 : ℕ} {al : List (ℕ × ℕ × ℕ)} {certs : List Cert},
+  caseOK v k b r0 al certs = true → ¬Covers v k 2 b
+@local_lemma : ∀ {v k b : ℕ} (B : Fin b → Finset (Fin v)),
+  (∀ (i : Fin b), (B i).card = k) →
+    (∀ (x y : Fin v), x ≠ y → ∃ i, x ∈ B i ∧ y ∈ B i) →
+      ∀ {r0 : ℕ},
+        (k - 1) * (r0 - 1) + 1 < v →
+          k ≤ v → ∀ (i0 : Fin b), LocalFeasible b k v r0 (lowIn B r0 i0).card (highIn B r0 i0).card (excessIn B r0 i0)
+@accounting : ∀ {v k b : ℕ} (B : Fin b → Finset (Fin v)),
+  (∀ (i : Fin b), (B i).card = k) →
+    (∀ (x y : Fin v), x ≠ y → ∃ i, x ∈ B i ∧ y ∈ B i) →
+      ∀ {r0 : ℕ},
+        1 ≤ k →
+          (k - 1) * (r0 - 1) + 1 < v →
+            ∀ x ∉ NL B r0,
+              1 ≤ ∑ z, eps B r0 z →
+                (thru B x).card = r0 ∧
+                  (∀ i ∈ thru B x, 1 ≤ (lowIn B r0 i).card) ∧
+                    1 ≤ (NL B r0).card ∧
+                      v ≤ ∑ i ∈ thru B x, ((lowIn B r0 i).card - 1) + (NL B r0).card + 1 ∧
+                        ∑ i ∈ thru B x, ((lowIn B r0 i).card - 1) + dupH B r0 x + (NL B r0).card = (k - 1) * r0 ∧
+                          ∑ z, eps B r0 z + dupH B r0 x ≤ ∑ i ∈ thru B x, excessIn B r0 i ∧
+                            ∑ i ∈ thru B x, excessIn B r0 i ≤
+                              ∑ z, eps B r0 z + dupH B r0 x * (∑ z, eps B r0 z + 1 - (NL B r0).card)
+@cert_sound : ∀ {v k b r0 e : ℕ} (C : Cert),
+  Cert.boxOK k C = true → Cert.marginOK v k b r0 C e = true → ¬LocalFeasible b k v r0 C.A (k - C.A) e
+@dp_sound : ∀ {ι : Type u_1} [DecidableEq ι] (al : List (ℕ × ℕ × ℕ)) (T : Finset ι) (P : ι → ℕ × ℕ × ℕ),
+  (∀ i ∈ T, P i ∈ al) →
+    mnE al T.card (∑ i ∈ T, ((P i).1 - 1)) ≤ ∑ i ∈ T, (P i).2.1 ∧
+      ∑ i ∈ T, (P i).2.2 ≤ mxE al T.card (∑ i ∈ T, ((P i).1 - 1))
+@pairCheck_sound : ∀ {L : List (List ℕ)} {v b : ℕ},
+  L.length = b → pairCheck L v = true → ∀ (x y : Fin v), x ≠ y → ∃ i, x ∈ blk v L ↑i ∧ y ∈ blk v L ↑i
+'CoveringC73.Gen.not_covers_of_caseOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.local_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.dp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.mnRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.mxRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.deg_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.sum_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.card_NL_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.exists_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.wstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.pairCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoveringC73.covers_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.coveringNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoveringC73.Covers.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoveringC73.isCovering_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoveringC73.lt_coveringNumber_of_not_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+coveringNumber_73_17_2_eq_gen : coveringNumber 73 17 2 = 23
+isLeast_73_17_2_gen : IsLeast {b | Covers 73 17 2 b} 23
+coveringNumber_36_10_2_eq : coveringNumber 36 10 2 = 18
+isLeast_36_10_2 : IsLeast {b | Covers 36 10 2 b} 18
+coveringNumber_46_13_2_eq : coveringNumber 46 13 2 = 17
+isLeast_46_13_2 : IsLeast {b | Covers 46 13 2 b} 17
+coveringNumber_52_14_2_eq : coveringNumber 52 14 2 = 19
+isLeast_52_14_2 : IsLeast {b | Covers 52 14 2 b} 19
+coveringNumber_56_15_2_eq : coveringNumber 56 15 2 = 19
+isLeast_56_15_2 : IsLeast {b | Covers 56 15 2 b} 19
+coveringNumber_66_18_2_eq : coveringNumber 66 18 2 = 18
+isLeast_66_18_2 : IsLeast {b | Covers 66 18 2 b} 18
+coveringNumber_69_19_2_eq : coveringNumber 69 19 2 = 18
+isLeast_69_19_2 : IsLeast {b | Covers 69 19 2 b} 18
+coveringNumber_80_22_2_eq : coveringNumber 80 22 2 = 18
+isLeast_80_22_2 : IsLeast {b | Covers 80 22 2 b} 18
+coveringNumber_67_18_2_eq : coveringNumber 67 18 2 = 19
+isLeast_67_18_2 : IsLeast {b | Covers 67 18 2 b} 19
+coveringNumber_70_15_2_eq : coveringNumber 70 15 2 = 28
+isLeast_70_15_2 : IsLeast {b | Covers 70 15 2 b} 28
+coveringNumber_73_13_2_eq : coveringNumber 73 13 2 = 39
+isLeast_73_13_2 : IsLeast {b | Covers 73 13 2 b} 39
+coveringNumber_62_17_2_eq : coveringNumber 62 17 2 = 18
+isLeast_62_17_2 : IsLeast {b | Covers 62 17 2 b} 18
+coveringNumber_65_14_2_eq : coveringNumber 65 14 2 = 28
+isLeast_65_14_2 : IsLeast {b | Covers 65 14 2 b} 28
+coveringNumber_48_13_2_eq : coveringNumber 48 13 2 = 19
+isLeast_48_13_2 : IsLeast {b | Covers 48 13 2 b} 19
+'CoveringC73.coveringNumber_73_17_2_eq_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_73_17_2_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_36_10_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_36_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_46_13_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_46_13_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_52_14_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_52_14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_56_15_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_56_15_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_66_18_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_66_18_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_69_19_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_69_19_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_80_22_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_80_22_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_67_18_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_67_18_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_70_15_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_70_15_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_73_13_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_73_13_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_62_17_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_62_17_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_65_14_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_65_14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.coveringNumber_48_13_2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.isLeast_48_13_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.local_lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.cert4_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringC73.Gen.not_covers_of_caseOK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

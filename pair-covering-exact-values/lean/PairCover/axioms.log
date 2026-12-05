@@ -1,7 +1,0 @@
-'PairCover.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PairCover.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PairCover.no_nonlow' depends on axioms: [propext, Quot.sound]
-'PairCover.repeats_at_low_point' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PairCover.case_A17' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PairCover.case_A16' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PairCover.final_count' depends on axioms: [propext, Classical.choice, Quot.sound]

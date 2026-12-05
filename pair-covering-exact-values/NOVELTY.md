@@ -55,13 +55,13 @@ Horsley's bounds, which improve on Todorov's corollary and are what LJCR records
 - Brink's 3v >= 10k theorem only concerns 14 blocks.
 
 ## Status after round 2 (about 4:30 AM PT)
-See SUMMARY.md for the full table. 13 cases pass all three checks with no prior proof found:
-(73,17) (36,10) (46,13) (52,14) (56,15) (66,18) (69,19) (80,22) (67,18) (70,15) (73,13) (62,17) (65,14).
+See SUMMARY.md for the full table. 13 cases passed all three checks with no prior proof found (the fourteenth case, (48,13), was added in v5 and checked the same way, see the (48,13) paragraph below):
+(73,17) (36,10) (46,13) (52,14) (56,15) (66,18) (69,19) (80,22) (67,18) (70,15) (73,13) (62,17) (65,14), and (48,13).
 For each, a regex search of all Zenodo hit titles and descriptions for "C(v, k, 2)" found nothing, and Xiong's q-cut and Brink's theorem don't apply.
 Already known: (77,20), from Xiong's q-cut with q=5.
 
 ## Revision v2 additions (5 Dec 2026, afternoon)
-- Gardiner index (github.com/renidrag/covering, commit 26628d5f, 27 Oct 2026; RESULTS.json: 205 results, 28 with t=2): none of the 13 (v,k) pairs appears among the t=2 records. The t=2 records give values 7, 20, 21, 31, 43, 57, 91 (families C(4k,k,2), C(qk,k,2), q^2+q+1, C(6k,k,2)>=43 and single values); ours are 17, 18, 19, 23, 28, 39. NO OVERLAP.
+- Gardiner index (github.com/renidrag/covering, commit 26628d5f, 27 Oct 2026; RESULTS.json: 205 results, 28 with t=2): none of the 13 original (v,k) pairs appears (and (48,13) does not either; paper Section 6) among the t=2 records. The t=2 records give values 7, 20, 21, 31, 43, 57, 91 (families C(4k,k,2), C(qk,k,2), q^2+q+1, C(6k,k,2)>=43 and single values); ours are 17, 18, 19, 23, 28, 39. NO OVERLAP.
 - Todorov 1989 (10.1007/BF02124682): tried Springer page (abstract, preview, 11 references only; JS challenge for scripts), OpenAlex (closed, no repository copy), Semantic Scholar (closed, 8 citing works), zbMATH/MaRDI review (DE 4139757), Horsley 2017 (cites it as [25] Cor. 4.5), GKP 1995 (cites the *table* paper, v<=32), Gippini Requeijo 2026. FULL TEXT NOT OBTAINED. Reference list: Schonheim, Turan, Mills, Todorov's finite-plane and 13-block papers, Rodl, Kuzjurin, Erdos-Hanani. Inference only: results tied to q^2+q / q^2+q+1 blocks and large k with n/k fixed; none of our b+1 in {17,18,19,23,28,39} has that form. Open item for a reader with access.
 - Bryant, Buchanan, Horsley, Maenhaut, Scharaschkin, Combinatorica 31 (2011) 507-528, 10.1007/s00493-011-2639-y: new lower bounds on C_lambda(v,k) for designs with at least as many points as blocks (our regime). Full text NOT obtained (closed; citeseerx link returned HTML). Horsley 2017 says d=2 of his Theorem 1 yields their result, and Horsley's bounds are what the repository records (= b in our cases). Inference, flagged as an open check.
 
@@ -84,3 +84,10 @@ The earlier 'Todorov unresolved' caveat is closed for these papers. Still unread
 
 ## Round 2 additions (5 Dec 2026, evening): free literature review of the remaining sources
 See LITERATURE.md. Mills 1979 (blocks < 14 / n <= 3k for t=2), Todorov 1981 (finite planes), 1984 (GF(p) construction, values p^2+p+1), 1985 JCTA and 13-block papers (m <= 13), Todorov's 1986 table (n <= 30): reviews and citations only; all lie outside our parameters (>= 17 blocks, v >= 36, v/k > 3, values not of the form q^2+q+1). Full texts not obtained. Claim kept qualified: 'to our knowledge, no prior proof'.
+
+
+## Round 4: novelty check for C(48,13,2)=19 (5 Dec 2026, free sources only)
+LJCR/Covering Repository live entry (tool/results_gap1.jsonl and live/live_t2.json): 18 <= C(48,13,2) <= 19, upper bound 'Simple construction from (49,13,2)', D. Gordon (LJCR), 04/04/2010; entry page not readable (subscriber-only). Schonheim = 15. tool/paper_check.py (Todorov 1989 Thm 2.1/3.1/4.4, BBHMS Thm 3.4/4.2, 'well-known' bound): nothing beyond 15. Brink (3v >= 10k => 15): irrelevant. Xiong Remark 2.1 (q-cut) requires v = r(k-1)+1; 47 is not divisible by 12. Ball: (41,9),(56,12),(51,11),(36,8) only. Gardiner RESULTS.json: t=2 records with k=13 are at v=52, 65, 78; none at v=48. Citing works of Todorov 1989 / 1985 (OpenAlex, Semantic Scholar): none contains a pair-covering bound at these parameters. Zenodo search (lit/zenodo_search.jsonl): no hit for C(48,13). VERDICT: no prior proof found; claim kept qualified ('to our knowledge').
+
+## v5 freeze (5 Dec 2026)
+The research scope is frozen at fourteen exact values: the novelty checks above and in the paper cover exactly these fourteen (the original thirteen plus (48,13)). No further search for covering numbers was run in v5. (58,16) and (76,21) are unresolved further cases, not claimed (paper Section 6.3).

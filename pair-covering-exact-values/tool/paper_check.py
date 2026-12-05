@@ -4,7 +4,7 @@ that bounds C(v,k,2) from below, on our cases. Exact integer arithmetic."""
 from fractions import Fraction as F
 from math import ceil, isqrt
 def ceil_div(a,b): return -(-a//b)
-cases=[(36,10,18),(46,13,17),(52,14,19),(56,15,19),(62,17,18),(65,14,28),(66,18,18),(67,18,19),(69,19,18),(70,15,28),(73,13,39),(73,17,23),(80,22,18),(81,21,20),(91,25,18)]
+cases=[(36,10,18),(46,13,17),(52,14,19),(56,15,19),(62,17,18),(65,14,28),(66,18,18),(67,18,19),(69,19,18),(70,15,28),(73,13,39),(73,17,23),(80,22,18),(48,13,19),(81,21,20),(91,25,18)]
 def L(v,k): return ceil_div(v*ceil_div(v-1,k-1),k)
 def is_pp(q):
     if q<2: return False

@@ -2,3 +2,13 @@ import CoveringC73.Defs
 import CoveringC73.Upper
 import CoveringC73.Lower
 import CoveringC73.Main
+import CoveringC73.General.Counting
+import CoveringC73.General.Local
+import CoveringC73.General.Accounting
+import CoveringC73.General.Checker
+import CoveringC73.General.PerPoint
+import CoveringC73.General.Checker4
+import CoveringC73.General.Final
+import CoveringC73.General.Witness
+import CoveringC73.Cases
+import CoveringC73.Sanity

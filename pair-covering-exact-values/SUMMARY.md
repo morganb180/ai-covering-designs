@@ -1,4 +1,4 @@
-# Pair covering numbers C(v,k,2): exact values settled by degree counting (5 Dec 2026)
+# Pair covering numbers C(v,k,2): FOURTEEN exact values settled by degree counting (5 Dec 2026, v5)
 
 None of this has been submitted, posted, emailed, or peer reviewed. "New" means no prior proof was found on the live
 coveringrepository.com table, LJCR / Zenodo 1.2.1, a paginated Zenodo search, arXiv, or the papers listed in NOVELTY.md.
@@ -29,7 +29,7 @@ Method: every block is padded to k points, so all points have degree >= r0 and "
 | C(62,17,2) | 17-18 | **18** | 17 | Peter S. (30 Sep 2026, live site only) | yes (verified 5 Dec, see PROOF.md) | c62_17_2 |
 | C(65,14,2) | 27-28 | **28** | 27 | Arhan Canli / Quantavane (25 Oct 2026, live only) | yes (verified 5 Dec, see PROOF.md) | c65_14_2 |
 
-All thirteen upper bounds are now verified by explicit designs (tool/verify_cover.py). (62,17) uses our own annealed design (reproduced from the seed); (65,14) is from Canli's public repo commit ad8554a; (67,18), (70,15), (73,13) are from LJCR 1.2.1 covers.json ((67,18) also rebuilt from an annealed (34,9,2)).
+All thirteen original upper bounds (and the fourteenth, the LJCR 19-block design for (48,13), c48_13_2/) are verified by explicit designs (tool/verify_cover.py). (62,17) uses our own annealed design (reproduced from the seed); (65,14) is from Canli's public repo commit ad8554a; (67,18), (70,15), (73,13) are from LJCR 1.2.1 covers.json ((67,18) also rebuilt from an annealed (34,9,2)).
 
 Revision v2 (5 Dec 2026): hand-proof arithmetic for C(73,17,2) corrected (A=17: 224, not 221); Section 2.3 rewritten as an accounting lemma; Pareto pruning proved sound; partial Lean formalization (lean/PairCover); Gardiner index compared (no overlap); Todorov 1989 and Bryant et al. 2011 still unread in full. See preprint/main.pdf and preprint/response.md.
 
@@ -42,7 +42,7 @@ Real record designs were also checked against the lemma's ingredients (tool/veri
 | C(56,12,2) | 28 | Thomas Ball, Zenodo 10.5281/zenodo.24697581 (30 Nov 2026) |
 | C(41,11,2), C(45,12,2), C(77,20,2) | 19, 19, 20 | Zhiyu Xiong, Zenodo 10.5281/zenodo.24550537 (26 Nov 2026), Remark 2.1 (q-cut bound) |
 
-## Disagreement cases RESOLVED (round 2) - supplementary, not in the thirteen
+## Disagreement cases (round 2); (48,13) was later promoted to the fourteenth value; (58,16) and (76,21) are unresolved further cases, not claimed
 | case | upper bound U (LJCR 1.2.1 designs, verified: supplementary/) | finding |
 |---|---|---|
 | C(58,16,2) b=17, C(48,13,2) b=18, C(76,21,2) b=17 | 18, 19, 18 | CP-SAT uses a per-point local model (F4); MILP and DP use pooled (F2),(F3). F4 is sound and strictly stronger (ablation: only the pooled budget over the non-low points matters; e_min(A=6)=15 per-point vs 12 pooled for (58,16)). HiGHS re-solve of the per-point model (tool/perpoint_milp.py, case_perpoint_milp.py) agrees with CP-SAT: all three ruled out. DP (pooled) leaves L = 19-21, 7-9, 24-25. So the per-point model gives C(58,16,2)=18, C(48,13,2)=19, C(76,21,2)=18, but there is no third independent (solver-free) implementation of F4, so they are NOT added to the thirteen. |
@@ -50,3 +50,23 @@ Real record designs were also checked against the lemma's ingredients (tool/veri
 ## Pending
 - C(91,25,2) b=17 and C(81,21,2) b=19: CP and MILP agree, DP still running (tool/sa_*.log). Upper bound for (81,21) rebuilt and verified (three copies of (27,7,2)), in c81_21_2/.
 - About 25 newly listed live gap-1 cases not yet run (tool/run_live_new.py, results_live_new.jsonl).
+
+## Round 3 (v4) update
+- (48,13) b=18: the two cells where the per-point model differs from the pooled one, (A,e)=(3,11),(3,12), are proved infeasible by the solver-free tool/perpoint_dp.py (class-pooled relaxation of F4, exhaustive over all extra-degree distributions); tool/promoted_check.py then rules out b=18 without any solver. C(48,13,2)>=19, with the verified 19-block LJCR design, meets the three-implementation standard (not yet merged into the headline 'thirteen').
+- (58,16) b=17 cells (6,12),(6,13),(6,14) and (76,21) b=17 cells (7,16),(7,17): perpoint_dp.py jobs still running when v4 was cut (logs tool/perpoint_dp_*.log in the working directory, not in the archive); these two stay supplementary.
+- C(73,17,2)=23: Section 3 of the paper now uses the linear tangent-line proof (a^2+ac >= 5a-6+c, summed to 8A+5h <= 126, so every block has >= 4 non-low points).
+
+## Round 4 (v5): C(48,13,2)=19 PROMOTED to the fourteenth main result
+- Lower bound: C(48,13,2) >= 19 (b=18 impossible) by the per-point local conditions (F4). Three implementations: CP-SAT (tool/local_ip.py), HiGHS (tool/perpoint_milp.py, case_perpoint_milp.py), solver-free (tool/perpoint_dp.py proves cells (A,e)=(3,11),(3,12) infeasible; tool/promoted_check.py then runs the pooled DP with them removed). verify_all.sh re-runs the cells every time and fails loudly otherwise.
+- Upper bound: LJCR 1.2.1, 19 blocks of 13, 1128/1128 pairs (c48_13_2/witness19_ljcr121.txt).
+- Novelty (free sources): repository LB was 18 (Horsley-type), Schonheim 15; Todorov 1989 / BBHMS give nothing beyond 15 (paper_check.py); Xiong q-cut needs v=r(k-1)+1 (47/12 not integral); Brink gives 15; Ball's four cases differ; Gardiner has no t=2 record at (48,13); citing works of Todorov contain no such bound. Mills / Todorov 1981-85 only via reviews and citations.
+- Remaining supplementary cases: (58,16)=18 and (76,21)=18 (see 'Round 3' above); perpoint_dp cells for them are pending.
+- Paper: Section 5.2 F4 statement corrected (sum_n c_n <= b-1; code: tool/local_ip.py line 41, tool/perpoint_milp.py line 37). Section 6 rewritten (indexed-family definition; CoveringC73 described; placeholder for the general framework).
+
+Round 5 (v5, 5 Dec 2026): fourteenth value C(48,13,2)=19 promoted; F4 constraint corrected (sum_n c_n <= b-1); verify_all.sh re-proves the two (48,13) cells solver-free before the promoted check; Section 6 rewritten: all 14 values formalized end to end in Lean 4 (project lean/CoveringC73 v2, built on the box, not yet in GitHub CI; checkers assume 1<=E<v), with a pure-count remark (six cases); complete Lean project included in the archive. (58,16)=18 and (76,21)=18 remain supplementary.
+
+## Round 5 (v5): scope frozen at fourteen; paper reframed around integer certificates and their Lean verification
+- Research scope frozen at fourteen exact values. The jobs for (58,16) and (76,21) were stopped; status in tool/perpoint_dp_further_cases_status.txt: (58,16) cell (6,12) infeasible, (6,13), (6,14), (76,21) (7,16), (7,17) unfinished. Both cases are reported as unresolved further cases (paper Section 6.3), not claimed, not formalized.
+- Soundness run sanity2: 527 of 527 entries done, 0 false exclusions (tool/sanity2_combined.log).
+- Title: "Fourteen Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates". New Section 4 (certificate criterion, tangent inequalities, pure count, LP discovery and why the solver is not trusted, domain 1 <= E < v, Appendix A with the certificates of the six pure-count cases). Lean (Section 7): all 14 values machine-checked end to end; project lean/CoveringC73 (v2) is in the archive; checkers assume 1 <= E < v; not yet run in GitHub CI; the aggregate leanchecker (CoveringC73.Cases) runs out of memory on a 15 GB box, so replay is per module (tools/leanchecker_per_module.py, CI matrix job; per-module log with times and peak RAM).
+- tool/check_certificates.py: independent exact Python re-check of all 162 certificates (verify_all.sh --quick).

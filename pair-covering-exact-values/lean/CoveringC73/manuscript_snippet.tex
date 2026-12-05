@@ -1,0 +1,102 @@
+% Snippet for preprint/main.tex (not inserted; another worker owns main.tex).
+% Requires amsmath, amsthm; uses \lambda(y,z) for the number of blocks containing y and z.
+
+\subsection{A linear-inequality proof that $C(73,17,2)=23$}\label{sec:c73-linear}
+
+Suppose $22$ blocks of size $17$ cover all pairs of a $73$-set. Every point has degree $d\ge r_0=5$.
+The total excess is $E=22\cdot17-73\cdot5=9$, so at most $9$ points are \emph{non-low} ($d\ge6$) and at least
+$64$ are \emph{low} ($d=5$).
+
+\begin{lemma}\label{lem:c73-block}
+Every block contains at least $4$ non-low points.
+\end{lemma}
+
+\begin{proof}
+Let $B_0$ be a block with $h\le3$ non-low and $A=17-h\ge14$ low points. For each of the other $21$ blocks $B_j$,
+let $a_j$ and $c_j$ be the numbers of low and non-low points of $B_0$ in $B_j$. Counting incidences gives
+$\sum_j a_j=4A$, $\sum_j c_j\ge5h$ and $0\le c_j\le h$.
+A low point $y\in B_0$ satisfies $\sum_z\lambda(y,z)=17\cdot5=85$ and meets each of the $56$ points outside
+$B_0$, so $\sum_{z\in B_0}\lambda(y,z)\le 29$, i.e.\ $\sum_{j:\,y\in B_j}|B_j\cap B_0|\le 12$.
+Summing over the low points of $B_0$,
+\[
+  \sum_j a_j(a_j+c_j)\le 12A .
+\]
+For integers $a\ge0$ and $0\le c\le6$ we have $a^2+ac\ge 5a-6+c$, since $(a-2)(a-3)\ge0$ and $ac\ge c$ when $a\ge1$.
+Summing over the $21$ blocks gives $12A\ge 20A-126+5h$, i.e.\ $8A+5h\le126$, which is impossible for $A+h=17$, $h\le3$.
+\end{proof}
+
+Now let $x$ be a low point. Its $5$ blocks hold $5\cdot16=80$ slots for the other $72$ points, so they contain
+exactly $8$ repeats. Hence the non-low points fill at most $9+8=17$ of these slots. Lemma~\ref{lem:c73-block}
+requires at least $5\cdot4=20$, a contradiction. So $C(73,17,2)\ge23$, and Atzeni's design gives equality.
+(Equivalently, each block through $x$ contains at most $12$ other low points, at most $60$ in all, but $x$ must
+meet all of the $\ge63$ other low points.)
+This replaces the earlier case analysis over $A$ and the balanced-minimum bounds.
+The argument is formalized in Lean~4 (\texttt{CoveringC73.coveringNumber\_73\_17\_2}).
+
+\subsection{Integer certificates for the local lemma}\label{sec:certificates}
+
+For a block $B_0$ with $A$ low points, $h=k-A$ non-low points of total excess $e$, and the other blocks with
+$a_j,c_j$ and $n_j=a_j+c_j$, the local conditions read
+\[
+  \textstyle\sum_j a_j=(r_0-1)A,\quad \sum_j c_j=(r_0-1)h+e,\quad
+  \sum_j a_jn_j\le A(kr_0-v),\quad \sum_j n_j^2\le k(kr_0-v+e),
+\]
+with $0\le a_j\le A$ and $0\le c_j\le h$. These are equivalent to (F2) since $kr_0-v=s_0+r_0-1$.
+Given $m_1,m_2\ge0$ and $\ell_a,\ell_c\in\mathbb{Z}$, set
+$g(a,c)=m_1a(a+c)+m_2(a+c)^2-\ell_aa-\ell_cc$ and $\beta=\min\{g(a,c):0\le a\le A,\ 0\le c\le h\}$.
+Summing $g(a_j,c_j)\ge\beta$ over the $b-1$ blocks shows that the profile $(A,e)$ is impossible whenever
+\[
+  (b-1)\beta> m_1A(kr_0-v)+m_2k(kr_0-v+e)-\ell_a(r_0-1)A-\ell_c\big((r_0-1)h+e\big).
+\]
+The tangent line of Lemma~\ref{lem:c73-block} is the case $m_1=1$, $m_2=0$, $\ell_a=5$, $\ell_c=1$, $\beta=-6$.
+In thirteen of the fourteen cases, between $6$ and $16$ such certificates (found by linear
+programming and checked in exact integer arithmetic) rule out every profile outside explicit intervals
+$e\in[\mathrm{lo}_A,\mathrm{hi}_A]$, so no dynamic program is needed for the local lemma; for $(48,13)$ see Section~\ref{sec:c48}.
+The final count over the $r_0$ blocks through a low point uses $q=\sum_i(A_i-1)$, the slot identity
+$q+D+H=(k-1)r_0$, where $D$ is the number of repeated non-low slots, and the accounting bounds
+$E+D\le\sum_ie_i\le E+D(E+1-H)$.
+In six cases ($(73,17)$, $(36,10)$, $(46,13)$, $(56,15)$, $(66,18)$, $(80,22)$) the inequality
+$r_0(A_{\max}-1)<v-E-1$ already gives a contradiction. In the other seven, only the lower bounds $\mathrm{lo}_A$ are needed.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrrrrrrr}
+\hline
+$(v,k)$ & $C(v,k,2)$ & $b$ ruled out & $r_0$ & $s_0$ & $E$ & $A_{\max}$ & certificates\\\hline
+$(73,17)$ & 23 & 22 & 5 & 8 & 9 & 12 & 6 \\
+$(36,10)$ & 18 & 17 & 4 & 1 & 26 & 3 & 7 \\
+$(46,13)$ & 17 & 16 & 4 & 3 & 24 & 6 & 8 \\
+$(52,14)$ & 19 & 18 & 4 & 1 & 44 & 3 & 12 \\
+$(56,15)$ & 19 & 18 & 4 & 1 & 46 & 3 & 13 \\
+$(66,18)$ & 18 & 17 & 4 & 3 & 42 & 5 & 14 \\
+$(69,19)$ & 18 & 17 & 4 & 4 & 47 & 7 & 15 \\
+$(80,22)$ & 18 & 17 & 4 & 5 & 54 & 7 & 16 \\
+$(67,18)$ & 19 & 18 & 4 & 2 & 56 & 4 & 15 \\
+$(70,15)$ & 28 & 27 & 5 & 1 & 55 & 4 & 12 \\
+$(73,13)$ & 39 & 38 & 6 & 0 & 56 & 5 & 10 \\
+$(62,17)$ & 18 & 17 & 4 & 3 & 41 & 6 & 13 \\
+$(65,14)$ & 28 & 27 & 5 & 1 & 53 & 4 & 11 \\
+$(48,13)$ & 19 & 18 & 4 & 1 & 42 & 3 & 10 + 7 per-point \\
+\hline
+\end{tabular}
+\caption{Parameters and certificate counts for the Lean-verified lower bounds.}\label{tab:cert}
+\end{table}
+
+\subsection{Per-point certificates: $C(48,13,2)=19$}\label{sec:c48}
+
+Here $b=18$, $r_0=4$, $s_0=1$ and $E=42$. The pooled certificates leave the profiles $A=1$, $e\ge12$; $A=2$,
+$e\ge11$; and $A=3$, $e\ge10$. The final count then closes once the two cells $(A,e)=(3,10)$ and $(3,11)$ are excluded.
+For this we sum the per-point inequalities
+$\sum_{j\ne0,\,y\in B_j}n_j+v\le k\,d(y)$ and $\#\{j\ne0:y\in B_j\}=d(y)-1$ separately over three classes of points of $B_0$:
+the low points; the points with $d=r_0+1$; and the points with $d\ge r_0+2$.
+We also split on the integer $N$, the number of other blocks that meet the low points of $B_0$.
+\begin{itemize}
+\item $(3,11)$: the non-low points are nine points with $d=5$ and one with $d=6$. A single Lagrangian
+  certificate refutes the resulting three-class system.
+\item $(3,10)$: all ten non-low points have $d=5$. Since $\sum a_j(n_j-1)\le3$ while $\sum a_j=9$, at least
+  $8$ other blocks meet the low points. If $N=8$, at least $39$ non-low incidences lie in at most $9$ blocks;
+  if $N\ge9$, at least $37$ lie in at most $8$. Convexity then gives $\sum c_j(c_j-1)\ge132$ or $\ge136$,
+  exceeding the budget $10\,s_0+(k-1)\cdot10=130$.
+  (This cell is feasible for the linear relaxation, so the integer split on $N$ is essential.)
+\end{itemize}
+Both arguments are encoded as certificates (one for $(3,11)$ and six covering $N\in[0,17]$ for $(3,10)$)
+and checked in Lean~4 by a second verified checker. The $19$-block design is from the La~Jolla Covering Repository.

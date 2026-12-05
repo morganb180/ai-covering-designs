@@ -6,7 +6,7 @@ import sys, numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds
 def params(v,k,b):
     r0=-(-(v-1)//(k-1)); s0=r0*(k-1)-(v-1); return r0,s0,b*k-v*r0,(k-1)*b*k-v*(v-1)
-def feasible(v,k,b,l,e,cross_upper=True,agg_low=False,agg_non=False):
+def feasible(v,k,b,l,e,cross_upper=True,agg_low=False,agg_non=False,lp=False):
     r0,s0,E,St=params(v,k,b); h=k-1-l
     if (h==0 and e>0) or (h>0 and (e<h or e>E)): return False
     # variables: ex_y (h) | M[y][n] y<k, n=1..k | c_n n=1..k
@@ -42,7 +42,7 @@ def feasible(v,k,b,l,e,cross_upper=True,agg_low=False,agg_non=False):
         SB0=k*s0+(k-1)*e   # sum of s_y over B0
         add(cr,-np.inf,k*(v-k)+St-SB0)
     lb=np.zeros(N); ub=np.full(N,float(b+E+r0)); lb[:nex]=1; ub[:nex]=max(e,1)
-    res=milp(np.zeros(N),constraints=LinearConstraint(np.array(rows),lo,hi),integrality=np.ones(N),bounds=Bounds(lb,ub),options={'time_limit':60})
+    res=milp(np.zeros(N),constraints=LinearConstraint(np.array(rows),lo,hi),integrality=(np.zeros(N) if lp else np.ones(N)),bounds=Bounds(lb,ub),options={'time_limit':60})
     return res.status!=2
 if __name__=='__main__':
     v,k,b,Am=map(int,sys.argv[1:5]); cu=(len(sys.argv)<6 or sys.argv[5]!='nocross')

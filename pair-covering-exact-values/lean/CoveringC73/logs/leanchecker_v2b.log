@@ -1,0 +1,24 @@
+$ lake env leanchecker CoveringC73.General.PerPoint
+
+real	0m15.364s
+user	0m1.723s
+sys	0m4.480s
+exit=0
+$ lake env leanchecker CoveringC73.General.Checker4
+
+real	0m9.608s
+user	0m1.595s
+sys	0m3.385s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C48_13
+
+real	0m10.876s
+user	0m3.246s
+sys	0m3.152s
+exit=0
+$ lake env leanchecker CoveringC73.Sanity
+
+real	0m6.991s
+user	0m1.130s
+sys	0m2.837s
+exit=0

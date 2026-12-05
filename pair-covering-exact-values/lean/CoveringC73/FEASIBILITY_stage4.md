@@ -57,3 +57,10 @@ in that run.
    `standalone_check.py` (F1, F2, the existence of a low point when `0 ≤ E < v`, and the accounting lemma).
 2. For each of the 12 cases, first try to find a type-1 certificate (an LP on the local-lemma system).
    Fall back to type-2 traces only where needed.
+
+## Outcome (v2, 5 Dec 2026)
+We took Option C, but the certificates turned out much smaller than DP transition lists. In all 14 cases the
+pooled local lemma (F2) is refuted by 6–16 integer Lagrangian certificates. For (48,13) we added 7 per-point
+(F4) certificates, which use an integer split on the number of blocks meeting the low points. F3 is checked
+by an interval min/max enumeration computed inside the checker, proved complete by `dp_sound`. No DP certificate
+was needed. Every case module builds in under 40 s. See README.md and MANUSCRIPT_NOTES.md.
