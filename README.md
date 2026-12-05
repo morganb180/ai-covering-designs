@@ -2,7 +2,7 @@
 
 ## C(94,6,2) ≤ 302
 
-Discovered December 4, 2026, by Morgan Brown in collaboration with Grok (xAI). This construction improves the previously listed 303-block upper bound by Jan de Heer and Steve Muir (April 11, 2011). Formal repository acceptance is pending; optimality is not claimed.
+Discovered December 4, 2026, by Morgan Brown in collaboration with Grok (xAI). This 302-block design is a candidate record: the live coveringrepository.com upper bound remains 303, by Jan de Heer and Steve Muir (April 11, 2011). It has not been submitted to the Covering Repository and has not been independently verified there. Optimality is not claimed.
 
 The [construction](C_94_6_2_302.txt) consists of 302 distinct six-element blocks on points 1–94, covering all 4,371 unordered pairs.
 
@@ -10,7 +10,7 @@ The [construction](C_94_6_2_302.txt) consists of 302 distinct six-element blocks
 
 - Morgan Brown: research direction and coordination.
 - Grok (xAI): computational discovery, solver development and execution.
-- ChatGPT (OpenAI): independent computational verification and documentation.
+- ChatGPT (OpenAI): documentation assistance.
 - Jan de Heer and Steve Muir: original 303-block construction underlying the search.
 
 ## Method
@@ -26,3 +26,5 @@ Expected output: `Blocks: 302; covered: 4371/4371; missing: 0`.
 Reference: https://www.coveringrepository.com/
 
 The original third-party construction and checker are not redistributed here pending license review. The search source and full research logs are not yet included.
+
+This repository's own files are released under the MIT License. The 302-block design was found by local search starting from the de Heer–Muir 303-block covering in the La Jolla Covering Repository (CC-BY-4.0); that source design is not redistributed here.
