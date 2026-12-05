@@ -6,7 +6,7 @@ Status (5 Dec 2026, about 4:30 AM PT): candidate new exact value. Not submitted,
 - Previous lower bound 22 (Schönheim), on both LJCR 1.2.1 and the live site.
 - Novelty check, see `../NOVELTY.md`. Nothing found that covers (73,17,2). Brink's 14-block theorem, Xiong's Max-Cut bound
   (needs v = r(k-1)+1, but 72/16 is not an integer) and Ball's C(41,9,2), C(36,8,2), C(51,11,2), C(56,12,2) preprints don't apply.
-  Priority is unresolved only against Todorov, Combinatorica 9 (1989), whose full text I couldn't read.
+  Todorov (1989) and Bryant et al. (2011) were read in full (5 Dec 2026): neither gives anything beyond Schoenheim 22 for (73,17) (see ../NOVELTY.md).
 
 ## Proof
 Suppose 22 blocks of size 17 cover all pairs of a 73-set. (A smaller cover can be padded with repeated blocks, and a short block can be padded with points.)
@@ -26,7 +26,7 @@ Suppose 22 blocks of size 17 cover all pairs of a 73-set. (A smaller cover can b
 
    Let m be the number of blocks with a_j >= 1. Blocks with a_j = 0 hold at most h(21 - m) of the c-incidences, so
    sum a_j c_j >= 5h - h(21 - m). Also sum a_j^2 >= the balanced minimum of 4A split into m integers. So:
-   - A = 17: 68 split 21 ways gives sum a^2 >= 221 > 204.  A = 16: 64 split 21 ways gives >= 196 > 192.
+   - A = 17: 68 split 21 ways gives sum a^2 >= 224 (five 4s and sixteen 3s; corrected 5 Dec 2026, the earlier text said 221, which is only the Cauchy-Schwarz bound) > 204.  A = 16: 64 split 21 ways gives >= 196 > 192.
    - A = 15 (h=2): m=21 gives min 174 (eighteen 3s and three 2s) against an allowance of 180-10 = 170. m=20 gives min 180 against 172. m<=19 gives >= 190 > 180.
    - A = 14 (h=3): m=21 gives min 154 (fourteen 3s, seven 2s) against 168-15 = 153. m=20: 160 against 156. m=19: 166 against 159.
      m=18: 176 > 168. m<=17: > 184.

@@ -59,3 +59,24 @@ See SUMMARY.md for the full table. 13 cases pass all three checks with no prior 
 (73,17) (36,10) (46,13) (52,14) (56,15) (66,18) (69,19) (80,22) (67,18) (70,15) (73,13) (62,17) (65,14).
 For each, a regex search of all Zenodo hit titles and descriptions for "C(v, k, 2)" found nothing, and Xiong's q-cut and Brink's theorem don't apply.
 Already known: (77,20), from Xiong's q-cut with q=5.
+
+## Revision v2 additions (5 Dec 2026, afternoon)
+- Gardiner index (github.com/renidrag/covering, commit 26628d5f, 27 Oct 2026; RESULTS.json: 205 results, 28 with t=2): none of the 13 (v,k) pairs appears among the t=2 records. The t=2 records give values 7, 20, 21, 31, 43, 57, 91 (families C(4k,k,2), C(qk,k,2), q^2+q+1, C(6k,k,2)>=43 and single values); ours are 17, 18, 19, 23, 28, 39. NO OVERLAP.
+- Todorov 1989 (10.1007/BF02124682): tried Springer page (abstract, preview, 11 references only; JS challenge for scripts), OpenAlex (closed, no repository copy), Semantic Scholar (closed, 8 citing works), zbMATH/MaRDI review (DE 4139757), Horsley 2017 (cites it as [25] Cor. 4.5), GKP 1995 (cites the *table* paper, v<=32), Gippini Requeijo 2026. FULL TEXT NOT OBTAINED. Reference list: Schonheim, Turan, Mills, Todorov's finite-plane and 13-block papers, Rodl, Kuzjurin, Erdos-Hanani. Inference only: results tied to q^2+q / q^2+q+1 blocks and large k with n/k fixed; none of our b+1 in {17,18,19,23,28,39} has that form. Open item for a reader with access.
+- Bryant, Buchanan, Horsley, Maenhaut, Scharaschkin, Combinatorica 31 (2011) 507-528, 10.1007/s00493-011-2639-y: new lower bounds on C_lambda(v,k) for designs with at least as many points as blocks (our regime). Full text NOT obtained (closed; citeseerx link returned HTML). Horsley 2017 says d=2 of his Theorem 1 yields their result, and Horsley's bounds are what the repository records (= b in our cases). Inference, flagged as an open check.
+
+## Todorov 1989 and Bryant et al. 2011 READ IN FULL (5 Dec 2026, ~4 PM; PDFs in lit/, not redistributed)
+Evaluation script: tool/paper_check.py (log tool/paper_check.log). Statements below quoted from the papers.
+Todorov, Combinatorica 9(2) 217-225:
+- Thm 2.1: n=s^2+as+1, k=s+a, s>=a>1 => C(n,k,2) > L = s^2+s+1 (i.e. n=sk+1). None of our 15 cases has k | v-1.
+- Thm 3.1: n-1=s(k-1), s>3. (A) k>s => C >= s^2+s-2s(s-1)/k. (B) n(n-1)=j mod k, 1<j<k, s<j(k-1)/(j-1) => C > L. Needs (k-1)|(v-1): only (73,13) s=6 and (81,21) s=4.
+  (73,13): 42 - 60/13 = 37.38 => >=38 (our 39; repository LB was 38). (81,21): 20 - 24/21 = 18.86 => >=19 (ours 20; repository LB 19). WEAKER, equal to previous LB.
+- Cor 3.2 (q prime power >3, n-1=q(k-1), k=qr>2q(q-1)): C=q^2+q. Not applicable ((73,13): q=6 not prime power; (81,21): q=4, 4 does not divide 21, 21 < 24).
+- Thm 4.4 (q>=5, j^2>=q-1, k>=(j+1)(q^2-q+1)) => C>=q^2+q; Cor 4.5 exact values. Needs k>=105 for q=5 (our k<=25); candidate (q,j): (5,1) for (65,14),(70,15) needs k>=42; (5,8) for (73,17) needs k>=189; (6,0) for (73,13) needs k>=31 and fails j^2>=q-1. Not applicable.
+- Section 2: C=L=q^2+q+1 results (from [6]) need Schoenheim L in {13,21,31,...}; ours are 15,16,22,24,34. Not applicable.
+Bryant, Buchanan, Horsley, Maenhaut, Scharaschkin, Combinatorica 31(5) 507-528:
+- Thm 3.4 (lambda=1): (v+1)=0 mod (k-1), v(v+1)=0 mod k(k-1), v<=k^2-k-1 (+exceptions) => C>=L+1. Fails for all 15 cases.
+- Thm 4.2 (lambda=1): v=0 mod (k-1), v^2+k-1=0 mod k(k-1), v<=k^2-2k+1 => C>=L+1. Holds only for (56,15) (the paper lists it): C(56,15,2)>=16. Ours 19.
+- 'Well-known' C>=L+1 if (v-1)=0 mod (k-1) and v(v-1)=1 mod k: fails for (73,13) (=4 mod 13) and (81,21) (=12 mod 21).
+VERDICT: neither paper proves any of our 13 lower bounds (nor (91,25), (81,21)). Weaker bounds: (56,15)>=16 (BBHMS), (73,13)>=38 and (81,21)>=19 (Todorov 3.1(A)). Nothing beyond Schoenheim for the other 12. No claim downgraded.
+The earlier 'Todorov unresolved' caveat is closed for these papers. Still unread: Todorov's 1985/1984 papers, Mills' survey.

@@ -2,7 +2,7 @@
 
 None of this has been submitted, posted, emailed, or peer reviewed. "New" means no prior proof was found on the live
 coveringrepository.com table, LJCR / Zenodo 1.2.1, a paginated Zenodo search, arXiv, or the papers listed in NOVELTY.md.
-One caveat remains: Todorov, Combinatorica 9 (1989) could not be read in full (see NOVELTY.md). Nothing found suggests it covers these cases.
+Todorov (1989) and Bryant et al. (2011) have now been read in full and checked case by case (NOVELTY.md): neither proves any of our bounds; Todorov Thm 3.1(A) gives the weaker (previously known) 38 for (73,13) and 19 for (81,21); BBHMS Thm 4.2 gives 16 for (56,15).
 
 Method: every block is padded to k points, so all points have degree >= r0 and "low" points have degree exactly r0.
 (1) A local lemma limits how many low points a block through a low point can hold, and how much extra degree its other points must carry.
@@ -23,11 +23,15 @@ Method: every block is padded to k points, so all points have degree >= r0 and "
 | C(66,18,2) | 17-18 | **18** | 17 | LJCR: multiple of (33,9,2) (Dambmann) | yes (rebuilt) | c66_18_2 |
 | C(69,19,2) | 17-18 | **18** | 17 | Flavio Perona | yes | c69_19_2 |
 | C(80,22,2) | 17-18 | **18** | 17 | LJCR: multiple of (40,11,2) | yes | c80_22_2 |
-| C(67,18,2) | 18-19 | **19** | 18 | LJCR: from (68,18,2) | no (repository value) | c67_18_2 |
-| C(70,15,2) | 27-28 | **28** | 27 | Franco Atzeni (Feb 2026) | no (repository value) | c70_15_2 |
-| C(73,13,2) | 38-39 | **39** | 38 | Terenzio Lazzarotto | no (repository value) | c73_13_2 |
-| C(62,17,2) | 17-18 | **18** | 17 | Peter S. (30 Sep 2026, live site only) | no (repository value) | c62_17_2 |
-| C(65,14,2) | 27-28 | **28** | 27 | Arhan Canli / Quantavane (25 Oct 2026, live only) | no (repository value) | c65_14_2 |
+| C(67,18,2) | 18-19 | **19** | 18 | LJCR: from (68,18,2) | yes (verified 5 Dec, see PROOF.md) | c67_18_2 |
+| C(70,15,2) | 27-28 | **28** | 27 | Franco Atzeni (Feb 2026) | yes (verified 5 Dec, see PROOF.md) | c70_15_2 |
+| C(73,13,2) | 38-39 | **39** | 38 | Terenzio Lazzarotto | yes (verified 5 Dec, see PROOF.md) | c73_13_2 |
+| C(62,17,2) | 17-18 | **18** | 17 | Peter S. (30 Sep 2026, live site only) | yes (verified 5 Dec, see PROOF.md) | c62_17_2 |
+| C(65,14,2) | 27-28 | **28** | 27 | Arhan Canli / Quantavane (25 Oct 2026, live only) | yes (verified 5 Dec, see PROOF.md) | c65_14_2 |
+
+All thirteen upper bounds are now verified by explicit designs (tool/verify_cover.py). (62,17) uses our own annealed design (reproduced from the seed); (65,14) is from Canli's public repo commit ad8554a; (67,18), (70,15), (73,13) are from LJCR 1.2.1 covers.json ((67,18) also rebuilt from an annealed (34,9,2)).
+
+Revision v2 (5 Dec 2026): hand-proof arithmetic for C(73,17,2) corrected (A=17: 224, not 221); Section 2.3 rewritten as an accounting lemma; Pareto pruning proved sound; partial Lean formalization (lean/PairCover); Gardiner index compared (no overlap); Todorov 1989 and Bryant et al. 2011 still unread in full. See preprint/main.pdf and preprint/response.md.
 
 Real record designs were also checked against the lemma's ingredients (tool/verify_on_design.py): (73,17), (46,13), (69,19), (66,18), (80,22), (56,15). All passed.
 
