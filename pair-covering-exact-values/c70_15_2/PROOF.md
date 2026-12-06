@@ -1,5 +1,5 @@
 # C(70,15,2) = 28: 27 blocks are impossible
-Status: candidate new exact value (live coveringrepository.com 5 Dec 2026 shows the gap; no prior proof found, see ../NOVELTY.md). Nothing submitted, posted or sent.
+Status: exact value proved here (live coveringrepository.com 5 Dec 2026 shows the gap). To our knowledge the lower bound is new: the best published bound we evaluated, including Hall–Horsley–Stinson 2024, is the previous repository value (see ../NOVELTY.md). Nothing submitted, posted or sent.
 Lemma inputs (same as c36_10_2/PROOF.md): for a block B0 through a low point with A low and h=k-A non-low points (total extra degree e>=h), and the other b-1 blocks with a_j low / c_j non-low points of B0: sum a_j=(r0-1)A, sum c_j=(r0-1)h+e, a_j<=A, c_j<=h, sum a_j(a_j+c_j-1) <= s0*A (repeats at low points), sum n_j(n_j-1) <= k*s0+(k-1)e (all repeats in B0). check_lower_bound.py enumerates every histogram by DP.
 Cross-checks: tool/local_ip.py (CP-SAT) and tool/indep_check.py (HiGHS) also rule out b.
 Upper bound 28: Franco Atzeni, local search (live repository 05/02/2026; LJCR 1.2.1 lists 28). VERIFIED here (5 Dec 2026): `witness28_ljcr121.txt` (LJCR 1.2.1 covers.json) has 28 blocks of 15 covering all 2,415 pairs (`python3 ../tool/verify_cover.py witness28_ljcr121.txt 70 15 28`).

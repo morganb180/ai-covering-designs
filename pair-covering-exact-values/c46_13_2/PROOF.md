@@ -1,5 +1,5 @@
 # C(46,13,2) = 17: 16 blocks are impossible
-Status: candidate new exact value (live: 16 <= C <= 17; no prior proof found, see ../NOVELTY.md). Nothing submitted, posted or sent.
+Status: exact value C(46,13,2)=17 proved here (live repository gap was 16 <= C <= 17). The lower bound 17 already follows from Hall–Horsley–Stinson 2024, Theorem 1.5 and Lemma 3.4 (13/46 < F(16); see ../NOVELTY.md). The exact value was not found previously recorded, and the proof in this folder is independent of that paper. Nothing submitted, posted or sent.
 Upper bound 17: Karsten Schölzel (exhaustive search), LJCR; `witness17.txt` covers all 1,035 pairs.
 
 Proof. Suppose 16 blocks of 13 points cover all pairs of 46 points.

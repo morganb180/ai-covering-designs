@@ -70,7 +70,7 @@ noncomputable def coveringNumber (v k t : ℕ) : ℕ := sInf {b | Covers v k t b
 | `certs/` | untrusted generators: `gencert.py` (writes `certs.json`), `gencert4.py` (writes `certs4.json`), `lagr.py`, `f3.py`, LP checks `pp_lp.py`, `pp_lp2.py` |
 | `tools/gen_cases.py` | regenerates `Cases/` from `certs/*.json` and `witnesses/` (CI checks it is in sync) |
 | `witnesses/` | the 14 block lists (1-based) |
-| `ci/pair-covering-exact-values.yml` | proposed CI workflow for PR #2 (see below) |
+| `ci/pair-covering-exact-values.yml` | CI workflow for the repository (see below) |
 | `MANUSCRIPT_NOTES.md`, `manuscript_snippet.tex` | notes and LaTeX for the manuscript (Section 6 rewrite); `preprint/main.tex` not touched |
 
 ## How the lower bounds are proved
@@ -137,11 +137,11 @@ On the build box, `.lake/packages` was a symlink to the sibling `PairCover` math
 not included in the archive. Clean-build time and per-module times are in `logs/build.log`.
 
 ## CI (`ci/pair-covering-exact-values.yml`)
-This is a drop-in replacement for `.github/workflows/pair-covering-exact-values.yml` on PR #2. It keeps the `pure-python-checks` job
+This is a drop-in workflow for `.github/workflows/pair-covering-exact-values.yml` of the repository. It keeps the `pure-python-checks` job
 (now: `verify_all.sh --quick`, `tool/check_certificates.py` and `run_all_checks.sh` for all fourteen cases), **extends** the Lean job
 (pinned versions, `gen_cases.py` in sync, `lake build`, axioms, forbidden-token grep), and adds the job `lean-kernel-replay`, a matrix with one entry per module
 (27 entries) that builds the module and replays it with `tools/leanchecker_per_module.py` (wall-clock time and peak RAM are printed).
-It assumes this directory replaces `pair-covering-exact-values/lean/CoveringC73` in the PR tree. **It has not been run on GitHub**, and nothing was pushed.
+It assumes this directory is `pair-covering-exact-values/lean/CoveringC73` in the repository tree. The v5 revision of the workflow passed on GitHub Actions on PR #2 at head `06c5167` (jobs `pure-python-checks`, `lean-covering`, `lean-kernel-replay`; https://github.com/morganb180/ai-covering-designs/pull/2, merged as `7e4ae52`). Run logs are not part of this archive; **the v6 files have not yet been run on GitHub**.
 
 ## Witnesses vs `designs_real/`
 Identical block lists: (73,17) `c_73_17_2.html`; (46,13), (52,14), (69,19), (80,22) (html/txt); (67,18), (70,15),
@@ -151,7 +151,7 @@ Not matched to a file: (36,10) and (66,18) (our doubled constructions), (56,15) 
 Soundness doesn't depend on provenance: Lean checks whatever blocks are in the files.
 
 ## Not done / caveats
-* The checkers require `E ≥ 1` and `E < v`. These hold in all 14 cases, but a perfect configuration (`E = 0`) is outside them.
+* The checkers require `E ≥ 1` and `E < v`. These hold in all 14 cases, but zero degree excess (`E = 0`, every point of minimum degree; a perfect covering only if also `s0 = 0`) is outside them.
 * `leanchecker` on the `CoveringC73.Cases` aggregator runs out of memory in one process (see above); it is replaced by the per-module replay, which passes for all 27 modules.
-* The CI workflow has not been run on GitHub.
+* The v6 files have not yet been run on GitHub CI. The v5 workflow passed on PR #2 at head `06c5167` (https://github.com/morganb180/ai-covering-designs/pull/2); run logs are not in the archive.
 * v5 archive note: `tools/leanchecker_per_module.py`, `logs/leanchecker_per_module.log` and the extended `ci/pair-covering-exact-values.yml` were added to this snapshot when the v5 archive was assembled; the Lean sources, `certs/`, `witnesses/`, `lakefile.toml`, `lean-toolchain` and `lake-manifest.json` are unchanged from `lean-covering-v2.tgz`.

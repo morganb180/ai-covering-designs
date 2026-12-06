@@ -2,106 +2,113 @@ C(36,10,2): Schoenheim L=15; our value 18 (we rule out b=17); best bound from th
      T2.1: n != sk+1 (n-1=35 not divisible by k=10)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=10; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=1, v(v+1)%k(k-1)=72, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=0, (v^2+k-1)%k(k-1)=45, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=1, v(v+1)%k(k-1)=72, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=0, (v^2+k-1)%k(k-1)=45, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(46,13,2): Schoenheim L=15; our value 17 (we rule out b=16); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=45 not divisible by k=13)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=13; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=11, v(v+1)%k(k-1)=134, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=10, (v^2+k-1)%k(k-1)=100, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=11, v(v+1)%k(k-1)=134, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=10, (v^2+k-1)%k(k-1)=100, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(52,14,2): Schoenheim L=15; our value 19 (we rule out b=18); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=51 not divisible by k=14)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=14; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=1, v(v+1)%k(k-1)=26, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=0, (v^2+k-1)%k(k-1)=169, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=1, v(v+1)%k(k-1)=26, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=0, (v^2+k-1)%k(k-1)=169, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(56,15,2): Schoenheim L=15; our value 19 (we rule out b=18); best bound from the two papers' theorems: >= 16
      T2.1: n != sk+1 (n-1=55 not divisible by k=15)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=15; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=1, v(v+1)%k(k-1)=42, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=0, (v^2+k-1)%k(k-1)=0, v<=k^2-2k+1:True -> applies=True
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=1, v(v+1)%k(k-1)=42, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=0, (v^2+k-1)%k(k-1)=0, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=True
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(62,17,2): Schoenheim L=15; our value 18 (we rule out b=17); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=61 not divisible by k=17)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=17; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=15, v(v+1)%k(k-1)=98, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=14, (v^2+k-1)%k(k-1)=52, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=15, v(v+1)%k(k-1)=98, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=14, (v^2+k-1)%k(k-1)=52, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(65,14,2): Schoenheim L=24; our value 28 (we rule out b=27); best bound from the two papers' theorems: >= 24
      T2.1: n != sk+1 (n-1=64 not divisible by k=14)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: [(5, 1)]; min k needed (j+1)(q^2-q+1)=[42] vs k=14; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=1, v(v+1)%k(k-1)=104, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=0, (v^2+k-1)%k(k-1)=52, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=1, v(v+1)%k(k-1)=104, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=0, (v^2+k-1)%k(k-1)=52, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(66,18,2): Schoenheim L=15; our value 18 (we rule out b=17); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=65 not divisible by k=18)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=18; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=16, v(v+1)%k(k-1)=138, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=15, (v^2+k-1)%k(k-1)=89, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=16, v(v+1)%k(k-1)=138, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=15, (v^2+k-1)%k(k-1)=89, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(67,18,2): Schoenheim L=15; our value 19 (we rule out b=18); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=66 not divisible by k=18)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=18; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=0, v(v+1)%k(k-1)=272, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=16, (v^2+k-1)%k(k-1)=222, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=0, v(v+1)%k(k-1)=272, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=16, (v^2+k-1)%k(k-1)=222, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(69,19,2): Schoenheim L=15; our value 18 (we rule out b=17); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=68 not divisible by k=19)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=19; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=16, v(v+1)%k(k-1)=42, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=15, (v^2+k-1)%k(k-1)=333, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=16, v(v+1)%k(k-1)=42, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=15, (v^2+k-1)%k(k-1)=333, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(70,15,2): Schoenheim L=24; our value 28 (we rule out b=27); best bound from the two papers' theorems: >= 24
      T2.1: n != sk+1 (n-1=69 not divisible by k=15)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: [(5, 1)]; min k needed (j+1)(q^2-q+1)=[42] vs k=15; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=1, v(v+1)%k(k-1)=140, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=0, (v^2+k-1)%k(k-1)=84, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=1, v(v+1)%k(k-1)=140, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=0, (v^2+k-1)%k(k-1)=84, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(73,13,2): Schoenheim L=34; our value 39 (we rule out b=38); best bound from the two papers' theorems: >= 34
      T2.1: n != sk+1 (n-1=72 not divisible by k=13)
      T3.1(A) applies: s=6, k>s: C >= 42 - 60/13 = 37.3846 -> >= 38
      C3.2: q=6 prime power=False, q|k=False, k>2q(q-1)=False
      T4.4: q with 0<=j<k-1: [(6, 0)]; min k needed (j+1)(q^2-q+1)=[31] vs k=13; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=2, v(v+1)%k(k-1)=98, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=1, (v^2+k-1)%k(k-1)=37, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=2, v(v+1)%k(k-1)=98, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=1, (v^2+k-1)%k(k-1)=37, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(73,17,2): Schoenheim L=22; our value 23 (we rule out b=22); best bound from the two papers' theorems: >= 22
      T2.1: n != sk+1 (n-1=72 not divisible by k=17)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: [(5, 8)]; min k needed (j+1)(q^2-q+1)=[189] vs k=17; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=10, v(v+1)%k(k-1)=234, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=9, (v^2+k-1)%k(k-1)=177, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=10, v(v+1)%k(k-1)=234, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=9, (v^2+k-1)%k(k-1)=177, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(80,22,2): Schoenheim L=15; our value 18 (we rule out b=17); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=79 not divisible by k=22)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=22; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=18, v(v+1)%k(k-1)=12, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=17, (v^2+k-1)%k(k-1)=415, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=18, v(v+1)%k(k-1)=12, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=17, (v^2+k-1)%k(k-1)=415, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
+     BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
+C(48,13,2): Schoenheim L=15; our value 19 (we rule out b=18); best bound from the two papers' theorems: >= 15
+     T2.1: n != sk+1 (n-1=47 not divisible by k=13)
+     T3.1: (k-1) does not divide n-1
+     T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=13; applies=[]
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=1, v(v+1)%k(k-1)=12, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=0, (v^2+k-1)%k(k-1)=132, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(81,21,2): Schoenheim L=16; our value 20 (we rule out b=19); best bound from the two papers' theorems: >= 16
      T2.1: n != sk+1 (n-1=80 not divisible by k=21)
      T3.1(A) applies: s=4, k>s: C >= 20 - 24/21 = 18.8571 -> >= 19
      C3.2: q=4 prime power=True, q|k=False, k>2q(q-1)=False
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=21; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=2, v(v+1)%k(k-1)=342, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=1, (v^2+k-1)%k(k-1)=281, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=2, v(v+1)%k(k-1)=342, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=1, (v^2+k-1)%k(k-1)=281, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False
 C(91,25,2): Schoenheim L=15; our value 18 (we rule out b=17); best bound from the two papers' theorems: >= 15
      T2.1: n != sk+1 (n-1=90 not divisible by k=25)
      T3.1: (k-1) does not divide n-1
      T4.4: q with 0<=j<k-1: []; min k needed (j+1)(q^2-q+1)=[] vs k=25; applies=[]
-     BBHMS T3.4 conditions: (v+1)%(k-1)=20, v(v+1)%k(k-1)=572, v<=k^2-k-1:True -> applies=False
-     BBHMS T4.2 conditions: v%(k-1)=19, (v^2+k-1)%k(k-1)=505, v<=k^2-2k+1:True -> applies=False
+     BBHMS T3.4 conditions: k>=4:True, (v+1)%(k-1)=20, v(v+1)%k(k-1)=572, v<=k^2-k-1:True, equality/parity/square ok:True, not an exception:True -> applies=False
+     BBHMS T4.2 conditions: k>=3:True, v%(k-1)=19, (v^2+k-1)%k(k-1)=505, v<=k^2-2k+1:True, (v,k)!=(4,3):True -> applies=False
      BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies=False

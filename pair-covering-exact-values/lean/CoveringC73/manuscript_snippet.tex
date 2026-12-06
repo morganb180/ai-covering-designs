@@ -49,9 +49,10 @@ Summing $g(a_j,c_j)\ge\beta$ over the $b-1$ blocks shows that the profile $(A,e)
   (b-1)\beta> m_1A(kr_0-v)+m_2k(kr_0-v+e)-\ell_a(r_0-1)A-\ell_c\big((r_0-1)h+e\big).
 \]
 The tangent line of Lemma~\ref{lem:c73-block} is the case $m_1=1$, $m_2=0$, $\ell_a=5$, $\ell_c=1$, $\beta=-6$.
-In thirteen of the fourteen cases, between $6$ and $16$ such certificates (found by linear
+In all fourteen cases, between $6$ and $16$ such pooled certificates per case ($162$ in total; found by linear
 programming and checked in exact integer arithmetic) rule out every profile outside explicit intervals
-$e\in[\mathrm{lo}_A,\mathrm{hi}_A]$, so no dynamic program is needed for the local lemma; for $(48,13)$ see Section~\ref{sec:c48}.
+$e\in[\mathrm{lo}_A,\mathrm{hi}_A]$, so no dynamic program is needed for the local lemma; for $(48,13)$ the pooled certificates leave
+cells that need seven additional per-point certificates, see Section~\ref{sec:c48}.
 The final count over the $r_0$ blocks through a low point uses $q=\sum_i(A_i-1)$, the slot identity
 $q+D+H=(k-1)r_0$, where $D$ is the number of repeated non-low slots, and the accounting bounds
 $E+D\le\sum_ie_i\le E+D(E+1-H)$.

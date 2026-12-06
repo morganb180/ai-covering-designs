@@ -1,5 +1,5 @@
 # C(56,15,2) = 19: 18 blocks are impossible
-Status: candidate new exact value (live coveringrepository.com 5 Dec 2026: 18 <= C <= 19, 19-block design LJCR dated 08/01/2009; no prior proof found, see ../NOVELTY.md).
+Status: exact value proved here (live coveringrepository.com 5 Dec 2026: 18 <= C <= 19, 19-block design LJCR dated 08/01/2009). To our knowledge the lower bound 19 is new: Hall–Horsley–Stinson 2024 and Bryant et al. 2011 give at most 18 and 16 (see ../NOVELTY.md).
 Nothing submitted, posted or sent.
 
 Proof. Suppose 18 blocks of 15 points cover all pairs of 56 points.

@@ -46,7 +46,7 @@ These are equivalent to the paper's `Σ a_j(a_j+c_j−1) ≤ s0 A` and `Σ n_j(n
 `(b−1)β > m1·A(k r0 − v) + m2·k(k r0 − v + e) − ℓa(r0−1)A − ℓc((r0−1)h + e)`.
 The `(73,17)` tangent line is the instance `m1 = 1, m2 = 0, ℓa = 5, ℓc = 1, β = −6`.
 The multipliers were found with an LP (scipy/HiGHS, `certs/gencert.py`), rounded to integers, and re-checked
-exactly in Python and in Lean. **In all thirteen cases these certificates suffice. No DP certificate was needed.**
+exactly in Python and in Lean. **In all thirteen pooled cases these certificates suffice (no DP certificate was needed); the fourteenth case, (48,13), needs seven additional per-point certificates (§4). Counts: 6 to 16 pooled certificates per case, 162 in total over the fourteen cases.**
 (In `(73,17)` the second constraint is never used, i.e. `m2 = 0` everywhere.)
 
 **F3 with intervals.** The surviving profiles, for each `A`, form an interval `[lo_A, hi_A]` of excess values.
@@ -89,7 +89,7 @@ The slot identity `q + D + H = (k−1) r0` replaces the version with `s0` and `L
 * `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`, for all 28 final theorems
   (`coveringNumber` and `IsLeast` for each of the 14 values). There is no `native_decide`.
 * Fourteenth value: `caseOK4` extends `caseOK` with per-point certificates (§4).
-* The checker requires `E ≥ 1`, which holds in all cases. `E = 0` (a perfect configuration) isn't covered by it.
+* The checker requires `E ≥ 1`, which holds in all cases. `E = 0` (zero degree excess: every point has minimum degree; a perfect covering only if also `s0 = 0`) isn't covered by it.
 
 ## 4. The fourteenth value, C(48,13,2) = 19: per-point certificates with an integer split (formalized)
 
