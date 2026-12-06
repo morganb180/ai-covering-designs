@@ -1,3 +1,5 @@
+> Historical progress log from the thirteen-case stage (v2). The final state is fourteen cases, all machine-checked; see README.md and MANUSCRIPT_NOTES.md.
+
 # PROGRESS (Lean formalization of pair covering numbers)
 
 Last update: 2026-12-05 18:30 (Europe/Helsinki). Nothing published, pushed or submitted.

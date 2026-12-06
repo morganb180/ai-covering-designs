@@ -1,10 +1,10 @@
 ---
-title: "Response to the third-round referee report on v4 and to the round-4 revision directions: v5"
+title: "Response to the third-round referee report on v4, the round-4 revision directions, and the final review of v5: v6"
 author: "Morgan Brown (with computational assistance from Grok, xAI)"
-date: "5 December 2026"
+date: "6 December 2026"
 ---
 
-We thank the referee for independently checking the 159 checksums of v4, the 19-block witness for $(48,13)$ and the three per-point implementations. This document answers (Part I) the seven points of the third-round report and (Part II) the ten revision directions of round 4 (research scope frozen at fourteen values; paper reframed around the integer certificates and their Lean verification). **Nothing has been published, pushed, posted or submitted**; the archive is `pair-covering-revision-v5.tgz`, the paper is `preprint/main.pdf` (v5, 24 pages, no overfull boxes).
+We thank the referee for independently checking the 159 checksums of v4, the 19-block witness for $(48,13)$ and the three per-point implementations, and later for independently extracting the v5 archive, verifying both checksum manifests, and executing `verify_witnesses.sh` and `tool/check_certificates.py`. This document answers (Part I) the seven points of the third-round report, (Part II) the ten revision directions of round 4 (research scope frozen at fourteen values; paper reframed around the integer certificates and their Lean verification), and (Part III) the eleven points of the final referee review of v5. **Nothing has been posted to a preprint server or submitted to a journal.** Pull request #2, which added the v5 materials, was merged into `main` (merge commit `7e4ae52`) after CI passed at head `06c5167` (jobs `pure-python-checks`, `lean-covering`, `lean-kernel-replay`; https://github.com/morganb180/ai-covering-designs/pull/2). The v5 snapshot is therefore publicly visible in the repository. The v6 release candidate is intended for pull request #3 (https://github.com/morganb180/ai-covering-designs/pull/3), which is not opened and not merged at the time of writing. The archive is `pair-covering-revision-v6.tgz`; the paper is `preprint/main.pdf` (v6, 26 pages, no overfull boxes, no undefined references).
 
 # Part I. Round 3
 
@@ -91,4 +91,49 @@ F4 ($\sum_nc_n\le b-1$) and `verify_all.sh` running `perpoint_dp.py` before `pro
 
 ## R4.10 This response
 
-`response3.md` / `response3.pdf` answers rounds 3 and 4.
+`response3.md` / `response3.pdf` originally answered rounds 3 and 4. Part III below was added in v6 and answers the final review of v5.
+
+# Part III. Round 5 (final referee review of v5)
+
+The research scope remains frozen at the fourteen exact covering numbers. No additional mathematical searches or formalization extensions were made. The archive is `pair-covering-revision-v6.tgz`. Pull request #2 is already merged; the corrected files are prepared for pull request #3, which is unmerged.
+
+## R5.1 Section 4.4: nonpositive LP margins are not “feasible”
+
+*Done.* Profiles for which the LP returns a nonpositive margin are now described as *not excluded by the LP relaxation*. The text states that the absence of a certificate does not establish feasibility (the profile may still be infeasible for the dynamic program, for the per-point system (F4), or for a finer certificate), and that the allowed table is an over-approximation used only in that role. The same wording is used for the linear relaxation of cell $(3,10)$ of $(48,13)$.
+
+## R5.2 Section 4.1: certificates imply DP infeasibility, but not conversely
+
+*Done.* Section 4.1 now states that a valid certificate implies infeasibility for the exact local lemma (the dynamic program), because the proof of Proposition 4 shows that no histogram satisfying (F1)--(F3) can exist. The converse need not hold: the criterion is a Lagrangian-dual relaxation with integer multipliers, so a duality or integrality gap is possible, and a profile that is infeasible for the dynamic program need not admit a certificate of this particular form. A profile without a certificate is therefore not excluded by this method; it is kept in the allowed table, which can only weaken the local lemma and cannot make it unsound.
+
+## R5.3 The “Table ??” reference in Corollary 11
+
+*Done.* The broken `
+ef{tab:prov}` now points to Table 3 (`tab:wit`, the provenance of the fourteen upper-bound designs). The v6 PDF has no undefined references and no “??” in the text (checked in the LaTeX log and in the extracted PDF text).
+
+## R5.4 Duplicate $(48,13)$ row in Table 1
+
+*Done.* The second $(48,13)$ row, which had been repeated below the rule among the further cases, is removed, as is the double midrule. The caption now says that each of the fourteen claimed cases appears exactly once above the rule, and that the two rows below the rule are the further cases of Section 6.3 (Conjecture 13).
+
+## R5.5 Stale references to thirteen results
+
+*Done.* Current-state wording in the manuscript, `README.md`, `SUMMARY.md`, `NOVELTY.md`, `LITERATURE.md`, the response, the Lean README and notes, and `Axioms.lean` (a comment only) now refers to fourteen results. Historical references are retained where they are intentional (for example the original thirteen cases in the literature discussion, and “the other thirteen values” for the cases that do not need the per-point refinement). $(81,21)$ and $(91,25)$ are marked as not claimed in Table 5.
+
+## R5.6 The two unresolved supplementary results are conjectures
+
+*Done.* Section 6.3 now states Conjecture 13: $C(58,16,2)=18$ and $C(76,21,2)=18$. The upper bounds are established by the verified LJCR 1.2.1 designs. The matching lower bounds are not: what is on record is a two-solver statement (CP-SAT and HiGHS on the per-point model) that $b=17$ is impossible, together with an unfinished solver-free cell check and no Lean verification. The paper no longer writes these as established equalities or as singleton sets.
+
+## R5.7 Certificate counts
+
+*Done, and checked against the certificate files and `tool/check_certificates.py`.* There are between 6 and 16 pooled Lagrangian certificates per case, 162 in total (the column of Table 4 sums to 162). For $(48,13)$ there are seven additional per-point certificates in `certs4.json`. `tool/check_certificates.py` re-checks the 162 pooled certificates and does not cover the seven per-point certificates, which are checked in Lean only; this is now stated in Section 4.4 and in the caption of Table 4.
+
+## R5.8 $E=0$ is not automatically a perfect covering
+
+*Done.* Section 4.5 now says that zero degree excess, $E=0$, means that every point has the minimum degree $r_0$. It is a perfect covering (every pair covered exactly once) only if in addition $s_0=0$; with $s_0>0$ the covering still has repeated pairs. The paper also distinguishes degree excess $E$ from pair excess $s(y)$. The same wording is used in the Lean README and notes.
+
+## R5.9 Editorial consistency pass
+
+*Done.* Attribution and third-party licensing are set out in a new paragraph of the data-availability section and in `LICENSE` (LJCR 1.2.1 and the Canli design are CC BY 4.0; a few designs copied from archived Covering Repository pages have no separate licence statement and are included as factual data with attribution). The Horsley and Gordon--Kuperberg--Patashnik bibliography entries are completed; a Canli entry is added and cited; the LJCR 1.2.1 date is corrected to 10 November 2026. Table numbering is consistent (Tables 1--5, with Corollary 11 pointing to Table 3). Terminology for feasibility, certificates and $E=0$ is as in R5.1, R5.2, R5.7 and R5.8. The LaTeX log has no undefined references and no overfull boxes.
+
+## R5.10--R5.11 The v6 archive, and the pull request
+
+The v6 manuscript, the reproducibility archive, the Lean source and the CI workflow are in `pair-covering-revision-v6.tgz`. Because pull request #2 was already merged (commit `7e4ae52`), these files are prepared for pull request #3, which is not opened and not merged. The v5 CI on pull request #2 was green at head `06c5167`. The v6 files have not yet been through GitHub CI; `lake build` and the axiom check are re-run on the v6 tree as part of preparing the archive. Nothing has been posted to Zenodo or submitted.

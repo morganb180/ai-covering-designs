@@ -1,9 +1,11 @@
-# Proposed replacement for .github/workflows/pair-covering-exact-values.yml in PR #2.
+# Workflow for .github/workflows/pair-covering-exact-values.yml of the repository (pair-covering-exact-values/ layout).
 # It keeps the pure-Python job, extends the Lean job from the single C(73,17,2) theorem to the general framework plus
 # all fourteen exact values, and adds a matrix job that replays every module through the Lean kernel in its own process.
 # Lean and mathlib are pinned by lean-toolchain and lake-manifest.json:
 # leanprover/lean4:v4.37.0-rc2 and mathlib commit 0c200c9b54fe785fbaeea52be8f47c60245788bc.
-# NOT YET RUN ON GITHUB: this workflow has only been checked as YAML and by running its commands by hand on the build box.
+# v5 of this workflow passed on GitHub Actions on PR #2 at head 06c5167 (jobs: pure-python-checks, lean-covering, lean-kernel-replay);
+# see https://github.com/morganb180/ai-covering-designs/pull/2 (merged as 7e4ae52). The v6 files have not yet been run on GitHub.
+# (The only change to the Lean tree in v6 is a comment in Axioms.lean; the workflow itself is unchanged.)
 name: Pair covering checks
 
 on:

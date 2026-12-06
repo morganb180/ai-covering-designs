@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent exact re-check (pure Python integers, no solver, no scipy) of the integer Lagrangian certificates
-used by the Lean formalization (lean/CoveringC73/certs/certs.json, 13 pooled cases; certs_extra.json for (48,13)).
+used by the Lean formalization (lean/CoveringC73/certs/certs.json and certs_extra.json: 14 cases, 162 pooled certificates; the seven per-point certificates in certs4.json are checked in Lean only).
 For a certificate [A, m1, m2, la, lc, beta] of case (v,k,b) with r0, E, h=k-A it checks
   (1) box inequality:  m1*a*(a+c) + m2*(a+c)^2 - la*a - lc*c >= beta  for all integers 0<=a<=A, 0<=c<=h;
   (2) it refutes the local profile (A,e) when (b-1)*beta > m1*A*(k*r0-v) + m2*k*(k*r0-v+e) - la*(r0-1)*A - lc*((r0-1)*h+e).

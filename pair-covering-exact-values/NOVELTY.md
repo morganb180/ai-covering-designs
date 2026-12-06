@@ -78,7 +78,7 @@ Bryant, Buchanan, Horsley, Maenhaut, Scharaschkin, Combinatorica 31(5) 507-528:
 - Thm 3.4 (lambda=1): (v+1)=0 mod (k-1), v(v+1)=0 mod k(k-1), v<=k^2-k-1 (+exceptions) => C>=L+1. Fails for all 15 cases.
 - Thm 4.2 (lambda=1): v=0 mod (k-1), v^2+k-1=0 mod k(k-1), v<=k^2-2k+1 => C>=L+1. Holds only for (56,15) (the paper lists it): C(56,15,2)>=16. Ours 19.
 - 'Well-known' C>=L+1 if (v-1)=0 mod (k-1) and v(v-1)=1 mod k: fails for (73,13) (=4 mod 13) and (81,21) (=12 mod 21).
-VERDICT: neither paper proves any of our 13 lower bounds (nor (91,25), (81,21)). Weaker bounds: (56,15)>=16 (BBHMS), (73,13)>=38 and (81,21)>=19 (Todorov 3.1(A)). Nothing beyond Schoenheim for the other 12. No claim downgraded.
+VERDICT: neither paper proves any of our 14 lower bounds (nor (91,25), (81,21), which are not claimed). Weaker bounds: (56,15)>=16 (BBHMS), (73,13)>=38 and (81,21)>=19 (Todorov 3.1(A)). Nothing beyond Schoenheim for the other cases among the sixteen checked. No claim downgraded.
 The earlier 'Todorov unresolved' caveat is closed for these papers. Still unread: Todorov's 1985/1984 papers, Mills' survey.
 
 
@@ -91,3 +91,6 @@ LJCR/Covering Repository live entry (tool/results_gap1.jsonl and live/live_t2.js
 
 ## v5 freeze (5 Dec 2026)
 The research scope is frozen at fourteen exact values: the novelty checks above and in the paper cover exactly these fourteen (the original thirteen plus (48,13)). No further search for covering numbers was run in v5. (58,16) and (76,21) are unresolved further cases, not claimed (paper Section 6.3).
+
+## v6 (6 Dec 2026)
+No further search for covering numbers was run in v6. The two unresolved further cases are stated only as a conjecture (paper Section 6.3, Conjecture 13): we conjecture $C(58,16,2)=18$ and $C(76,21,2)=18$. The upper bounds are verified LJCR 1.2.1 designs; the matching lower bounds are not established (two-solver evidence only; the solver-free cell checks are unfinished; they are not formalized).

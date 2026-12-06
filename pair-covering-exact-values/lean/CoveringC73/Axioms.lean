@@ -34,7 +34,7 @@ open CoveringC73 CoveringC73.Gen
 #print axioms Covers.mono
 #print axioms lt_coveringNumber_of_not_covers
 
--- Thirteen exact values (generic checker + kernel-checked witnesses)
+-- Fourteen exact values (generic checker + kernel-checked witnesses)
 #check @coveringNumber_73_17_2_eq_gen
 #check @isLeast_73_17_2_gen
 #check @coveringNumber_36_10_2_eq
