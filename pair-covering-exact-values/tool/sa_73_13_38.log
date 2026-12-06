@@ -1,0 +1,13 @@
+C(73,13,2), b=38: r0=6 s0=0 E=56; >= 17 low points
+  A= 4 low/ 9 non-low: possible e = [11, 12, 13]..56
+  A= 5 low/ 8 non-low: possible e = [20, 21, 22]..56
+  A= 6 low/ 7 non-low: possible e = []
+  A= 7 low/ 6 non-low: possible e = []
+  A= 8 low/ 5 non-low: possible e = []
+  A= 9 low/ 4 non-low: possible e = []
+  A=10 low/ 3 non-low: possible e = []
+  A=11 low/ 2 non-low: possible e = []
+  A=12 low/ 1 non-low: possible e = []
+  A=13 low/ 0 non-low: possible e = []
+  surviving L: []
+RESULT: IMPOSSIBLE => C(73,13,2) >= 39

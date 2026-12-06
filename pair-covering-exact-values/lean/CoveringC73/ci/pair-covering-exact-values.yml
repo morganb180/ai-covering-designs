@@ -1,0 +1,124 @@
+# Proposed replacement for .github/workflows/pair-covering-exact-values.yml in PR #2.
+# It keeps the pure-Python job, extends the Lean job from the single C(73,17,2) theorem to the general framework plus
+# all fourteen exact values, and adds a matrix job that replays every module through the Lean kernel in its own process.
+# Lean and mathlib are pinned by lean-toolchain and lake-manifest.json:
+# leanprover/lean4:v4.37.0-rc2 and mathlib commit 0c200c9b54fe785fbaeea52be8f47c60245788bc.
+# NOT YET RUN ON GITHUB: this workflow has only been checked as YAML and by running its commands by hand on the build box.
+name: Pair covering checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pure-python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quick archive verification (witnesses, per-point cells, 162 certificates)
+        run: bash pair-covering-exact-values/verify_all.sh --quick
+      - name: Exact re-check of all integer certificates
+        run: python3 pair-covering-exact-values/tool/check_certificates.py
+      - name: All fourteen solver-free lower-bound checks
+        run: bash pair-covering-exact-values/run_all_checks.sh
+
+  lean-covering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: pair-covering-exact-values/lean/CoveringC73
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check pinned versions
+        run: |
+          grep -qx 'leanprover/lean4:v4.37.0-rc2' lean-toolchain
+          grep -q '"rev": "0c200c9b54fe785fbaeea52be8f47c60245788bc"' lake-manifest.json
+      - name: Generated case files are in sync with certs/certs.json and witnesses/
+        run: |
+          python3 tools/gen_cases.py
+          git diff --exit-code -- CoveringC73/Cases CoveringC73/Cases.lean
+      - name: Fetch mathlib cache
+        run: lake exe cache get
+      - name: Build (general framework + 14 cases + sanity tests)
+        run: time lake build
+      - name: Axioms of every final theorem
+        run: |
+          lake env lean Axioms.lean | tee axioms.out
+          n=$(grep -c "depends on axioms" axioms.out)
+          ok=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.out)
+          echo "axiom lines: $n, standard: $ok"
+          test "$n" -ge 51
+          test "$n" -eq "$ok"
+          if grep -E "sorryAx|ofReduceBool|error" axioms.out; then exit 1; fi
+      - name: Forbidden tokens
+        run: |
+          # The only allowed matches are two prose lines in the Upper.lean docstring.
+          bad=$(grep -rnwE "sorry|admit|native_decide|axiom|implemented_by|extern|unsafe|opaque" --include=*.lean CoveringC73 CoveringC73.lean \
+            | grep -vE '^CoveringC73/Upper.lean:1[01]:' || true)
+          if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
+
+  # Kernel replay with `leanchecker`, ONE PROCESS PER MODULE.
+  # Replaying the aggregator module CoveringC73.Cases (which imports all 14 case modules) in a single process was killed
+  # by the OS (exit 137) on a 15 GB machine, so it is deliberately not replayed.  Measured on the build box with mathlib
+  # already built: 27 modules, 6-30 s each, peak resident memory 2.9-3.6 GB per module and 4.9 GB for CoveringC73.Upper
+  # (logs/leanchecker_per_module.log).  GitHub's ubuntu-latest runners (16 GB for public repositories) are sufficient;
+  # a runner with less than about 6 GB of RAM is not.
+  lean-kernel-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - CoveringC73.Defs
+          - CoveringC73.Upper
+          - CoveringC73.Lower
+          - CoveringC73.Main
+          - CoveringC73.General.Counting
+          - CoveringC73.General.Local
+          - CoveringC73.General.Accounting
+          - CoveringC73.General.Checker
+          - CoveringC73.General.PerPoint
+          - CoveringC73.General.Checker4
+          - CoveringC73.General.Witness
+          - CoveringC73.General.Final
+          - CoveringC73.Cases.C36_10
+          - CoveringC73.Cases.C46_13
+          - CoveringC73.Cases.C48_13
+          - CoveringC73.Cases.C52_14
+          - CoveringC73.Cases.C56_15
+          - CoveringC73.Cases.C62_17
+          - CoveringC73.Cases.C65_14
+          - CoveringC73.Cases.C66_18
+          - CoveringC73.Cases.C67_18
+          - CoveringC73.Cases.C69_19
+          - CoveringC73.Cases.C70_15
+          - CoveringC73.Cases.C73_13
+          - CoveringC73.Cases.C73_17
+          - CoveringC73.Cases.C80_22
+          - CoveringC73.Sanity
+    defaults:
+      run:
+        working-directory: pair-covering-exact-values/lean/CoveringC73
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache
+        run: lake exe cache get
+      - name: Build the module and its dependencies
+        run: lake build ${{ matrix.module }}
+      - name: Replay the module through the kernel (records wall-clock time and peak RAM)
+        run: python3 tools/leanchecker_per_module.py ${{ matrix.module }}

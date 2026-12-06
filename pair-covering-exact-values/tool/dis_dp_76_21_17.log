@@ -1,0 +1,18 @@
+C(76,21,2), b=17: r0=4 s0=5 E=53; >= 23 low points
+  A= 7 low/14 non-low: possible e = [16, 17, 18]..53
+  A= 8 low/13 non-low: possible e = []
+  A= 9 low/12 non-low: possible e = []
+  A=10 low/11 non-low: possible e = []
+  A=11 low/10 non-low: possible e = []
+  A=12 low/ 9 non-low: possible e = []
+  A=13 low/ 8 non-low: possible e = []
+  A=14 low/ 7 non-low: possible e = []
+  A=15 low/ 6 non-low: possible e = []
+  A=16 low/ 5 non-low: possible e = []
+  A=17 low/ 4 non-low: possible e = []
+  A=18 low/ 3 non-low: possible e = []
+  A=19 low/ 2 non-low: possible e = []
+  A=20 low/ 1 non-low: possible e = []
+  A=21 low/ 0 non-low: possible e = []
+  surviving L: [24, 25]
+RESULT: not ruled out

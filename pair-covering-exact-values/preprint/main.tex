@@ -1,0 +1,571 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Fourteen Exact Pair-Covering Numbers via Degree Counting\\ and Formally Verified Integer Certificates}
+\author{Morgan Brown\\[2pt]
+\small with computational assistance from Grok (xAI)}
+\date{Draft for review, revised 5 December 2026 (v5). Not peer reviewed; not submitted or posted.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A $(v,k,2)$ covering design is a family of $k$-subsets (blocks) of a $v$-set such that every pair of points lies in at least one block; $C(v,k,2)$ is the minimum number of blocks. We generalize Thomas Ball's degree-counting proof of $C(41,9,2)=27$ and replace its case analysis by \emph{integer Lagrangian certificates}: a short list of integer vectors, checked by exact arithmetic, shows that no block of a hypothetical smaller covering can have an unwanted local profile; a knapsack count over the blocks through a minimum-degree point then finishes the proof. In six cases a single counting inequality finishes it, and the inequality used for $C(73,17,2)$ is one member of a family of tangent inequalities. Applied to cases in which the best known upper bound exceeds the best known lower bound by one, the method gives fourteen exact values:
+$C(36,10,2)=18$, $C(46,13,2)=17$, $C(48,13,2)=19$, $C(52,14,2)=19$, $C(56,15,2)=19$, $C(62,17,2)=18$, $C(65,14,2)=28$, $C(66,18,2)=18$, $C(67,18,2)=19$, $C(69,19,2)=18$, $C(70,15,2)=28$, $C(73,13,2)=39$, $C(73,17,2)=23$ and $C(80,22,2)=18$.
+The certificates are found by linear programming, but the solver need not be trusted: all fourteen lower bounds and upper bounds are machine-checked end to end in Lean~4 with mathlib (no \texttt{sorry}, no \texttt{native\_decide}, standard axioms only), where the integer certificates are verified exactly; the formalized domain is $1\le E<v$, and $C(48,13,2)$ needs a finer, per-point version of the local conditions. Independently, three implementations (a CP-SAT model, a MILP block-type model and a solver-free exhaustive dynamic program) corroborate every lower bound. The Lean project was built locally and has not yet run in public continuous integration. To our knowledge, no prior proof of any of these fourteen values exists.
+\end{abstract}
+
+\section{Introduction}
+Let $V$ be a set of $v$ points. A \emph{$(v,k,2)$ covering} is a collection of $k$-subsets of $V$ (blocks) such that every $2$-subset of $V$ is contained in at least one block. The \emph{covering number} $C(v,k,2)$ is the smallest possible number of blocks. The classical lower bound is the Sch\"onheim bound~\cite{schonheim1964}
+\[
+  C(v,k,2)\;\ge\; L(v,k) \;=\; \left\lceil \frac{v}{k}\left\lceil \frac{v-1}{k-1}\right\rceil\right\rceil ,
+\]
+which comes from the fact that every point must lie in at least $r_0=\lceil (v-1)/(k-1)\rceil$ blocks. For pair coverings with large blocks the Sch\"onheim bound is often not attained. Horsley~\cite{horsley2017} gave stronger general bounds, and these are the source of many lower bounds in the La Jolla Coverings Repository (LJCR)~\cite{ljcr121} and its successor, the Covering Repository~\cite{coveringrepository}.
+
+In November 2026 Thomas Ball proved $C(41,9,2)=27$~\cite{ball41} with a short argument that counts the degrees of points and the way the blocks through a minimum-degree point meet the rest of the design. In this note we extract a general method from that argument, automate it, and apply it to pair-covering cases with $v\le 100$ in which the upper bound $U$ exceeds the lower bound by exactly one: all such cases in LJCR~1.2.1, re-checked against the live Covering Repository, plus some cases that newly appear on the live site. For fourteen such cases the method shows that $U-1$ blocks are impossible, which settles $C(v,k,2)=U$ (Table~\ref{tab:main}).
+
+\paragraph{Status of the claim.} This is a draft and has not been peer reviewed. ``New'' means that we found no prior proof of these values on the live Covering Repository, in LJCR version~1.2.1, in a paginated Zenodo search, on arXiv, or in the papers discussed in Section~\ref{sec:related}. We have read in full, and evaluated case by case, the two closest prior papers, Todorov~\cite{todorov1989} and Bryant et al.~\cite{bbhms2011}; neither proves any of our bounds (Section~\ref{sec:todorov}). For Mills's survey~\cite{mills1979} and Todorov's earlier papers~\cite{todorov1981,todorov1984,todorov1985a,todorov1985b} we have not been able to read the full texts (they are not freely available); we used their zbMATH reviews and metadata, the way they are cited by the papers we did read, and their stated ranges of parameters, which exclude the thirteen original cases; for $(48,13)$ we applied the same checks (Section~\ref{sec:verif}) (Section~\ref{sec:related}). The qualified wording ``to our knowledge, no prior proof'' is deliberate.
+
+\paragraph{Contributions and structure.} (1) Section~\ref{sec:method} states the local block lemma, the accounting lemma and the knapsack count. (2) Section~\ref{sec:73} proves $C(73,17,2)=23$ by hand from one inequality. (3) Section~\ref{sec:cert} turns this into a general \emph{certificate criterion} (Proposition~\ref{prop:cert}), a family of reusable tangent inequalities (Lemma~\ref{lem:tangent}), a pure-count criterion that closes six of the cases (Proposition~\ref{prop:purecount}, Corollary~\ref{cor:six}), an account of how linear programming finds the certificates and why it need not be trusted, and the formalized domain $1\le E<v$. (4) Section~\ref{sec:lean} describes the Lean~4 formalization of all fourteen values. (5) Section~\ref{sec:verif} reports the independent computational corroboration (the dynamic program and two solver models), the per-point refinement needed for $C(48,13,2)$, and two further cases that are \emph{not} claimed.
+
+\section{The generalized degree-counting method}\label{sec:method}
+
+\paragraph{Domain.} The method is stated for integers $v,k,b$ with
+\[
+ 2\le k\le v \qquad\text{and}\qquad 0\le E<v,\qquad\text{where } r_0=\Big\lceil\frac{v-1}{k-1}\Big\rceil,\ E=bk-v\,r_0 .
+\]
+The condition $k\ge2$ is needed for $r_0$ to be defined, and $k\le v$ is needed to pad blocks to size $k$ (below). The condition $0\le E<v$ is what guarantees a low point (Lemma~\ref{lem:low}). If $E<0$ then $b$ blocks are impossible outright (see Lemma~\ref{lem:low}(i)); if $E\ge v$ the method as stated gives no low point and is not applied. Every instance in this paper satisfies the domain: Table~\ref{tab:domain} lists $r_0$, $s_0$, $E$ and $v-E$ for each ruled-out value $b=U-1$, and the checkers enforce it (\texttt{assert 2<=k<=v and 0<=E<v}). The Lean formalization is stated on the smaller domain $1\le E<v$ (Section~\ref{sec:domain}); every instance in this paper also satisfies that.
+
+\paragraph{Indexed families and padding.} Throughout, ``$b$ blocks'' means an \emph{indexed family} $(B_1,\dots,B_b)$ of $k$-subsets of $V$, so the same $k$-subset may occur at several indices. Degrees and pair multiplicities are counted over indices: $d(y)=\#\{i: y\in B_i\}$ and $\lambda_{yz}=\#\{i:\{y,z\}\subseteq B_i\}$. The identities $\sum_y d(y)=bk$ and $\sum_{z\ne y}\lambda_{yz}=d(y)(k-1)$ hold for indexed families, and the counting arguments below never use that the $B_i$ are distinct; a block that repeats an earlier one simply contributes repeated pairs, which the excess $s(y)$ and (F2), (F3) account for (in the local lemma a repeat of $B_0$ is another block with $a_j=A$, $c_j=h$).
+Allowing repeats is what makes the argument cover a hypothetical \emph{smaller} covering. Suppose some family of $b'\le b$ blocks, each of size at most $k$, covers all pairs of $V$ (this is what $C(v,k,2)\le b'$ means). Since $k\le v$, we may enlarge every block of size $<k$ to size exactly $k$ by adding arbitrary further points, and append $b-b'$ arbitrary $k$-subsets, repeating blocks if necessary; every pair that was covered stays covered. The result is an indexed family of exactly $b$ blocks of exactly $k$ distinct points covering all pairs. Hence if no such $b$-family exists then $C(v,k,2)>b'$ for every $b'\le b$, and in particular $C(v,k,2)\ge b+1$. Conversely, deleting repeated indices from a covering never destroys coverage, so the minimum size is the same whether coverings are taken as sets or as indexed families of blocks; the padding is therefore sound and costs nothing.
+
+\begin{table}[h]
+\centering\small
+\caption{Domain check ($2\le k\le v$, $0\le E<v$; the Lean checker needs $1\le E<v$, which also holds in every row) for every ruled-out value $b=U-1$. By Lemma~\ref{lem:low} there are at least $v-E\ge1$ low points. The last two rows are the two further cases of Section~\ref{sec:further}, which are not claimed.}\label{tab:domain}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(v,k)$ & $b$ & $r_0$ & $s_0$ & $E$ & $v-E$\\
+\midrule
+$(36,10)$ & 17 & 4 & 1 & 26 & 10\\
+$(46,13)$ & 16 & 4 & 3 & 24 & 22\\
+$(48,13)$ & 18 & 4 & 1 & 42 & 6\\
+$(52,14)$ & 18 & 4 & 1 & 44 & 8\\
+$(56,15)$ & 18 & 4 & 1 & 46 & 10\\
+$(62,17)$ & 17 & 4 & 3 & 41 & 21\\
+$(65,14)$ & 27 & 5 & 1 & 53 & 12\\
+$(66,18)$ & 17 & 4 & 3 & 42 & 24\\
+$(67,18)$ & 18 & 4 & 2 & 56 & 11\\
+$(69,19)$ & 17 & 4 & 4 & 47 & 22\\
+$(70,15)$ & 27 & 5 & 1 & 55 & 15\\
+$(73,13)$ & 38 & 6 & 0 & 56 & 17\\
+$(73,17)$ & 22 & 5 & 8 & 9 & 64\\
+$(80,22)$ & 17 & 4 & 5 & 54 & 26\\
+\midrule
+\midrule
+$(48,13)$ & 18 & 4 & 1 & 42 & 6\\
+$(58,16)$ & 17 & 4 & 3 & 40 & 18\\
+$(76,21)$ & 17 & 4 & 5 & 53 & 23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Degrees, excess and low points}
+A point lying in $d$ blocks meets at most $d(k-1)$ other points, so every degree satisfies $d\ge r_0=\lceil (v-1)/(k-1)\rceil$. For a point $y$ of degree $d$ define its \emph{excess}
+\[
+ s(y) \;=\; d(k-1)-(v-1)\;=\;\sum_{z\ne y}(\lambda_{yz}-1)\;\ge 0,
+\]
+where $\lambda_{yz}$ is the number of blocks containing $\{y,z\}$; thus $s(y)$ counts repeated pairs at $y$. A point is \emph{low} if $d=r_0$; its excess is $s_0=r_0(k-1)-(v-1)$. Counting incidences,
+\[
+ \sum_y (d(y)-r_0) \;=\; E \;:=\; bk - v r_0,
+\]
+so at most $E$ points are non-low and at least $v-E$ points are low. (This is Ball's first step for $C(41,9,2)$, where $r_0=5$, $E=29$ and there are at least $12$ low points.) We record this step with its hypotheses.
+
+\begin{lemma}[Existence of low points]\label{lem:low}
+Let $2\le k\le v$ and let $(B_1,\dots,B_b)$ be an indexed family of $k$-subsets of a $v$-set $V$ covering all pairs. Then (i) every point has degree $d(y)\ge r_0$, so $E=bk-vr_0\ge0$; (ii) $\sum_y(d(y)-r_0)=E$, hence at most $E$ points are non-low; and (iii) if $E<v$ then at least $v-E\ge1$ points are low, i.e.\ a low point exists.
+\end{lemma}
+\begin{proof}
+(i) A point $y$ must share a block with each of the $v-1$ other points and lies in $d(y)$ blocks, each containing $k-1$ other points, so $d(y)(k-1)\ge v-1$, i.e.\ $d(y)\ge r_0$ (this uses $k\ge2$). Summing, $bk=\sum_yd(y)\ge vr_0$. (ii) $\sum_yd(y)=bk$ (each block has exactly $k$ points, using $k\le v$ for the padding above), so $\sum_y(d(y)-r_0)=bk-vr_0=E$. Each summand is a nonnegative integer by (i), and each non-low point contributes at least $1$, so there are at most $E$ non-low points. (iii) Hence at least $v-E$ low points, and $v-E\ge1$ when $E<v$. (No hypothesis beyond $E<v$ is needed; in particular the argument is elementary and not a citation to Ball's proof.)
+\end{proof}
+
+\subsection{The local block lemma}
+Fix a block $B_0$ containing at least one low point. Let $A$ be the number of low points in $B_0$, $h=k-A$ the number of non-low points, and $e\ge h$ the total extra degree $\sum (d-r_0)$ of the non-low points of $B_0$. For each of the other $b-1$ blocks $B_j$ let $a_j$ and $c_j$ be the numbers of low and non-low points of $B_0$ that it contains, and $n_j=a_j+c_j$. Then:
+\begin{enumerate}
+ \item[(F1)] $0\le a_j\le A$, $0\le c_j\le h$, $\sum_j a_j=(r_0-1)A$ and $\sum_j c_j=(r_0-1)h+e$.
+ \item[(F2)] $\sum_j a_j(a_j+c_j-1)\le s_0A$. Indeed a low point $y\in B_0$ already meets every point of $B_0$ inside $B_0$, so each further point of $B_0$ in one of $y$'s other blocks is a repeated pair at $y$, and $y$ has only $s_0$ repeats.
+ \item[(F3)] $\sum_j n_j(n_j-1)\le k s_0+(k-1)e$, the same count summed over all points of $B_0$ (a point of degree $r_0+t$ has excess $s_0+(k-1)t$).
+\end{enumerate}
+(A per-point refinement of (F2) and (F3), used by the CP-SAT model and discussed in Section~\ref{sec:disagree}, is strictly stronger for some parameter sets; it is needed for $C(48,13,2)$ (and for the two further cases of Section~\ref{sec:further}), but not for the other thirteen values.)
+These are finitely many integer conditions on the multiset $\{(a_j,c_j)\}$, which we call the \emph{histogram} of $B_0$. For each $A$ we determine, by exhaustive search over histograms, whether (F1)--(F3) can be satisfied and, if so, the least admissible $e$. The output is a \emph{local block lemma} of the form: \emph{a block through a low point contains at most $A_{\max}$ low points, and if it contains $A$ low points its non-low points carry extra degree at least $e_{\min}(A)$.}
+
+\subsection{The knapsack count}\label{sec:knap}
+For $A\in\{1,\dots,k\}$ let $\mathrm{Feas}(A)\subseteq\{h,\dots,E\}$ ($h=k-A$; $\{0\}$ if $h=0$) be the set of values $e$ for which the histogram conditions (F1)--(F3) have a solution; this is what the local lemma computes. A block through a low point that has $A$ low points must have its non-low points' extra degree $e\in\mathrm{Feas}(A)$.
+
+Fix a low point $x$ and let $B_1,\dots,B_{r_0}$ be its blocks. Let $L$ be the actual number of low points, $H=v-L$ the number of non-low points, $N$ the set of non-low points, and $t(z)=d(z)-r_0\ge1$ for $z\in N$, so that $E=\sum_{z\in N}t(z)$. Let $A_i$ be the number of low points of $B_i$ (including $x$), $e_i$ the total extra degree of the non-low points of $B_i$, and
+\[
+ q=\sum_{i=1}^{r_0}(A_i-1),\qquad D=L-1+s_0-q .
+\]
+
+\begin{lemma}[Accounting lemma]\label{lem:acc}
+In this setting, $L-1\le q\le L-1+s_0$ (so $D\ge0$ and $D\le s_0$), and
+\[
+ E+D\;\le\;\sum_{i=1}^{r_0}e_i\;\le\;E+D\,(E-H+1)\qquad\text{if } H\ge1,
+\]
+while if $H=0$ then $E=0$, $D=0$ and $\sum_i e_i=0$.
+\end{lemma}
+\begin{proof}
+The blocks $B_1,\dots,B_{r_0}$ contain $r_0(k-1)=v-1+s_0=(L-1)+H+s_0$ slots for points other than $x$. Every other point $z$ occupies $m(z)\ge1$ of these slots, because the blocks through $x$ must cover every pair $\{x,z\}$. The low points other than $x$ occupy $q=\sum_{z\text{ low},z\ne x}m(z)\ge L-1$ slots, and the non-low points occupy $\sum_{z\in N}m(z)=(L-1)+H+s_0-q=H+D$ slots. Since $m(z)\ge1$ on $N$ we get $\sum_{z\in N}m(z)\ge H$, that is $q\le L-1+s_0$. Moreover $\sum_{z\in N}(m(z)-1)=D$.
+
+A non-low point $z$ lying in $m(z)$ of these blocks contributes $m(z)\,t(z)$ to $\sum_i e_i$, so $\sum_i e_i=\sum_{z\in N}m(z)t(z)=E+\sum_{z\in N}(m(z)-1)t(z)$. For the lower bound use $t(z)\ge1$: the second term is at least $\sum_{z\in N}(m(z)-1)=D$. For the upper bound, note that each $t(y)\ge1$ for $y\ne z$, so $t(z)\le E-(H-1)=E-H+1$; the second term is then at most $D(E-H+1)$. If $H=0$ there are no non-low points, so $E=\sum_{z\in N}t(z)=0$, $D=0$ and $\sum_ie_i=0$.
+\end{proof}
+
+\noindent\textbf{The knapsack.} For each candidate $L$ with $v-E\le L\le v$ (so $H=v-L\le E$; for $H=0$ one needs $E=0$), $b$ blocks are consistent with $L$ low points only if there exist $A_1,\dots,A_{r_0}\in\{1,\dots,k\}$ and $e_i\in\mathrm{Feas}(A_i)$ with
+\[
+ L-1\le q\le L-1+s_0\quad\text{and}\quad E+D\le\sum_i e_i\le E+D\,(E-H+1),\qquad D=L-1+s_0-q .
+\]
+If no $L$ admits such a choice, then $b$ blocks are impossible and $C(v,k,2)\ge b+1$. This is a bounded knapsack over $r_0$ items and is solved exhaustively. In the simplest cases it reduces to a one-line count: the $r_0$ blocks hold at most $r_0(A_{\max}-1)$ other low points, fewer than the at least $v-E-1$ that must appear. (Remark~\ref{rem:count}: six of the fourteen cases.)
+
+\paragraph{Agreement with the code.} The standalone checker (\texttt{standalone\_check.py}) implements exactly these conditions: it loops over $L$, skips $H>E$ and $H=0<E$, sets $\texttt{maxdup}=E-(H-1)$ for $H\ge1$, enumerates $(\sum(A_i-1),\sum e_i)$ over all choices, and accepts a state only if $L-1\le q\le L-1+s_0$ and $E+D\le\sum e_i\le E+D\cdot\texttt{maxdup}$ with $D=L-1+s_0-q$ (and $D=0$ forced when $H=0$). As a pruning bound during enumeration it uses the weaker $\sum e_i\le E+s_0\cdot\texttt{maxdup}$, which is implied by $D\le s_0$. We found no discrepancy between the lemma as stated here and the code. A randomized test of the lemma on abstract slot configurations (\texttt{tool/test\_accounting\_lemma.py}) found no violation in $89{,}381$ configurations. We note that the earlier draft's inequality ``$\sum(A_i-1)\ge(v-E)-1$'' was stated for the minimum possible $L$; the lemma above is stated for the actual $L$, which is what the code uses.
+
+\begin{remark}
+Ball's proof of $C(41,9,2)=27$~\cite{ball41} is the case $s_0=0$, where the blocks through a low point partition the other points into classes; his class-capacity inequality plays the role of our local lemma. The idea of the method is Ball's. The generalization and its automation are ours, and any errors are our own.
+\end{remark}
+
+\section{A worked proof: $C(73,17,2)=23$}\label{sec:73}
+The upper bound $23$ is a local-search design by Franco Atzeni, listed on the Covering Repository (entry dated 12/11/2024) and in LJCR~1.2.1. We re-checked the design: $23$ blocks of $17$ points covering all $2{,}628$ pairs. The previous lower bound was the Sch\"onheim bound $22$.
+
+\begin{theorem}
+$C(73,17,2)=23$.
+\end{theorem}
+\begin{proof}
+Suppose $22$ blocks of size $17$ (an indexed family, Section~\ref{sec:method}) cover all pairs of a $73$-set. Write $\lambda(y,z)$ for the number of blocks containing both $y$ and $z$.
+
+\emph{Degrees (Lemma~\ref{lem:low}).} A point $y$ shares a block with each of $72$ other points and each of its blocks has $16$ other points, so $d(y)\ge5=r_0$. A \emph{low} point has $d=5$; then $\sum_{z\ne y}\lambda(y,z)=16\cdot5=80$, i.e.\ the excess is $s_0=80-72=8$. Incidences total $22\cdot17=374=73\cdot5+9$, so $E=9$: at most $9$ points are \emph{non-low} ($d\ge6$), and at least $64$ are low.
+
+\emph{Claim: every block $B_0$ contains at least $4$ non-low points.} Let $B_0$ have $h$ non-low and $A=17-h$ low points, and suppose $h\le3$ (so $A\ge14$). For each of the other $21$ blocks $B_j$ let $a_j$ and $c_j$ be the numbers of low and non-low points of $B_0$ that it contains, so $c_j\le h\le 3$. Then:
+\begin{enumerate}
+ \item[(i)] $\sum_j a_j=4A$, since each low point of $B_0$ lies in exactly $4$ other blocks;
+ \item[(ii)] $\sum_j c_j\ge5h$, since each non-low point lies in at least $5$ other blocks;
+ \item[(iii)] $\sum_j a_j(a_j+c_j)\le 12A$. Indeed, for a low point $y\in B_0$ the $56$ points outside $B_0$ each have $\lambda(y,z)\ge1$, so $\sum_{z\in B_0\setminus\{y\}}\lambda(y,z)\le80-56=24$; the left side equals $16+\sum_{j\ni y}(a_j+c_j-1)$, hence $\sum_{j\ni y}(a_j+c_j-1)\le8$. Summing over the $A$ low points of $B_0$ gives $\sum_ja_j(a_j+c_j-1)\le8A$, and adding $\sum_ja_j=4A$ gives (iii).
+\end{enumerate}
+Now for integers $a\ge0$ and $0\le c\le6$,
+\begin{equation}\label{eq:tangent}
+ a^2+ac\;\ge\;5a-6+c,
+\end{equation}
+because $a^2+ac-5a+6-c=(a-2)(a-3)+c(a-1)$, which is $\ge0$ for $a\ge1$ ($(a-2)(a-3)\ge0$ for every integer $a$, and $c(a-1)\ge0$) and equals $6-c\ge0$ for $a=0$. Summing \eqref{eq:tangent} over the $21$ other blocks and using (i)--(iii),
+\[
+ 12A\;\ge\;\sum_j a_j(a_j+c_j)\;\ge\;5\cdot4A-6\cdot21+\sum_jc_j\;\ge\;20A-126+5h,
+\qquad\text{i.e.}\qquad 8A+5h\le126 .
+\]
+With $A=17-h$ this reads $136-3h\le126$, so $h\ge4$, contradicting $h\le3$ (for $h=3$: $8\cdot14+15=127>126$). This proves the claim.
+
+\emph{Counting.} Fix a low point $x$ (one exists since at most $9$ of the $73$ points are non-low). For every point $z\ne x$ we have $\lambda(x,z)\ge1$, and $\sum_{z\ne x}\lambda(x,z)=80$. The $72-|N|$ low points $z\ne x$ account for at least $72-|N|$ of this sum, where $N$ is the set of non-low points, so $\sum_{z\in N}\lambda(x,z)\le80-(72-|N|)=8+|N|\le17$. On the other hand, $x$ lies in $5$ blocks, each containing at least $4$ non-low points by the claim, and $x$ itself is low; so $\sum_{z\in N}\lambda(x,z)\ge5\cdot4=20$. This contradiction shows that no $22$ blocks cover, hence $C(73,17,2)\ge23$ (Section~\ref{sec:method}, padding), and the design above gives equality.
+\end{proof}
+
+\begin{remark}[Relation to the earlier case analysis]
+Versions v1 and v2 of this draft proved the claim ``$h\ge4$'' by splitting on $A\in\{14,15,16,17\}$ and, for each, on the number $m$ of blocks with $a_j\ge1$, comparing the balanced minimum of $\sum a_j^2$ against the allowance (for example $224>204$ for $A=17$). The tangent-line inequality \eqref{eq:tangent} replaces that analysis by a single linear bound; it is also what makes the argument short enough to formalize. Our computational DP (Section~\ref{sec:verif}) shows that even $A=13$ is impossible, so in fact $h\ge5$, but $h\ge4$ already suffices. The linear form of the argument, including \eqref{eq:tangent} and the final count, was found in a separate effort that formalized this proof in Lean~4 (Section~\ref{sec:lean}); we adopt it here, and we checked the algebra above independently (the identity for $a^2+ac-5a+6-c$, the cases $h=0,\dots,3$, and the inequality $8\cdot13+5\cdot4=124\le126$ at $h=4$ for consistency).
+\end{remark}
+
+\section{Integer certificates}\label{sec:cert}
+The proof for $C(73,17,2)$ in Section~\ref{sec:73} rests on one inequality, $a^2+ac\ge5a-6+c$, summed over the blocks. This section shows that the same idea gives a compact, \emph{machine-checkable} replacement of the dynamic program for the local lemma: a short list of integer vectors (a Lagrangian certificate) refutes every unwanted local profile. All the certificates of the fourteen cases are listed in the archive (\texttt{lean/CoveringC73/certs/}) and re-checked by exact integer arithmetic in Python (\texttt{tool/check\_certificates.py}) and in Lean (Section~\ref{sec:lean}).
+
+\subsection{The certificate criterion}
+Fix $(v,k,b)$ with $r_0$, $s_0$ and $E=bk-vr_0$ as in Section~\ref{sec:method}. Let $B_0$ be a block with $A$ low points and $h=k-A$ non-low points of total excess $e$ (a \emph{local profile} $(A,e)$, with $h\le e\le E$; $e=0$ if $h=0$). For each of the other $b-1$ blocks $B_j$ let $a_j,c_j$ be the numbers of low and non-low points of $B_0$ in $B_j$ and $n_j=a_j+c_j$. Using $kr_0-v=s_0+r_0-1$, the conditions (F1)--(F3) of Section~\ref{sec:method} read
+\begin{equation}\label{eq:F2cert}
+\begin{aligned}
+&0\le a_j\le A,\quad 0\le c_j\le h,\qquad \textstyle\sum_ja_j=(r_0-1)A,\qquad \sum_jc_j=(r_0-1)h+e,\\
+&\textstyle\sum_ja_jn_j\le A\,(kr_0-v),\qquad \sum_jn_j^2\le k\,(kr_0-v+e).
+\end{aligned}
+\end{equation}
+(The last two are $\sum a_j(n_j-1)\le s_0A$ and $\sum n_j(n_j-1)\le ks_0+(k-1)e$ after adding $\sum a_j=(r_0-1)A$ and $\sum n_j=(r_0-1)k+e$.)
+
+\begin{proposition}[Certificate criterion]\label{prop:cert}
+Let $m_1,m_2\ge0$ and $\ell_a,\ell_c$ be integers, put $g(a,c)=m_1a(a+c)+m_2(a+c)^2-\ell_aa-\ell_cc$ and let $\beta$ be an integer with $g(a,c)\ge\beta$ for all integers $0\le a\le A$, $0\le c\le h$. If
+\begin{equation}\label{eq:margin}
+ (b-1)\,\beta\;>\;m_1A(kr_0-v)+m_2k(kr_0-v+e)-\ell_a(r_0-1)A-\ell_c\big((r_0-1)h+e\big),
+\end{equation}
+then no covering with $b$ blocks has a block with local profile $(A,e)$.
+\end{proposition}
+\begin{proof}
+Summing $g(a_j,c_j)\ge\beta$ over the $b-1$ other blocks gives $(b-1)\beta\le m_1\sum a_jn_j+m_2\sum n_j^2-\ell_a\sum a_j-\ell_c\sum c_j$. By \eqref{eq:F2cert} (using $m_1,m_2\ge0$ for the two inequalities and the exact values of $\sum a_j,\sum c_j$) the right side is at most the right side of \eqref{eq:margin}, a contradiction.
+\end{proof}
+
+The criterion has the form of a Lagrangian dual: $(m_1,m_2,\ell_a,\ell_c)$ are multipliers of the four constraints, $\beta$ is the minimum of the separable Lagrangian over one block's box, and \eqref{eq:margin} says that the dual value is positive. It is a \emph{sufficient} condition checked in exact integer arithmetic: the box inequality is a finite check over $(A+1)(h+1)$ integer points, and \eqref{eq:margin} is one integer inequality. It is a relaxation of the exact local lemma (the dynamic program of Section~\ref{sec:pareto}), so a profile that is feasible for the dynamic program may fail to have a certificate; this is harmless for correctness, because a profile without a certificate is simply kept in the table of allowed profiles.
+
+\subsection{A family of reusable tangent inequalities}\label{sec:tangent}
+\begin{lemma}[Tangent inequality]\label{lem:tangent}
+For integers $s\ge1$, $a\ge0$ and $0\le c\le s(s+1)$,
+\[
+ a^2+ac\;\ge\;(2s+1)\,a-s(s+1)+c .
+\]
+\end{lemma}
+\begin{proof}
+For $a\ge1$ the difference of the two sides is $(a-s)(a-s-1)+c(a-1)\ge0$, because $(a-s)(a-s-1)\ge0$ for every integer $a$. For $a=0$ the claim is $0\ge c-s(s+1)$.
+\end{proof}
+\noindent Equation~\eqref{eq:tangent} of Section~\ref{sec:73} is the case $s=2$. Using Lemma~\ref{lem:tangent} as the certificate $m_1=1$, $m_2=0$, $\ell_a=2s+1$, $\ell_c=1$, $\beta=-s(s+1)$ in Proposition~\ref{prop:cert} gives:
+
+\begin{corollary}[Tangent criterion]\label{cor:tangent}
+If $h\le s(s+1)$ for some integer $s\ge1$ and
+\[
+ (b-1)\,s(s+1)\;<\;(2s+1)(r_0-1)A-A(kr_0-v)+(r_0-1)h+e,
+\]
+then no $b$-block covering has a block with local profile $(A,e)$.
+\end{corollary}
+\noindent For $(73,17,22)$ and $s=2$ the condition is $126<20A-12A+4h+e$, i.e.\ $8A+4h+e>126$, and with $e\ge h$ this is exactly the inequality $8A+5h\le126$ of Section~\ref{sec:73}. The tangent criterion alone refutes all profiles with large $A$ (small $h$) in the six cases of Corollary~\ref{cor:six} below ($A\ge14$ for $(73,17)$, $A\ge8$ for $(36,10)$, $A\ge8$ for $(46,13)$, $A\ge9$ for $(56,15)$, $A\ge11$ for $(66,18)$ and $A\ge12$ for $(80,22)$; \texttt{tool/check\_certificates.py}); the remaining profiles need certificates with $m_2>0$ or $\ell_c>1$ in which the quadratic term is balanced against a different tangent point.
+
+\subsection{Pure-count proofs}\label{sec:purecount}
+Let $A_{\max}$ be the largest $A$ for which some profile $(A,e)$ has no certificate; so every block has at most $A_{\max}$ low points. Fix a low point $x$. Each of the $r_0$ blocks through $x$ contains at most $A_{\max}-1$ low points other than $x$, and every one of the at least $v-E-1$ low points $z\ne x$ must lie in one of them, because the pair $\{x,z\}$ is covered. Hence:
+
+\begin{proposition}[Pure count]\label{prop:purecount}
+If $r_0(A_{\max}-1)<v-E-1$ then no $b$-block covering exists.
+\end{proposition}
+\begin{remark}\label{rem:count}
+Proposition~\ref{prop:purecount} needs no excess bookkeeping, no accounting lemma and no knapsack: the certificates of Proposition~\ref{prop:cert} for $A>A_{\max}$ and the single inequality $r_0(A_{\max}-1)<v-E-1$ finish the proof.
+\end{remark}
+\begin{corollary}\label{cor:six}
+$C(73,17,2)=23$, $C(36,10,2)=18$, $C(46,13,2)=17$, $C(56,15,2)=19$, $C(66,18,2)=18$ and $C(80,22,2)=18$.
+\end{corollary}
+\begin{proof}
+For each case take $b=U-1$. The certificates of Appendix~\ref{app:cert} refute every profile $(A,e)$ with $A>A_{\max}$ and $h\le e\le E$ ($A_{\max}=12,3,6,3,5,7$ respectively); these are verified exactly by \texttt{tool/check\_certificates.py} and by Lean. Then $r_0(A_{\max}-1)<v-E-1$ in each case:
+\[
+\begin{array}{lcrcl}
+(73,17): & 5\cdot11=55 & < & 73-9-1 & =63,\\
+(36,10): & 4\cdot2=8 & < & 36-26-1 & =9,\\
+(46,13): & 4\cdot5=20 & < & 46-24-1 & =21,\\
+(56,15): & 4\cdot2=8 & < & 56-46-1 & =9,\\
+(66,18): & 4\cdot4=16 & < & 66-42-1 & =23,\\
+(80,22): & 4\cdot6=24 & < & 80-54-1 & =25.
+\end{array}
+\]
+Proposition~\ref{prop:purecount} gives $C(v,k,2)\ge b+1=U$, and the upper bounds are the designs of Table~\ref{tab:prov}.
+\end{proof}
+\noindent The other eight cases need the knapsack of Section~\ref{sec:knap} (in seven of them only the lower ends $\mathrm{lo}_A$ of the allowed excess intervals are used) and, for $(48,13)$, per-point certificates (Section~\ref{sec:disagree} and Section~\ref{sec:lean}).
+
+\subsection{How the certificates are found, and why the solver is not trusted}\label{sec:lp}
+For a fixed profile $(A,e)$, or an interval of values $e$, the best multipliers solve a small linear program in $(m_1,m_2,\ell_a,\ell_c,\beta,t)$: maximize the margin $t$ subject to $\beta\le g(a,c)$ for every integer point of the box (a linear constraint in the multipliers), $t\le$ \{left side minus right side of \eqref{eq:margin}\} at the endpoints of the interval of $e$ (the margin is linear in $e$), and the normalization $m_1+m_2\le1$. The program \texttt{lean/CoveringC73/certs/gencert.py} solves it with HiGHS through \texttt{scipy.optimize.linprog}, for every $A$ and every $e$ in $[h,E]$: the values with $t\le0$ are the \emph{feasible} profiles and form the interval $[\mathrm{lo}_A,\mathrm{hi}_A]$ of the allowed table; for the others it rounds the real multipliers to integers (trying common denominators $1,2,3,\dots,10^6$), recomputes $\beta$ \emph{exactly} as the minimum of $g$ over the integer box, accepts the result only if \eqref{eq:margin} holds in exact integer arithmetic for every $e$ of the interval, and otherwise bisects the interval of $e$. For $(48,13)$ the per-point certificates of Section~\ref{sec:disagree} are found the same way by \texttt{gencert4.py}: a three-class LP (low points, points with $t=1$, points with $t\ge2$) with an additional term $\nu\,[a\ge1]$ and a bisection on $N$, the number of other blocks that meet the low points of $B_0$.
+
+None of this is trusted. Floating-point LP output is only a \emph{suggestion}: the files \texttt{certs.json}, \texttt{certs\_extra.json} and \texttt{certs4.json} contain only integers, and the Lean theorem \texttt{not\_covers\_of\_caseOK} (and \texttt{not\_covers\_of\_caseOK4}) is proved once, from the definition of a covering, with the \emph{checker} as its hypothesis: Lean evaluates the box inequality at every integer point, inequality~\eqref{eq:margin} for every refuted profile, that every profile $(A,e)$ is either in the allowed table or refuted, and the knapsack count (Section~\ref{sec:lean}). A wrong, rounded or tampered certificate makes the checker return \texttt{false} (negative tests in \texttt{Sanity.lean}); an LP failure only means that more or finer certificates are needed. The same arithmetic is re-done in plain Python by \texttt{tool/check\_certificates.py} (162 certificates in the fourteen cases) which \texttt{verify\_all.sh} runs.
+
+\subsection{The formalized domain}\label{sec:domain}
+The criterion and the Lean checker are used under the explicit domain conditions
+\[
+ 2\le k\le v,\qquad (k-1)(r_0-1)+1<v,\qquad \mathbf{1\le E<v}.
+\]
+The condition $E<v$ guarantees a low point (Lemma~\ref{lem:low}). \emph{Zero excess, $E=0$, i.e.\ a perfect configuration in which every point has degree exactly $r_0$, is outside the scope of the formalized checker}: the table of allowed profiles and the knapsack bounds of Lemma~\ref{lem:acc} are stated for $E\ge1$. The paper's own Lemma~\ref{lem:low} and the Python implementations accept $0\le E<v$, but only $E\ge1$ is machine-checked. All fourteen cases lie in the formalized domain; the excess $E$ takes the values $9,24,26,41,42,42,44,46,47,53,54,55,56,56$.
+
+\section{The fourteen values}
+Table~\ref{tab:main} lists the fourteen cases. ``Sch.'' is the Sch\"onheim bound $L(v,k)$; ``Low $\ge$'' is $v-E$; ``$A_{\max}$'' is the largest number of low points that the local lemma allows in a block through a low point. The upper-bound sources are those listed on the Covering Repository. \begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{New exact values. $b$ is the number of blocks ruled out; $C(v,k,2)=b+1$. ${}^\ast$: the lower bound uses the per-point conditions (F4) of Section~\ref{sec:disagree}; $A_{\max}$ is the same for the pooled and the per-point model.}\label{tab:main}
+\begin{tabular}{@{}lrrrrrrrll@{}}
+\toprule
+$C(v,k,2)$ & Sch. & $b$ & $r_0$ & $s_0$ & $E$ & low $\ge$ & $A_{\max}$ & upper-bound source & checked\\
+\midrule
+$C(36,10,2)=18$ & 15 & 17 & 4 & 1 & 26 & 10 & 3 & LJCR: $2\times(18,5,2)$ & rebuilt\\
+$C(46,13,2)=17$ & 15 & 16 & 4 & 3 & 24 & 22 & 6 & K.\ Sch\"olzel & yes\\
+$C(48,13,2)=19^{\ast}$ & 15 & 18 & 4 & 1 & 42 & 6 & 3 & LJCR: simple construction from $(49,13,2)$ & yes\\
+$C(52,14,2)=19$ & 15 & 18 & 4 & 1 & 44 & 8 & 3 & LJCR: multiple of $(26,7,2)$ & yes\\
+$C(56,15,2)=19$ & 15 & 18 & 4 & 1 & 46 & 10 & 3 & LJCR: $(57,15,2)$ minus a point & yes\\
+$C(62,17,2)=18$ & 15 & 17 & 4 & 3 & 41 & 21 & 6 & Peter S.\ (live, 30 Sep 2026) & yes\\
+$C(65,14,2)=28$ & 24 & 27 & 5 & 1 & 53 & 12 & 4 & A.\ Canli (live, 25 Oct 2026) & yes\\
+$C(66,18,2)=18$ & 15 & 17 & 4 & 3 & 42 & 24 & 5 & LJCR: multiple of $(33,9,2)$ & rebuilt\\
+$C(67,18,2)=19$ & 15 & 18 & 4 & 2 & 56 & 11 & 4 & LJCR: from $(68,18,2)$ & yes\\
+$C(69,19,2)=18$ & 15 & 17 & 4 & 4 & 47 & 22 & 6 & F.\ Perona & yes\\
+$C(70,15,2)=28$ & 24 & 27 & 5 & 1 & 55 & 15 & 4 & F.\ Atzeni (Feb 2026) & yes\\
+$C(73,13,2)=39$ & 34 & 38 & 6 & 0 & 56 & 17 & 5 & T.\ Lazzarotto & yes\\
+$C(73,17,2)=23$ & 22 & 22 & 5 & 8 & 9 & 64 & 13 & F.\ Atzeni & yes\\
+$C(80,22,2)=18$ & 15 & 17 & 4 & 5 & 54 & 26 & 7 & LJCR: multiple of $(40,11,2)$ & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $C(73,17,2)$ the value $A_{\max}=13$ is the hand bound of Section~\ref{sec:73}; the dynamic program gives $12$. In every case the previous lower bound on the Covering Repository was $b$ and the upper bound was $b+1$ (as of 5 December 2026). In the last column, ``yes'' means that an explicit block list with exactly $b+1$ blocks was obtained and checked by \texttt{tool/verify\_cover.py} (every block has at most $k$ points and every one of the $\binom v2$ pairs is covered), and ``rebuilt'' means we reconstructed it from the stated construction and checked it the same way. After this revision, \emph{all thirteen upper bounds have been verified by an explicit design}; Table~\ref{tab:wit} gives the provenance of each.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Provenance of the fourteen upper-bound designs (all verified for full pair coverage). ``LJCR~1.2.1'' is the Zenodo record 10.5281/zenodo.24119701, file \texttt{covers.json}.}\label{tab:wit}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.78\textwidth}@{}}
+\toprule
+case & verified design \\
+\midrule
+$(36,10)$ & two copies of an $(18,5,2)$ covering found by local search (\texttt{c36\_10\_2/find\_18\_5\_2.py}) \\
+$(46,13)$, $(52,14)$, $(56,15)$ & block lists from the archived LJCR pages (Sch\"olzel; multiple of $(26,7,2)$; $(57,15,2)$ minus a point) \\
+$(66,18)$ & two copies of a $(33,9,2)$ covering, rebuilt \\
+$(69,19)$, $(73,17)$, $(80,22)$ & archived LJCR pages (Perona; Atzeni; multiple of $(40,11,2)$) \\
+$(67,18)$ & LJCR~1.2.1 \texttt{covers.json}, 19 blocks of 18. Independently rebuilt: a $(34,9,2)$ covering with 19 blocks found here by simulated annealing (seed 1), doubled to $68$ points, one point deleted \\
+$(70,15)$, $(73,13)$, $(48,13)$ & LJCR~1.2.1 \texttt{covers.json} (28 blocks of 15; 39 blocks of 13; 19 blocks of 13 for $(48,13)$, ``simple construction from $(49,13,2)$'', D.~Gordon, 2010) \\
+$(65,14)$ & public repository \texttt{arhancanli/quantavane-covering-records}, commit \texttt{ad8554a}, file \texttt{coverings/C\_65\_14\_2\_28.txt} (28 blocks; LJCR~1.2.1 lists 29) \\
+$(62,17)$ & found here by our simulated-annealing program \texttt{tool/sa/cover\_sa.c}: \texttt{cover\_sa 62 17 18 2 6000000000 0.8}, success at iteration $2{,}579{,}703{,}198$; file \texttt{c62\_17\_2/witness18\_sa\_seed2.txt} (SHA-256 \texttt{5f3ac6bb\dots7200}). A rerun of the same command reproduced the identical file (byte-for-byte, confirmed 5 December 2026). \\
+\bottomrule
+\end{tabular}
+\end{table}
+The live Covering Repository download endpoint returned a Cloudflare challenge (HTTP 403) when we tried to fetch designs from it, and the $(62,17)$ entry there is subscriber-only, so the repository's own file for that case was not used; the design above is our own.
+
+\paragraph{Shape of the contradictions.} In the cases with $A_{\max}$ small relative to $v-E$, the count is immediate: for example, for $C(66,18,2)$ a low point's $4$ blocks hold at most $4\cdot4=16$ other low points but at least $23$ must appear; for $C(69,19,2)$ the numbers are $20<21$, for $C(80,22,2)$ $24<25$, and for $C(46,13,2)$ $20<21$. In the remaining cases the lemma's extra-degree bounds $e_{\min}(A)$ are needed. For instance, for $C(73,13,2)$ we have $s_0=0$, so the $6$ blocks through a low point partition the other $72$ points; the lemma gives $A\le5$, $e\ge20$ when $A=5$, $e\ge 11$ when $A=4$, and $e\ge 13-A$ otherwise, and the cheapest pattern with $\sum(A_i-1)\ge16$ is $(3,3,4,4,4,4)$ with total extra degree $64>E=56$. Per-case proofs are in the case folders (Section~\ref{sec:data}).
+
+\section{Independent computational corroboration}\label{sec:verif}
+The proofs rest on the certificates of Section~\ref{sec:cert} and on their Lean verification (Section~\ref{sec:lean}). Independently of both, the local lemma and the knapsack count were established by three implementations, written separately and using different formulations and solvers (the dynamic program is kept as a corroboration, not as the basis of the proof). A case was claimed only if all three rule out $b$ blocks.
+\begin{enumerate}
+ \item \textbf{CP:} \texttt{tool/local\_ip.py}, a per-point model in the OR-Tools CP-SAT solver~\cite{ortools}.
+ \item \textbf{MILP:} \texttt{tool/indep\_check.py}, a block-type counting model solved by HiGHS through \texttt{scipy.optimize.milp}~\cite{scipy}.
+ \item \textbf{DP:} \texttt{tool/standalone\_check.py}, a pure-Python program with no solver (pseudocode and a soundness proof of its pruning are in Section~\ref{sec:pareto}). It enumerates every histogram $\{(a_j,c_j)\}$ by dynamic program, keeps a Pareto front of the two repeat costs in (F2) and (F3), and then runs an exhaustive knapsack over the $r_0$ blocks through a low point. A copy is in each case folder as \texttt{check\_lower\_bound.py}.
+\end{enumerate}
+
+\subsection{The dynamic program and Pareto-front pruning}\label{sec:pareto}
+For fixed $(v,k,b)$ and fixed $A$ (so $h=k-A$) the DP in \texttt{standalone\_check.py} decides, for each $e$, whether a histogram $\{(a_j,c_j)\}_{j=1}^{b-1}$ satisfying (F1)--(F3) exists. Write $S_A=(r_0-1)A$, $c_{\max}=(r_0-1)h+E$ (or $(r_0-1)h$ if $h=0$), and for a block with $(a,c)$ let $n=a+c$ and $\delta(a,c)=(a(n-1),\,n(n-1))$. Costs $(p,w)$ are the \emph{low-point repeat cost} $\sum a_j(a_j+c_j-1)$ and the \emph{total repeat cost} $\sum n_j(n_j-1)$ of (F2) and (F3).
+
+\medskip\noindent\textbf{Algorithm DP$(A)$.}
+\begin{enumerate}
+ \item $T_0\leftarrow\{(0,0)\mapsto\{(0,0)\}\}$, a map from states $(\sigma_a,\sigma_c)$ to sets of cost pairs.
+ \item For $j=1,\dots,b-1$: set $T_j\leftarrow\emptyset$. For every state $(\sigma_a,\sigma_c)$ of $T_{j-1}$, every $0\le a\le\min(A,S_A-\sigma_a)$ and $0\le c\le\min(h,c_{\max}-\sigma_c)$, and every $(p,w)\in T_{j-1}[\sigma_a,\sigma_c]$, insert $(p,w)+\delta(a,c)$ into $T_j[\sigma_a+a,\sigma_c+c]$.
+ \item \emph{Prune:} for every state of $T_j$, replace its set $P$ by $\mathrm{Min}(P)=\{(p,w)\in P:\ \nexists (p',w')\in P\setminus\{(p,w)\},\ p'\le p,\ w'\le w\}$. Implementation: sort $P$ by $(p,w)$ ascending and keep an element only if its $w$ is strictly smaller than every $w$ kept so far.
+ \item Output $\mathrm{Feas}(A)=\{e\in\{h,\dots,E\}:\ \exists(p,w)\in T_{b-1}[S_A,(r_0-1)h+e],\ p\le s_0A,\ w\le ks_0+(k-1)e\}$ (for $h=0$, only $e=0$).
+\end{enumerate}
+Blocks with $a=c=0$ are allowed, so histograms with fewer than $b-1$ non-empty blocks are included.
+
+\begin{proposition}[Soundness of pruning]\label{prop:pareto}
+Let $T^{\mathrm{full}}_j$ be the table computed without step~3 and $T^{\mathrm{pr}}_j$ the table computed with it. For every $j$ and every state $s$: (i) $T^{\mathrm{pr}}_j[s]\subseteq T^{\mathrm{full}}_j[s]$, and (ii) for every $(p,w)\in T^{\mathrm{full}}_j[s]$ there is $(p',w')\in T^{\mathrm{pr}}_j[s]$ with $p'\le p$ and $w'\le w$. Consequently $\mathrm{Feas}(A)$ is the same with and without pruning.
+\end{proposition}
+\begin{proof}
+(i) is clear since pruning only deletes. We prove (ii) by induction on $j$; $j=0$ is trivial. Let $(p,w)\in T^{\mathrm{full}}_j[s]$. It arose as $(p_0,w_0)+\delta(a,c)$ from some $(p_0,w_0)\in T^{\mathrm{full}}_{j-1}[s_0]$ with $s=s_0+(a,c)$. By induction there is $(p_0',w_0')\in T^{\mathrm{pr}}_{j-1}[s_0]$ with $p_0'\le p_0$, $w_0'\le w_0$. The increment $\delta(a,c)$ depends only on $(a,c)$, not on the cost pair, so $(p_0',w_0')+\delta(a,c)\le(p,w)$ componentwise, and it is generated at step~2 from the pruned table, hence lies in the pre-pruning set of $T^{\mathrm{pr}}_j[s]$. A finite set always contains, for each of its elements, a $\le$-minimal element dominating it, and $\mathrm{Min}$ retains all minimal elements; so there is a retained $(p',w')\le(p_0',w_0')+\delta(a,c)\le(p,w)$. This proves (ii). (The sorted-sweep implementation keeps exactly $\mathrm{Min}(P)$: an element is discarded only when an element with smaller-or-equal $p$ and smaller-or-equal $w$ was kept earlier.) The state truncations $a\le S_A-\sigma_a$, $c\le c_{\max}-\sigma_c$ discard only histograms whose final sums would exceed $S_A$ or $(r_0-1)h+E\ge(r_0-1)h+e$ (all $a,c\ge0$), so they never remove a feasible histogram.
+
+Finally, the acceptance test in step~4 is monotone: if $(p,w)$ passes ($p\le s_0A$, $w\le ks_0+(k-1)e$) then every componentwise smaller pair passes. By (ii), if some $(p,w)\in T^{\mathrm{full}}_{b-1}[S_A,(r_0-1)h+e]$ passes, so does a retained pair; conversely every retained pair is in $T^{\mathrm{full}}$ by (i).
+\end{proof}
+
+\paragraph{Soundness checks.} (a) \emph{Known coverings are never excluded.} The CP model was run at $b=U$ on Covering Repository entries with $r_0\in\{4,5,6\}$ and $v-E\ge1$, where a design with $U$ blocks exists and so the method must not rule out $U$. All $527$ such entries were tested, with $0$ false exclusions (every entry survives; \texttt{tool/sanity2\_combined.log}). (b) On six record designs, $(73,17)$, $(46,13)$, $(69,19)$, $(66,18)$, $(80,22)$ and $(56,15)$, we checked that facts (F1)--(F3) hold for every block through a low point (\texttt{tool/verify\_on\_design.py}). (c) Three further cases, $C(58,16,2)$ with $b=17$, $C(48,13,2)$ with $b=18$ and $C(76,21,2)$ with $b=17$, were excluded by the CP model but not by the MILP model; this is explained and resolved in Section~\ref{sec:disagree}.
+
+\subsection{The CP-SAT/MILP disagreements: a finer, sound local model}\label{sec:disagree}
+The CP model of \texttt{tool/local\_ip.py} is not the same relaxation as the MILP and the DP. The MILP and the DP use the \emph{pooled} conditions (F2), (F3): a single repeat budget $s_0A$ summed over the low points of $B_0$, and a single budget $ks_0+(k-1)e$ summed over all points of $B_0$. The CP model imposes the conditions \emph{point by point}. For each point $y\in B_0$ let $M_y(n)$ be the number of blocks other than $B_0$ through $y$ that meet $B_0$ in exactly $n$ points, and let $t_y=d(y)-r_0$ ($t_y=0$ for low points, $t_y\ge1$ otherwise, $\sum t_y=e$). Then
+\begin{enumerate}
+ \item[(F4)] $\sum_{n\ge1}M_y(n)=d(y)-1=r_0-1+t_y$, \quad $\sum_{n\ge2}(n-1)M_y(n)\le s(y)=s_0+(k-1)t_y$ for every $y\in B_0$, and, for every $n\ge1$, $\sum_{y\in B_0}M_y(n)=n\,c_n$, where $c_n$ is the number of other blocks meeting $B_0$ in exactly $n$ points; moreover $\sum_{n\ge1}c_n\le b-1$.
+\end{enumerate}
+\emph{Soundness.} The $d(y)-1$ other blocks through $y$ each contain $y$, so they meet $B_0$ in $n\ge1$ points, which gives the first equation. In a block through $y$ meeting $B_0$ in $n$ points, the other $n-1$ points of $B_0\cap B$ form pairs $\{y,z\}$ already covered inside $B_0$; summing over the other blocks through $y$ gives $\sum_{z\in B_0\setminus\{y\}}(\lambda_{yz}-1)\le\sum_{z\ne y}(\lambda_{yz}-1)=s(y)$, which is the inequality. The identity $\sum_yM_y(n)=nc_n$ holds because a block $B\ne B_0$ with $|B\cap B_0|=n$ is counted in $M_y(n)$ exactly once for each of the $n$ points $y\in B\cap B_0$, so it contributes $n$ to the left side and $1$ to $c_n$. The inequality is $\sum_nc_n\le b-1$, \emph{not} $nc_n\le b-1$ for each $n$: the $c_n$ count disjoint classes of blocks (by intersection size) among the $b-1$ blocks other than $B_0$, so their sum is at most $b-1$ (blocks disjoint from $B_0$ are in no class $n\ge1$, hence the inequality). In the code this is \texttt{m.Add(sum(c[1:])<=b-1)} in \texttt{tool/local\_ip.py} (CP-SAT, line 41) and the row \texttt{add(\{ic(n):1 for n in range(1,k+1)\},0,b-1)} in \texttt{tool/perpoint\_milp.py} (HiGHS, line 37); the identity $\sum_yM_y(n)=nc_n$ is \texttt{m.Add(sum(M[y][n] ...)==n*c[n])} and the row \texttt{d[ic(n)]=-n} respectively, and \texttt{tool/perpoint\_dp.py} uses neither $c_n$ but places at most $b-1$ block types directly. (F4) summed over $y$ implies (F1)--(F3), but is strictly stronger because the budget $s(y)$ and the number $d(y)-1$ of blocks are tied to the individual point. The CP model also adds the two valid aggregate bounds $k(v-k)\le\sum_nc_nn(k-n)\le k(v-k)+S_{\mathrm{tot}}-\sum_{y\in B_0}s(y)$ with $S_{\mathrm{tot}}=(k-1)bk-v(v-1)$ (each outside point $z$ sees at most $k+s(z)$ incidences with points of $B_0$), and breaks the symmetry between non-low points by sorting $t_y$. A solver timeout returns ``unknown'', which \texttt{local\_ip.py} counts as feasible, so a timeout can never produce a false exclusion.
+
+\emph{Which is right?} Neither tool contradicts the other: the MILP and the DP relax (F4) to (F1)--(F3), so ``not ruled out'' is a weaker statement than ``ruled out'', and both are sound. We confirmed this in three ways. (1) We re-solved the per-point model (F4) with a different solver, HiGHS (\texttt{tool/perpoint\_milp.py}), without symmetry breaking and with and without the upper aggregate bound. For $C(58,16,2)$, $b=17$ the local tables of CP-SAT and of HiGHS coincide for $A=1,\dots,8$ (for $A\ge7$ both are empty), and the first low-point count where the per-point model differs from the pooled one is $A=6$, see below, and the aggregate upper bound is irrelevant. Running the same knapsack with the HiGHS table (\texttt{tool/case\_perpoint\_milp.py}) rules out all three cases, as CP-SAT does. (2) An ablation (\texttt{tool/relax\_ablation.py}) for $C(58,16,2)$, $b=17$ shows that the whole difference comes from pooling the budget over the \emph{non-low} points: for $A\ne6$ the least feasible extra degree $e_{\min}(A)$ is the same in all four variants, while for $A=6$ it is $15$ with per-point constraints (and with only the low points pooled) and $12$ when the non-low points are pooled, which is exactly the value the DP reports; for $A\ge7$ no $e$ is feasible in any variant. With $e_{\min}(6)=12$ the knapsack leaves $L\in\{19,20,21\}$ alive; with $e_{\min}(6)=15$ none survives. (3) The standalone DP, run on all three cases (\texttt{tool/dis\_dp\_*.log}), leaves $L\in\{19,20,21\}$ for $(58,16;b{=}17)$, $L\in\{7,8,9\}$ for $(48,13;b{=}18)$ and $L\in\{24,25\}$ for $(76,21;b{=}17)$; the per-point model leaves none. Finally, the per-point model was never found to exclude a known covering (check (a) above).
+
+\emph{Consequence.} Under the per-point model $C(48,13,2)\ge19$, with LJCR upper bound $19$ (entry of 2010; $1128/1128$ pairs verified by \texttt{tool/verify\_cover.py}); the cases $(58,16)$ and $(76,21)$ are discussed in Section~\ref{sec:further} and are not claimed.
+
+\emph{A solver-free check of the per-point model, and the promotion of $(48,13)$.} The cells $(A,e)$ at which the per-point model differs from the pooled model are few: $(3,11),(3,12)$ for $(48,13;b{=}18)$, $(6,12),(6,13),(6,14)$ for $(58,16;b{=}17)$ and $(7,16),(7,17)$ for $(76,21;b{=}17)$ (\texttt{tool/diff\_cells.py}). A pure-Python program without solvers (\texttt{tool/perpoint\_dp.py}) decides a cell exhaustively: for every distribution of the extra degrees $t_y\ge1$ over the non-low points it groups points of equal $t$ into classes, pools the per-point conditions (F4) inside each class (a relaxation of (F4), hence sound) and runs the Pareto DP of Section~\ref{sec:pareto} over the other $b-1$ blocks. For $(48,13;b{=}18)$ both cells are infeasible. The script \texttt{tool/promoted\_check.py}, which \texttt{verify\_all.sh} runs, first re-executes \texttt{perpoint\_dp.py} for each of the two cells and stops with an error unless each is proved infeasible (no saved log is used); only then does it remove exactly these cells from $\mathrm{Feas}(A)$ in the solver-free DP, which rules out $b=18$. Hence $C(48,13,2)\ge19$ is confirmed by three implementations (CP-SAT and HiGHS on the per-point model, and the solver-free program), and with the verified $19$-block design $C(48,13,2)=19$ meets our standard; \emph{it is the fourteenth main result}. The run time of the two cells is a few tens of CPU seconds.
+
+\emph{Novelty check for $(48,13)$ (free sources only).} The Covering Repository lists $18\le C(48,13,2)\le19$ (upper bound ``simple construction from $(49,13,2)$'', D.~Gordon, 2010; as of 5 December 2026), so the previous lower bound was $18$ and ours is $19$. The Sch\"onheim bound is $15$. Todorov's and Bryant et al.'s theorems give nothing beyond $15$ for these parameters (\texttt{tool/paper\_check.py}: $47\not\equiv0\pmod{13}$ and $\pmod{12}$; $(v+1)\bmod(k-1)=1$; $(v^2+k-1)\bmod k(k-1)=132$). Xiong's Remark~2.1 needs $v=r(k-1)+1$, and $47$ is not divisible by $12$; Brink's theorem gives only $15$; none of Ball's four cases is $(48,13)$; Gardiner's index has no $t=2$ record at $(48,13)$ (its only $t=2$ records with $k=13$ are at $v=52$, $65$ and $78$); and the works citing Todorov~\cite{todorov1989} (Section~\ref{sec:related}) contain no pair-covering lower bound at these parameters. As for the other cases, Mills and Todorov's 1981--85 papers could be checked only through reviews and citations. The claim remains ``to our knowledge, no prior proof''.
+
+\subsection{Further cases, not claimed: $C(58,16,2)$ and $C(76,21,2)$}\label{sec:further}
+The per-point model rules out $b=17$ also for $(58,16)$ and $(76,21)$, and LJCR~1.2.1 contains designs with $18$ blocks for both (verified by \texttt{tool/verify\_cover.py}: $1653/1653$ and $2850/2850$ pairs; \texttt{supplementary/}). These two cases are \emph{not} among the fourteen results and are not formalized. The solver-free cell check \texttt{perpoint\_dp.py} is unfinished: for $(58,16;b{=}17)$ the cell $(A,e)=(6,12)$ is proved infeasible, whereas the cells $(6,13)$ and $(6,14)$, and the $(76,21;b{=}17)$ cells $(7,16)$ and $(7,17)$, were stopped without a result after many CPU-hours (\texttt{tool/perpoint\_dp\_further\_cases\_status.txt}). What is established is therefore a two-solver statement (CP-SAT and HiGHS on the per-point model) that $b=17$ is excluded, together with the upper bounds; we state $C(58,16,2)\in\{18\}$ and $C(76,21,2)=18$ only as \emph{unresolved candidates}, and the research scope of this paper is frozen at the fourteen values.
+
+\section{Formalization in Lean 4}\label{sec:lean}
+All fourteen lower bounds, with the matching upper bounds, are formalized and machine-checked in Lean~4 with mathlib, in the project \texttt{CoveringC73} (version~v2). The project was written and built on the machine used for this work. It has \emph{not} yet been run in GitHub continuous integration; a workflow for it is included (below), and nothing has been pushed or submitted. The mathematics of Sections~\ref{sec:73}--\ref{sec:cert} is what is formalized; Lean uses neither a solver nor the dynamic program of Section~\ref{sec:pareto}. The complete project is in the archive (without \texttt{.lake} and \texttt{.git}); the project README, \texttt{MANUSCRIPT\_NOTES.md} and logs are the authority for the details, which we have read; the build was repeated in a fresh extract of the archive (below).
+
+\paragraph{Definitions (indexed families).} A covering is an \emph{indexed family} \texttt{B : Fin b $\to$ Finset (Fin v)} with every block of cardinality exactly $k$ such that every $t$-subset of \texttt{Fin v} lies in some block; \texttt{Covers v k t b} says such a family exists, and \texttt{coveringNumber v k t := sInf \{b | Covers v k t b\}}. Repeated blocks are allowed, as in Section~\ref{sec:method}. The project proves that the set is non-empty when $t\le k\le v$ (so \texttt{coveringNumber} is a genuine minimum), that \texttt{Covers v k t b} is monotone in $b$ (padding by repeating a block), and that for $t=2$ a family covers iff every pair of distinct points lies in a common block. Hence ``no $b$-block family covers'' gives $C\ge b+1$, exactly as in Section~\ref{sec:method}.
+
+\paragraph{The fourteen theorems.} For each value $(v,k,U)$ of Table~\ref{tab:main} the project proves both \texttt{coveringNumber v k 2 = U} and \texttt{IsLeast \{b | Covers v k 2 b\} U} (28 final theorems): the lower bound as a machine-checked impossibility of $U-1$ blocks, the upper bound by an explicit $U$-block design whose pair coverage is checked by \texttt{decide +kernel}. For $(73,17)$ the project also keeps the original hand formalization of Section~\ref{sec:73} (\texttt{Lower.no\_family}, with the tangent line $a^2+ac\ge5a-6+c$) next to the general version.
+
+\paragraph{The general framework.} For every $(v,k,b,r_0)$ with $2\le k\le v$ and $(k-1)(r_0-1)+1<v$ the project proves, from the definitions: the degree bound (Lemma~\ref{lem:low}(i)); the excess identity $\sum_y(d(y)-r_0)=bk-vr_0$ and hence at most $E$ non-low points; the existence of a low point when $E<v$; the local conditions (F1)--(F3) for \emph{every} block (stated without subtraction, in the form \eqref{eq:F2cert}); the accounting lemma at a low point with $q+D+H=(k-1)r_0$ and $E+D\le\sum_ie_i\le E+D(E+1-H)$. A Boolean checker \texttt{caseOK} comes with the theorem \texttt{not\_covers\_of\_caseOK : caseOK $\dots$ = true $\to\neg$ Covers v k 2 b}, proved once. For each case the checker is given untrusted data: a table of allowed profiles $(A,[\mathrm{lo}_A,\mathrm{hi}_A])$ and a list of integer certificates (Proposition~\ref{prop:cert}); \texttt{checker\_ok} is then evaluated by \texttt{decide +kernel}. The checker verifies the domain conditions of Section~\ref{sec:domain} (including $1\le E<v$), each certificate's box inequality, that every local profile is allowed or refuted with a positive margin, and the knapsack count of Lemma~\ref{lem:acc}. The knapsack enumeration is computed inside the checker (minimum and maximum over \emph{all} $r_0$-tuples of allowed profiles) and its completeness is proved (\texttt{dp\_sound}), so no list of transitions is trusted. \emph{In all fourteen cases no dynamic-program certificate was needed:} between $6$ and $16$ integer certificates per case suffice for the local lemma (Table~\ref{tab:lean}); the certificates were found by linear programming and are re-checked exactly (Section~\ref{sec:lp}). Six cases close by the pure count of Proposition~\ref{prop:purecount} (last column of Table~\ref{tab:lean}); the Lean checker proves them with the full knapsack, which subsumes it.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Parameters and certificates of the Lean-verified lower bounds ($b$ is the number of blocks ruled out; $C(v,k,2)=b+1$). The last column marks the six cases of Corollary~\ref{cor:six}, which close by the pure count.}\label{tab:lean}
+\begin{tabular}{@{}lrrrrrrrrc@{}}
+\toprule
+$(v,k)$ & $C$ & $b$ & $r_0$ & $s_0$ & $E$ & $A_{\max}$ & Lagrangian cert. & per-point cert. & pure count\\\midrule
+$(73,17)$ & 23 & 22 & 5 & 8 & 9 & 12 & 6 & -- & yes\\
+$(36,10)$ & 18 & 17 & 4 & 1 & 26 & 3 & 7 & -- & yes\\
+$(46,13)$ & 17 & 16 & 4 & 3 & 24 & 6 & 8 & -- & yes\\
+$(48,13)$ & 19 & 18 & 4 & 1 & 42 & 3 & 10 & 7 & no\\
+$(52,14)$ & 19 & 18 & 4 & 1 & 44 & 3 & 12 & -- & no\\
+$(56,15)$ & 19 & 18 & 4 & 1 & 46 & 3 & 13 & -- & yes\\
+$(62,17)$ & 18 & 17 & 4 & 3 & 41 & 6 & 13 & -- & no\\
+$(65,14)$ & 28 & 27 & 5 & 1 & 53 & 4 & 11 & -- & no\\
+$(66,18)$ & 18 & 17 & 4 & 3 & 42 & 5 & 14 & -- & yes\\
+$(67,18)$ & 19 & 18 & 4 & 2 & 56 & 4 & 15 & -- & no\\
+$(69,19)$ & 18 & 17 & 4 & 4 & 47 & 7 & 15 & -- & no\\
+$(70,15)$ & 28 & 27 & 5 & 1 & 55 & 4 & 12 & -- & no\\
+$(73,13)$ & 39 & 38 & 6 & 0 & 56 & 5 & 10 & -- & no\\
+$(80,22)$ & 18 & 17 & 4 & 5 & 54 & 7 & 16 & -- & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Per-point certificates for $C(48,13,2)=19$.} Here $b=18$, $r_0=4$, $s_0=1$, $E=42$, and the pooled certificates leave $A=1$, $e\ge12$; $A=2$, $e\ge11$; $A=3$, $e\ge10$. The knapsack closes once the two cells $(A,e)=(3,10)$ and $(3,11)$ are excluded, which needs the per-point system (F4) of Section~\ref{sec:disagree}: for $y\in B_0$ with $d(y)=r_0+t_y$, $\sum_{j\ne0,\,y\in B_j}n_j+v\le k\,d(y)$ and $\#\{j\ne0:y\in B_j\}=d(y)-1$, summed separately over three classes of points of $B_0$ (low points; $d=r_0+1$; $d\ge r_0+2$). Lean proves this (\texttt{General/PerPoint.lean}: \texttt{local\_lemma4}, \texttt{cert4\_sound}), and a second checker \texttt{caseOK4} (\texttt{not\_covers\_of\_caseOK4}) verifies, for every split of the non-low points into classes and every $N<b$, where $N$ is the number of other blocks that meet the low points of $B_0$, that some certificate with an added term $\nu\,[a\ge1]$ refutes the cell. Cell $(3,11)$ has the single split of nine points with $d=5$ and one with $d=6$, and one certificate refutes it. Cell $(3,10)$ has ten points with $d=5$; it is feasible for the linear relaxation, so an integer split on $N$ is essential (six certificates cover $N\in\{0..3\},\{4,5\},\{6\},\{7\},\{8\},\{9..17\}$). The hand version: since $\sum a_j(n_j-1)\le3$ and $\sum a_j=9$, at least $8$ other blocks meet the low points; if $N=8$ at least $39$ non-low incidences lie in at most $9$ blocks, and if $N\ge9$ at least $37$ lie in at most $8$, so by convexity $\sum c_j(c_j-1)\ge132$ or $\ge136$, exceeding the budget $10s_0+(k-1)\cdot10=130$. Negative tests (\texttt{Sanity.lean}) show that the checker rejects the data if the per-point certificates or the $N=8$ certificate are removed, or if $b=19$. This cell decomposition is Lean's own; the Python programs of Section~\ref{sec:disagree} exclude the cells $(3,11)$ and $(3,12)$ of their own tables. Both are sound decompositions of the same obligation, and Lean does not need $(3,12)$.
+
+\paragraph{Build and trusted base.} The project is pinned to \texttt{leanprover/lean4:v4.37.0-rc2} and mathlib revision \texttt{0c200c9b54fe785fbaeea52be8f47c60245788bc} (\texttt{lean-toolchain}, \texttt{lake-manifest.json}). Its log records a clean build on the box (\texttt{logs/build.log}: $6$~min~$33$~s wall-clock under heavy load by other jobs, $2$~min~$32$~s user CPU; case modules take about $8$--$37$~s each). \texttt{\#print axioms} gives exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} on all $51$ lines of \texttt{logs/axioms.log}, including the $28$ final theorems. There is no \texttt{sorry}, no custom axiom and no \texttt{native\_decide}; the witness and checker facts use \texttt{decide +kernel}, so the trusted base is the Lean kernel including its built-in arithmetic on natural-number literals. \texttt{logs/forbidden\_grep.log} records the source scan.
+We repeated the build from a fresh extract of the archive (no \texttt{.lake}): \texttt{lake exe cache get} followed by \texttt{lake build} succeeded (18413 jobs) in $3$~min $37$~s wall-clock (box, 8 cores, with the verification scripts running at the same time), \texttt{lake env lean Axioms.lean} again printed $51$ axiom lines, all standard, the case files regenerated by \texttt{tools/gen\_cases.py} were identical to the shipped ones, and the forbidden-token scan was empty.
+
+\paragraph{Kernel replay, per module (and a limitation).} As an independent check of the stored proofs, \texttt{lake env leanchecker <module>} replays a module's declarations through the kernel. Replaying the aggregator module \texttt{CoveringC73.Cases}, which imports all fourteen case modules, in \emph{one} process was killed by the operating system (exit~137) after $75$~s on a $15$~GB machine; we therefore do not claim that replay. Instead every module that declares theorems (27 modules: 4 original, 8 \texttt{General}, 14 \texttt{Cases}, \texttt{Sanity}) is replayed in its own process by \texttt{tools/leanchecker\_per\_module.py}, and the proposed CI workflow does the same with one matrix entry per module. On the box (8 cores, load average about $15$, mathlib already built) all $27$ replays exit with status $0$ (\texttt{logs/leanchecker\_per\_module.log}): each takes $6$--$30$~s of wall-clock time ($257$~s in total, run sequentially), and the peak resident memory per process is $2.9$--$3.6$~GB, with $4.9$~GB for \texttt{CoveringC73.Upper} (the largest, because it contains the $23$-block witness for $(73,17)$). A runner therefore needs about $6$~GB of RAM per module replay; the single-process aggregator needs more than $15$~GB, which is the disclosed limitation. The replay is supplementary to \texttt{\#print axioms}, not a replacement.
+
+\paragraph{Continuous integration.} The archive contains the file \texttt{ci/pair-covering-exact-values.yml} of the Lean project, a drop-in replacement for the workflow of the proposed pull request: it keeps the pure-Python job (now running all fourteen solver-free checks and \texttt{tool/check\_certificates.py}), extends the Lean job (pinned-version check, regeneration of the case files from \texttt{certs/} and \texttt{witnesses/} must leave no diff, \texttt{lake build}, the axiom check requiring all lines to be standard, and the forbidden-token scan), and adds a matrix job that builds one case module and replays it with \texttt{leanchecker}. \emph{The workflow has not been run on GitHub.} (The earlier single-theorem project for $C(73,17,2)$ was reported to us to build in the CI of the proposed pull request in about $97$~s; we did not observe that run, and it says nothing about this project.)
+
+\paragraph{Caveats.} (i) The checkers assume $1\le E<v$ (Section~\ref{sec:domain}); this holds in all fourteen cases, but $E=0$ is outside the formalized checker. (ii) Soundness does not depend on where an upper-bound design came from, since Lean checks whatever blocks are in the files; four of the designs are our own or derived constructions, namely $(36,10)$, $(66,18)$, $(56,15)$ and $(62,17)$. (iii) \texttt{verify\_all.sh} does not rebuild Lean (this needs \texttt{elan} and a mathlib cache; instructions are in \texttt{lean/CoveringC73/README.md}). (iv) The cases of Section~\ref{sec:further} are not formalized and not claimed.
+
+\section{Related work and cases not claimed}\label{sec:related}
+Several preprints posted to Zenodo in November 2026 (none peer reviewed, to our knowledge) overlap with cases our method also rules out. We do not claim these cases.
+\begin{itemize}
+ \item Brink~\cite{brink2026} proves (with a Lean~4 formalization) that $3v\ge 10k$ implies $C(v,k,2)\ge15$. This covers the $14$-block cases $C(47,14,2)$, $C(64,19,2)$, $C(67,20,2)$, $C(81,24,2)$, $C(84,25,2)$ (and $C(70,21,2)$), all equal to $15$.
+ \item Ball proves $C(41,9,2)=27$~\cite{ball41}, $C(56,12,2)=28$~\cite{ball56}, $C(51,11,2)=28$~\cite{ball51} and $C(36,8,2)=27$~\cite{ball36}. Of these, $(56,12)$ was also ruled out by our method.
+ \item Xiong~\cite{xiong2026} proves $C(61,11,2)=39$ and a Max-Cut improvement of Horsley's bound; his Remark~2.1 ($q$-cut bound) gives $C(41,11,2)\ge19$, $C(45,12,2)\ge19$ and $C(77,20,2)\ge20$, which settle those three cases. It does not reach $(73,13)$ (it gives $38$) and does not apply to $(73,17)$, since $72/16$ is not an integer.
+\end{itemize}
+\paragraph{Gardiner's numerical index.} We compared all fourteen cases against the complete index of Rob Gardiner~\cite{gardiner} (repository \texttt{renidrag/covering}, latest commit \texttt{26628d5f}, 27 October 2026; \texttt{RESULTS.json} lists 205 numerical results, of which 28 have $t=2$). \emph{None of the fourteen $(v,k)$ pairs appears among those 28 $t=2$ records}, so there is no overlap. The $t=2$ entries are instances of Gardiner's families ($C(4k,k,2)$, $C(qk,k,2)$, $C(v,k,2)=q^2+q+1$ for $qk<v\le qk+r$, $C(6k,k,2)\ge43$) and a few single values ($C(55,11,2)=31$, $C(56,8,2)=57$, $C(65,13,2)=31$, $C(80,16,2)=31$, $C(85,17,2)=31$, $C(90,10,2)=91$, $C(95,19,2)=31$, $C(70,14,2)\ge31$). Our fourteen values ($17,18,19,23,28,39$) are not among the values $7,20,21,31,43,57,91$ that these records and families produce. Other entries of the index with the same $v$ and $k$ have $t\ge3$ and concern different numbers.
+
+\paragraph{Bryant--Buchanan--Horsley--Maenhaut--Scharaschkin (2011).} We have read the full paper~\cite{bbhms2011}; its pair-covering lower bounds are discussed with Todorov's in Section~\ref{sec:todorov}. For none of our cases does it prove our bound; it improves the Sch\"onheim bound by exactly one block (Theorems~3.4 and~4.2) and applies to none of our cases except $(56,15)$, where it gives $C(56,15,2)\ge16$.
+
+\paragraph{Mills and the 1981--1985 papers of Todorov (reviews and citations only).} These sources were reached through freely available metadata only: the zbMATH Open reviews, OpenAlex and Semantic Scholar citation records, and how Todorov~\cite{todorov1989}, Gordon--Kuperberg--Patashnik~\cite{gkp1995} and Bryant et al.~\cite{bbhms2011} cite them. We did not obtain the full texts and cannot exclude a statement inside them that implies one of our values, but none of the available evidence suggests it, for the following reasons.
+\begin{itemize}
+ \item \emph{Mills, ``Covering designs I: coverings by a small number of subsets''}~\cite{mills1979} (Ars Combin.\ 8, 199--315; zbMATH 0445.05041, no review text; also~\cite{mills1974} and the survey~\cite{millsmullin1992}). Todorov~\cite{todorov1989} states that $C(n,k,2)$ is completely known for $n\le3k$ by~\cite{mills1979} and attributes to Mills the observation that for fixed $k$ and all sufficiently large $n$ one has $C(n,k,2)=L(n,k,2)$ except for one congruence class, and Gordon--Kuperberg--Patashnik~\cite{gkp1995} state that for $t=2$ the repository's lower bounds are explained by Mills and Mullin only when the number of blocks is less than $14$ (or $v\le5$), and by Todorov's table for pairs otherwise. Every one of our thirteen cases has $v/k>3$ (the smallest ratio is $46/13\approx3.54$) and needs $17$ or more blocks, so none lies in either range attributed to Mills. (The \emph{asymptotic} statement is about $n\to\infty$ for fixed $k$ and says nothing about our finite cases.)
+ \item \emph{Todorov, ``Some coverings derived from finite planes''}~\cite{todorov1981} (Colloq.\ Math.\ Soc.\ J\'anos Bolyai 37; zbMATH 0565.05017). The review says that finite planes give some values of $C(n,k,2)$ under restrictions on $n$ and $k$, improving the Sch\"onheim bound in some cases, with $n^2-n+5\le C(n+1,n+1,2)\le n^2-n+6$ for $n\ge6$ with $n-1$ a prime power given as an example. This is a statement about parameters near $v\approx k^2$ and block counts near $k^2$, far from our cases. Todorov's 1989 paper~\cite{todorov1989}, which we did read, presents its Theorem~3.1 as an extension of the results of Mills~\cite{mills1979} and of this 1981 paper for the case $n-1\equiv0\pmod{k-1}$; of our cases only $(73,13)$ has $72\equiv0\pmod{12}$, and for it Theorem~3.1(A) of the 1989 paper gives only $38$ (Section~\ref{sec:todorov}).
+ \item \emph{Todorov, ``A method of constructing coverings''}~\cite{todorov1984} (Math.\ Notes 35; zbMATH 0548.05020, 0564.05017). The review shows that for $p$ a prime power, $n=\sum_{j=0}^ta_jp^{t-j}$ and $k=\sum_{j=0}^{t-1}a_jp^{t-j-1}$ with $a_0\ge\dots\ge a_t\ge0$, the number $M(n,k,t)$ equals $(p^{t+1}-1)/(p-1)$ if $a_t>0$ (and lies in a two-value range if $a_t=0$). For $t=2$ these are the values $p^2+p+1\in\{7,13,21,31,57,73,91,\dots\}$; none of our values ($17,18,19,23,28,39$) is of this form.
+ \item \emph{Todorov, ``On some covering designs''}~\cite{todorov1985a} (J. Combin.\ Theory Ser.\ A 39; zbMATH 0577.05012, reviewer D.~Raghavarao; a short announcement appeared in C.~R.\ Acad.\ Bulgare Sci.\ 1984, zbMATH 0553.05032) and \emph{``On the covering of pairs by 13 blocks''}~\cite{todorov1985b} (zbMATH 0577.05013). The reviews say that these characterise the $n,k$ for which $C(n,k,t)=m$ when $3(t+1)/2<m\le3(t+2)/2$ (for $t=2$, $m\in\{5,6\}$) and for which $C(n,k,2)=13$. All our cases have $m\ge17$. A citation record on OpenAlex lists seven citing works, none of them a lower-bound result for parameters like ours.
+\end{itemize}
+\emph{Citing works and repository notes.} Both OpenAlex and Semantic Scholar list eight works citing Todorov~\cite{todorov1989}: Gordon et al.~\cite{gkp1995}, a survey of Tur\'an numbers (1995), F\"uredi's paper on covering pairs by $q^2+q+1$ sets (1990), Horsley's generalization of Fisher's inequality to coverings (2016), Bryant et al.~\cite{bbhms2011}, a $t$-covering paper (2017), a design-theory text (2019) and Gippini Requeijo~\cite{gippini2026} (2026, $t\in\{3,4,5\}$); none contains a pair-covering lower bound at our parameters. Where the Covering Repository entry pages were readable (five of the thirteen), the stated source of the repository's lower bound is the Sch\"onheim bound for $(73,17)$ and ``Horsley, Theorem'' for $(46,13)$, $(52,14)$, $(69,19)$ and $(80,22)$, not Mills or Todorov.
+
+Related papers of Todorov that are listed in zbMATH but concern other parameters are: the covering of triples by eight blocks (Serdica 1986), a class of covering numbers $C(k(k-1),k,2)$ (1985), and a table of $C(n,k,2)$ for $n\le30$ (1986; Gordon et al.\ report that its lower-bound techniques appear in~\cite{todorov1989}, which we evaluated), whose range $n\le30$ lies below $v\ge36$. Overall, the available evidence says that these sources address either far fewer blocks than we do or algebraically special parameters, which is consistent with our claim being new, but it does not replace reading them.
+
+Other recent work we examined (Gippini Requeijo~\cite{gippini2026} and several upper-bound preprints) concerns different parameters. Gordon, Kuperberg and Patashnik~\cite{gkp1995} used Todorov's lower-bound tables for $t=2$ only for $v\le 32$.
+
+\section{Prior bounds of Todorov (1989) and of Bryant et al.\ (2011)}\label{sec:todorov}
+We now have the full text of both D.~T.~Todorov, ``Lower bounds for coverings of pairs by large blocks''~\cite{todorov1989} (Combinatorica 9(2), 217--225) and Bryant, Buchanan, Horsley, Maenhaut and Scharaschkin~\cite{bbhms2011} (Combinatorica 31(5), 507--528), and we evaluated each theorem that gives a lower bound on $C(v,k,2)$ against our thirteen cases and against $(81,21)$ and $(91,25)$ (\texttt{tool/paper\_check.py}, exact integer arithmetic, log in \texttt{tool/paper\_check.log}). Statements are quoted from the papers, with $L=L(v,k)$ the Sch\"onheim bound.
+
+\paragraph{Todorov.} The abstract says that ``in many cases the standard lower bound for $C(n,k,2)$ can be improved ($k$ sufficiently large, $n/k$ being fixed)'' and that ``some exact values'' are obtained. The relevant results are:
+\begin{itemize}
+ \item \emph{Theorem 2.1.} If $n=s^2+as+1$, $k=s+a$, $s\ge a>1$, then $C(n,k,2)>L(n,k,2)=s^2+s+1$. (Equivalently $n=sk+1$ with $k/2\le s\le k-2$; it gives $C\ge s^2+s+2$.)
+ \item \emph{Theorem 3.1.} Let $n-1=s(k-1)$, $s>3$. (A) If $k>s$ then $C(n,k,2)\ge s^2+s-2s(s-1)/k$. (B) If $n(n-1)\equiv j\pmod k$, $1<j<k$, $s<j(k-1)/(j-1)$, then $C(n,k,2)>L(n,k,2)$. (Part (B) with $k>s$ follows from (A), as the paper notes.)
+ \item \emph{Corollary 3.2.} For $q>3$ a prime power, $n-1=q(k-1)$, $k=qr$, $k>2q(q-1)$ and $n\le n'\le q^2r$: $C(n',k,2)=C(n,k,2)=q^2+q$.
+ \item \emph{Theorem 4.4.} Let $n-1=q(k-1)-j$, $q\ge5$, $j^2\ge q-1$, $k\ge(j+1)(q^2-q+1)$. Then $C(n,k,2)\ge q^2+q$. \emph{Corollary 4.5} derives exact values $q^2+q$ for $q>5$ prime power and $k=qr\ge(i-q+2)(q^2-q+1)$.
+ \item Section 2 quotes (from Todorov's earlier paper, not reproved) $C=L=q^2+q+1$ for $k=a_0q+a_1$, $n=a_0q^2+a_1q+a_2$, $a_0\ge a_1\ge a_2>0$, $q$ a prime power, and conjectures~(6) beyond.
+\end{itemize}
+\emph{Evaluation.} Theorem~2.1 needs $k\mid v-1$; none of our sixteen cases has $k\mid v-1$. Theorem~3.1 needs $(k-1)\mid v-1$, which holds only for $(73,13)$ ($s=6$) and $(81,21)$ ($s=4$). For $(73,13)$, $k=13>s=6$, part~(A) gives $C\ge 36+6-2\cdot6\cdot5/13=42-60/13\approx37.38$, so $C(73,13,2)\ge38$. For $(81,21)$, $s=4$, $k=21>4$: $C\ge20-2\cdot4\cdot3/21=20-24/21\approx18.86$, so $C(81,21,2)\ge19$. In both cases this is exactly the lower bound already on the repository (38 and 19), one below our claimed $39$ and $20$ respectively. Corollary~3.2 does not apply ($q=6$ is not a prime power; for $q=4$, $4\nmid21$ and $21\not>24$). Theorem~4.4 requires $k\ge(j+1)(q^2-q+1)\ge5\cdot21=105$ already for $q=5$, while our $k\le25$; the only candidate $q$ values give required $k$ of $42$ for $(65,14)$ and $(70,15)$ ($q=5$, $j=1$), $189$ for $(73,17)$ ($q=5$, $j=8$) and $31$ for $(73,13)$ ($q=6$, $j=0$, which also fails $j^2\ge q-1$), so it applies to none. The $q^2+q+1$ result needs $L\in\{13,21,31,\dots\}$; our Sch\"onheim values are $15,16,22,24,34$, none of which is of that form. \emph{Conclusion: Todorov's 1989 paper proves none of our lower bounds; it proves a weaker bound (equal to the previously known one) for $(73,13)$ and $(81,21)$ and nothing beyond Sch\"onheim for the other cases.}
+
+\paragraph{Bryant et al.} Their lower-bound results for pair coverings are Theorem~3.4 and Theorem~4.2 (and Corollaries 3.5, 3.6, 4.3, 4.4, which are infinite families of instances), resting on Lemmas~3.2, 3.3 and~4.1. For $\lambda=1$:
+\begin{itemize}
+ \item \emph{Theorem 3.4.} For $k\ge4$, $v>k$, if $v+1\equiv0\pmod{k-1}$, $v(v+1)\equiv0\pmod{k(k-1)}$, $v\le k^2-k-1$ (with a perfect-square condition if equality, and a short list of exceptions), then $C_1(v,k)\ge L_1(v,k)+1$.
+ \item \emph{Theorem 4.2.} For $k\ge3$, $v>k$, if $v\equiv0\pmod{k-1}$, $v^2+k-1\equiv0\pmod{k(k-1)}$, $v\le k^2-2k+1$ (and $(v,k)\ne(t+3,t+2)$), then $C_1(v,k)\ge L_1(v,k)+1$.
+ \item The introduction also recalls the ``well-known and easily proved'' $C\ge L+1$ when $(v-1)\equiv0\pmod{k-1}$ and $v(v-1)\equiv1\pmod k$.
+\end{itemize}
+\emph{Evaluation.} Each theorem gives at most one block above $L$. Theorem~3.4's divisibility conditions fail for all sixteen cases (e.g.\ $(v+1)\bmod(k-1)$ is $1,11,1,1,15,1,16,0,16,1,2,10,18,1,2,20$, and for $(67,18)$, where it is $0$, $v(v+1)=4556$ is not divisible by $k(k-1)=306$). Theorem~4.2 holds for $(56,15)$ only ($v=56=4\cdot14$, $v^2+k-1=3150=15\cdot210$, $v\le196$), which the paper itself lists; it gives $C(56,15,2)\ge L+1=16$, far below our $19$. The ``well-known'' condition fails for $(73,13)$ ($73\cdot72\equiv4\pmod{13}$) and $(81,21)$ ($81\cdot80\equiv12\pmod{21}$). \emph{Conclusion: Bryant et al.\ prove none of our bounds, and nothing beyond Sch\"onheim in fifteen cases.}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Per-case verdict against Todorov (1989) and Bryant et al.\ (2011). ``Ours'' is the lower bound we prove ($b+1$); ``prior'' is the best bound from these two papers' theorems.}\label{tab:prior}
+\begin{tabular}{@{}lrrrp{0.55\textwidth}@{}}
+\toprule
+case & $L$ & prior & ours & verdict\\
+\midrule
+$(36,10)$ & 15 & 15 & 18 & nothing beyond Sch\"onheim\\
+$(46,13)$ & 15 & 15 & 17 & nothing beyond Sch\"onheim\\
+$(48,13)$ & 15 & 15 & 19 & nothing beyond Sch\"onheim\\
+$(52,14)$ & 15 & 15 & 19 & nothing beyond Sch\"onheim\\
+$(56,15)$ & 15 & 16 & 19 & weaker: BBHMS Thm 4.2 gives 16\\
+$(62,17)$ & 15 & 15 & 18 & nothing beyond Sch\"onheim\\
+$(65,14)$ & 24 & 24 & 28 & nothing beyond Sch\"onheim\\
+$(66,18)$ & 15 & 15 & 18 & nothing beyond Sch\"onheim\\
+$(67,18)$ & 15 & 15 & 19 & nothing beyond Sch\"onheim\\
+$(69,19)$ & 15 & 15 & 18 & nothing beyond Sch\"onheim\\
+$(70,15)$ & 24 & 24 & 28 & nothing beyond Sch\"onheim\\
+$(73,13)$ & 34 & 38 & 39 & weaker: Todorov Thm 3.1(A) gives 38 (equal to the previous repository bound)\\
+$(73,17)$ & 22 & 22 & 23 & nothing beyond Sch\"onheim\\
+$(80,22)$ & 15 & 15 & 18 & nothing beyond Sch\"onheim\\
+$(81,21)$ & 16 & 19 & 20 & weaker: Todorov Thm 3.1(A) gives 19 (equal to the previous repository bound)\\
+$(91,25)$ & 15 & 15 & 18 & nothing beyond Sch\"onheim\\
+\bottomrule
+\end{tabular}
+\end{table}
+\emph{Net effect.} In no case does either paper already prove our lower bound, so no claim is downgraded. In two cases, $(73,13)$ and $(81,21)$, Todorov's Theorem~3.1(A) reproduces the bound that was already the repository's, which our method improves by one block. These papers were previously unread; the caveat of the earlier draft is therefore resolved for these two. Priority against sources we could only check through reviews and citations (Mills's survey and Todorov's 1981, 1984 and 1985 papers, Section~\ref{sec:related}) is not fully excluded; our claim remains ``to our knowledge, no prior proof'', and the $(91,25)$ and $(81,21)$ cases are not among the fourteen.
+
+\section{Data availability}\label{sec:data}
+\sloppy
+\paragraph{Archive (v5).} Everything needed to reproduce the claims is in the archive \texttt{pair-covering-revision-v5\allowbreak.tgz} that accompanies this draft. It contains the paper source, the responses to the referees, the per-case proofs and checkers (fourteen case folders), the witness designs, all tools and logs, the design extracts from LJCR~1.2.1 that were used, \texttt{LICENSE} (MIT for code; CC~BY~4.0 for text and data; author Morgan Brown), \texttt{SHA256SUMS} for every file, a \texttt{README.md} with expected runtimes, and a single entry point \texttt{./verify\_all.sh}. It contains the complete \texttt{lean/CoveringC73} project (source, \texttt{lakefile.toml}, \texttt{lean-toolchain}, \texttt{lake-manifest.json}, README and logs; no \texttt{.lake} and no \texttt{.git}) as a snapshot, but no copyrighted papers, no \texttt{.git} directories, no caches or virtual environments and no Lean build artifacts. The Lean directory also holds the certificate generators (\texttt{certs/gencert.py}, \texttt{gencert4.py}) and the certificates they wrote, the build, axiom and forbidden-token logs, the per-module kernel-replay script \texttt{tools/leanchecker\_per\_module.py} with its log (times and peak memory), and the proposed CI workflow (not run on GitHub). \texttt{verify\_all.sh} does not rebuild Lean (this needs \texttt{elan} and a mathlib cache; instructions are in the project README), but its \texttt{--quick} mode re-checks all $162$ integer certificates in exact Python (\texttt{tool/check\_certificates.py}).
+
+\paragraph{Repository.} A folder \texttt{pair-covering-exact-values/} with the proofs, checkers, logs and witness designs was proposed in pull request~\#2 of \url{https://github.com/morganb180/ai-covering-designs}; at the time of writing it is \emph{not merged}, and the material added since then (new witnesses, \texttt{tool/verify\_cover.py}, \texttt{tool/sa/}, \texttt{tool/test\_accounting\_lemma.py}, the per-point model tools of Section~\ref{sec:disagree}, the case folder \texttt{c48\_13\_2} and this paper's source) is not part of that pull request; it is in the archive.
+
+\paragraph{Layout.} \texttt{SUMMARY.md}, \texttt{NOVELTY.md}, \texttt{LITERATURE.md}; one directory \texttt{c$v$\_$k$\_2/} per case with \texttt{PROOF.md}, a standalone \texttt{check\_lower\_bound.py}, and the witness design where available; \texttt{supplementary/} (the two remaining candidate cases); \texttt{tool/} with the CP-SAT, MILP, DP, per-point-HiGHS and per-point solver-free implementations and the sanity runs; \texttt{preprint/}; \texttt{lean/CoveringC73/}. \texttt{./verify\_all.sh} runs, in order, the checksum verification, all witness verifications, the accounting-lemma test, the check of the prior papers' theorems, selected solver-free lower-bound checks, the solver-free proof of the two $(48,13)$ cells followed by the promoted check, and the per-point CP-SAT model; \texttt{--full} adds all fourteen solver-free case checks and the solver runs (expected runtimes are in \texttt{README.md}); it needs only Python~3, plus \texttt{numpy}, \texttt{scipy} and \texttt{ortools} for the solver-based steps, which are skipped with a message if they are absent.
+
+\paragraph{Acknowledgements.} The method is a direct generalization of Thomas Ball's proof of $C(41,9,2)=27$. Computations and drafting were assisted by Grok (xAI). Repository data are from the La Jolla Coverings Repository (D.~M.~Gordon) and the Covering Repository.
+
+\appendix
+\section{Certificates for the six pure-count cases}\label{app:cert}
+Each row is an integer certificate $(m_1,m_2,\ell_a,\ell_c,\beta)$ for the block size $A>A_{\max}$ shown and refutes, by Proposition~\ref{prop:cert} with $b=U-1$, every excess value $e$ in the listed range ($h=k-A\le e\le E$). For $A=k$ ($h=0$) the multiplier $\ell_c=1000$ is irrelevant, since $c=0$. The rows are verified by \texttt{tool/check\_certificates.py} (exact integers) and, in the same form, by the Lean checker; the complete list for all fourteen cases is in \texttt{lean/CoveringC73/certs/certs.json}.
+\begin{center}\small
+\begin{longtable}{@{}lrlrrrrr@{}}
+\toprule
+$(v,k)$ & $A$ & $e$ refuted & $m_1$ & $m_2$ & $\ell_a$ & $\ell_c$ & $\beta$\\\midrule
+\endhead
+$(36,10)$ & 4 & 6--26 & 46 & 4 & 150 & 40 & -100 \\
+$(36,10)$ & 5 & 5--26 & 11 & 1 & 36 & 10 & -25 \\
+$(36,10)$ & 6 & 4--26 & 9 & 1 & 30 & 8 & -20 \\
+$(36,10)$ & 7 & 3--26 & 2 & 0 & 6 & 1 & -4 \\
+$(36,10)$ & 8 & 2--26 & 1 & 0 & 3 & 1 & -2 \\
+$(36,10)$ & 9 & 1--26 & 1 & 0 & 3 & 1 & -2 \\
+$(36,10)$ & 10 & 0--26 & 1 & 0 & 3 & 1000 & -2 \\
+\midrule
+$(46,13)$ & 7 & 6--24 & 103 & 17 & 600 & 223 & -726 \\
+$(46,13)$ & 8 & 5--24 & 5 & 1 & 30 & 12 & -36 \\
+$(46,13)$ & 9 & 4--24 & 2 & 0 & 10 & 3 & -12 \\
+$(46,13)$ & 10 & 3--24 & 1 & 0 & 5 & 2 & -7 \\
+$(46,13)$ & 11 & 2--24 & 1 & 0 & 5 & 2 & -6 \\
+$(46,13)$ & 12 & 1--24 & 1 & 0 & 5 & 2 & -6 \\
+$(46,13)$ & 13 & 0--24 & 0 & 1 & 5 & 1000 & -6 \\
+\midrule
+$(56,15)$ & 4 & 11--46 & 29 & 1 & 90 & 16 & -64 \\
+$(56,15)$ & 5 & 10--46 & 23 & 1 & 72 & 13 & -48 \\
+$(56,15)$ & 6 & 9--46 & 23 & 1 & 72 & 13 & -48 \\
+$(56,15)$ & 7 & 8--46 & 19 & 1 & 60 & 11 & -40 \\
+$(56,15)$ & 8 & 7--46 & 7 & 1 & 40 & 13 & -48 \\
+$(56,15)$ & 9 & 6--46 & 7 & 1 & 40 & 13 & -48 \\
+$(56,15)$ & 10 & 5--46 & 3 & 0 & 15 & 5 & -25 \\
+$(56,15)$ & 11 & 4--46 & 1 & 0 & 5 & 2 & -8 \\
+$(56,15)$ & 12 & 3--46 & 1 & 0 & 5 & 2 & -7 \\
+$(56,15)$ & 13 & 2--46 & 1 & 0 & 5 & 2 & -6 \\
+$(56,15)$ & 14 & 1--46 & 1 & 0 & 5 & 2 & -6 \\
+$(56,15)$ & 15 & 0--46 & 1 & 0 & 5 & 1000 & -6 \\
+\midrule
+$(66,18)$ & 6 & 12--42 & 185 & 15 & 1000 & 267 & -1200 \\
+$(66,18)$ & 7 & 11--42 & 37 & 3 & 200 & 53 & -240 \\
+$(66,18)$ & 8 & 10--42 & 11 & 1 & 60 & 16 & -72 \\
+$(66,18)$ & 9 & 9--42 & 11 & 1 & 60 & 16 & -72 \\
+$(66,18)$ & 10 & 8--42 & 11 & 1 & 60 & 16 & -72 \\
+$(66,18)$ & 11 & 7--42 & 1 & 0 & 5 & 1 & -7 \\
+$(66,18)$ & 12 & 6--42 & 1 & 0 & 5 & 1 & -6 \\
+$(66,18)$ & 13 & 5--42 & 1 & 0 & 6 & 2 & -10 \\
+$(66,18)$ & 14 & 4--42 & 1 & 0 & 7 & 2 & -12 \\
+$(66,18)$ & 15 & 3--42 & 1 & 0 & 7 & 3 & -13 \\
+$(66,18)$ & 16 & 2--42 & 1 & 0 & 7 & 3 & -12 \\
+$(66,18)$ & 17 & 1--42 & 1 & 0 & 7 & 3 & -12 \\
+$(66,18)$ & 18 & 0--42 & 1 & 0 & 7 & 1000 & -12 \\
+\midrule
+$(73,17)$ & 13 & 4--9 & 2 & 0 & 10 & 3 & -12 \\
+$(73,17)$ & 14 & 3--9 & 1 & 0 & 6 & 2 & -9 \\
+$(73,17)$ & 15 & 2--9 & 1 & 0 & 7 & 3 & -12 \\
+$(73,17)$ & 16 & 1--9 & 1 & 0 & 7 & 3 & -12 \\
+$(73,17)$ & 17 & 0--9 & 1 & 0 & 7 & 1000 & -12 \\
+\midrule
+$(80,22)$ & 8 & 14--54 & 9504 & 496 & 50000 & 10909 & -60000 \\
+$(80,22)$ & 9 & 13--54 & 19 & 1 & 100 & 22 & -121 \\
+$(80,22)$ & 10 & 12--54 & 19 & 1 & 100 & 22 & -121 \\
+$(80,22)$ & 11 & 11--54 & 9 & 1 & 70 & 22 & -121 \\
+$(80,22)$ & 12 & 10--54 & 9 & 1 & 70 & 22 & -120 \\
+$(80,22)$ & 13 & 9--54 & 7 & 1 & 56 & 18 & -96 \\
+$(80,22)$ & 14 & 8--54 & 7 & 1 & 56 & 19 & -96 \\
+$(80,22)$ & 15 & 7--54 & 1 & 0 & 7 & 2 & -14 \\
+$(80,22)$ & 16 & 6--54 & 1 & 0 & 7 & 2 & -12 \\
+$(80,22)$ & 17 & 5--54 & 1 & 0 & 7 & 2 & -12 \\
+$(80,22)$ & 18 & 4--54 & 1 & 0 & 7 & 2 & -12 \\
+$(80,22)$ & 19 & 3--54 & 1 & 0 & 8 & 3 & -16 \\
+$(80,22)$ & 20 & 2--54 & 1 & 0 & 7 & 3 & -12 \\
+$(80,22)$ & 21 & 1--54 & 1 & 0 & 8 & 4 & -16 \\
+$(80,22)$ & 22 & 0--54 & 0 & 1 & 9 & 1000 & -20 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

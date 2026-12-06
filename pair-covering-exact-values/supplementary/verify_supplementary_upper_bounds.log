@@ -1,0 +1,3 @@
+designs_real/ljcr121_48_13_2.txt: 19 blocks, sizes [13], points used 48/48, pairs covered 1128/1128, missing 0 -> OK
+designs_real/ljcr121_58_16_2.txt: 18 blocks, sizes [16], points used 58/58, pairs covered 1653/1653, missing 0 -> OK
+designs_real/ljcr121_76_21_2.txt: 18 blocks, sizes [21], points used 76/76, pairs covered 2850/2850, missing 0 -> OK

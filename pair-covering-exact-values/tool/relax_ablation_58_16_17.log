@@ -1,0 +1,7 @@
+A=1: per-point (low & non-low): min e=15 (26 values) | pooled low only: min e=15 (26 values) | pooled non-low only: min e=15 (26 values) | pooled low & non-low: min e=15 (26 values)
+A=2: per-point (low & non-low): min e=14 (27 values) | pooled low only: min e=14 (27 values) | pooled non-low only: min e=14 (27 values) | pooled low & non-low: min e=14 (27 values)
+A=3: per-point (low & non-low): min e=13 (28 values) | pooled low only: min e=13 (28 values) | pooled non-low only: min e=13 (28 values) | pooled low & non-low: min e=13 (28 values)
+A=4: per-point (low & non-low): min e=12 (29 values) | pooled low only: min e=12 (29 values) | pooled non-low only: min e=12 (29 values) | pooled low & non-low: min e=12 (29 values)
+A=5: per-point (low & non-low): min e=11 (30 values) | pooled low only: min e=11 (30 values) | pooled non-low only: min e=11 (30 values) | pooled low & non-low: min e=11 (30 values)
+A=6: per-point (low & non-low): min e=15 (26 values) | pooled low only: min e=15 (26 values) | pooled non-low only: min e=12 (29 values) | pooled low & non-low: min e=12 (29 values)
+A=7: per-point (low & non-low): none | pooled low only: none | pooled non-low only: none | pooled low & non-low: none

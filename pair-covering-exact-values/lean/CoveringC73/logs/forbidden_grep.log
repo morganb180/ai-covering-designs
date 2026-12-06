@@ -1,0 +1,4 @@
+$ grep -rnwE "sorry|admit|native_decide|axiom|implemented_by|extern|unsafe|opaque|ofReduceBool" --include=*.lean CoveringC73 CoveringC73.lean Axioms.lean
+CoveringC73/Upper.lean:10:`decide +kernel`: the Lean kernel itself evaluates the decision procedure. No `native_decide`, no compiled code
+CoveringC73/Upper.lean:11:and no `Lean.ofReduceBool` axiom are involved.
+(end of matches)

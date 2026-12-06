@@ -1,0 +1,150 @@
+$ lake env leanchecker CoveringC73.Cases
+
+real	1m14.819s
+user	0m3.674s
+sys	0m29.846s
+exit=137
+$ lake env leanchecker CoveringC73.Cases.C36_10
+
+real	0m22.055s
+user	0m2.472s
+sys	0m4.734s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C46_13
+
+real	0m10.341s
+user	0m2.894s
+sys	0m2.977s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C52_14
+
+real	0m15.307s
+user	0m3.756s
+sys	0m3.045s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C56_15
+
+real	0m17.059s
+user	0m4.313s
+sys	0m3.313s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C62_17
+
+real	0m19.746s
+user	0m5.002s
+sys	0m3.187s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C65_14
+
+real	0m23.487s
+user	0m6.010s
+sys	0m3.083s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C66_18
+
+real	0m20.219s
+user	0m5.184s
+sys	0m3.124s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C67_18
+
+real	0m24.212s
+user	0m6.202s
+sys	0m3.814s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C69_19
+
+real	0m15.481s
+user	0m5.836s
+sys	0m3.354s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C70_15
+
+real	0m17.111s
+user	0m6.267s
+sys	0m3.299s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C73_13
+
+real	0m21.139s
+user	0m7.787s
+sys	0m3.483s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C73_17
+
+real	0m9.649s
+user	0m1.971s
+sys	0m3.226s
+exit=0
+$ lake env leanchecker CoveringC73.Cases.C80_22
+
+real	0m14.107s
+user	0m6.834s
+sys	0m3.253s
+exit=0
+$ lake env leanchecker CoveringC73.Defs
+
+real	0m9.918s
+user	0m1.327s
+sys	0m2.856s
+exit=0
+$ lake env leanchecker CoveringC73.General.Accounting
+
+real	0m7.707s
+user	0m1.459s
+sys	0m2.806s
+exit=0
+$ lake env leanchecker CoveringC73.General.Checker
+
+real	0m7.584s
+user	0m1.482s
+sys	0m2.642s
+exit=0
+$ lake env leanchecker CoveringC73.General.Counting
+
+real	0m9.063s
+user	0m1.274s
+sys	0m2.653s
+exit=0
+$ lake env leanchecker CoveringC73.General.Final
+
+real	0m8.770s
+user	0m1.260s
+sys	0m2.617s
+exit=0
+$ lake env leanchecker CoveringC73.General.Local
+
+real	0m9.218s
+user	0m1.551s
+sys	0m2.871s
+exit=0
+$ lake env leanchecker CoveringC73.General.Witness
+
+real	0m10.183s
+user	0m1.255s
+sys	0m2.978s
+exit=0
+$ lake env leanchecker CoveringC73.Lower
+
+real	0m11.979s
+user	0m1.331s
+sys	0m2.806s
+exit=0
+$ lake env leanchecker CoveringC73.Main
+
+real	0m10.947s
+user	0m1.262s
+sys	0m2.581s
+exit=0
+$ lake env leanchecker CoveringC73.Sanity
+
+real	0m11.466s
+user	0m1.198s
+sys	0m2.747s
+exit=0
+$ lake env leanchecker CoveringC73.Upper
+
+real	1m2.954s
+user	0m17.768s
+sys	0m5.520s
+exit=0

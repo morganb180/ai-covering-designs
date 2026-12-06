@@ -1,0 +1,7 @@
+Status of the per-point solver-free cell checks for the two supplementary (non-claimed) cases, at v5 build time (5 Dec 2026, ~19:50 Helsinki time).
+Research scope frozen at fourteen values; these jobs were stopped, not completed.
+C(58,16,2), b=17: cell (A,e)=(6,12): INFEASIBLE (proved)  [perpoint_dp_58_16_17_6_12.log]
+                   cell (6,13): stopped after ~35 CPU-minutes, no result (restart; earlier run also produced no result)
+                   cell (6,14): stopped after ~21 CPU-minutes, no result
+C(76,21,2), b=17: cells (7,16) and (7,17): stopped after many CPU-hours (7,16) and ~21 CPU-minutes (7,17), no result
+Therefore (58,16)>=18 and (76,21)>=18 are NOT established by the solver-free check; the per-point CP-SAT and HiGHS runs rule out b=17 (two-solver result), and the upper bounds 18 (LJCR 1.2.1 designs) are verified.
