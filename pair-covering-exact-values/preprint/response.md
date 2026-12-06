@@ -6,6 +6,8 @@ date: "5 December 2026 (draft, not submitted or posted)"
 
 We thank the referee for rerunning the MILP checker on all thirteen cases, for enumerating the witnesses, and for finding facts (F1)–(F3) sound. Below, each required revision is answered with what was done and, where relevant, what was *not* done. Section numbers refer to the revised `main.pdf` (12 pages).
 
+**Novelty correction, 6 December 2026 (v6, open pull request #3).** The replies below are the round-1 record. The current manuscript no longer says that no prior proof of every listed value exists. The lower bounds for (46,13), (62,17), (66,18) and (73,17) already follow from Hall, Horsley and Stinson, Des. Codes Cryptogr. 92 (2024) 2863–2879, Theorem 1.5 and Lemma 3.4. To our knowledge the other ten lower bounds are new. The paper is titled "Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates". This correction is an author-side check, not an independent professional review.
+
 ## 1. Formal accounting lemma (old Section 2.3)
 
 **Done.** Section 2.3 is rewritten. Lemma 1 (Accounting lemma) is stated for the actual number $L$ of low points, with $H=v-L$, $q=\sum(A_i-1)$, $D=L-1+s_0-q$, and proves $L-1\le q\le L-1+s_0$ and $E+D\le\sum e_i\le E+D(E-H+1)$ for $H\ge1$, with $H=0$ treated separately ($E=D=0$). The proof is the slot count ($r_0(k-1)=v-1+s_0$ slots, each other point at least once, so non-low points fill $H+D$ slots) together with $1\le t(z)\le E-H+1$.
@@ -55,7 +57,7 @@ All thirteen upper bounds are therefore now verified by explicit designs (Table 
 | (81,21) | 16 | 19 | 20 | weaker (Todorov Thm 3.1(A) = previous bound) |
 | (91,25) | 15 | 15 | 18 | nothing beyond Schönheim |
 
-**Conclusion:** neither paper proves any of our lower bounds, so no claim is downgraded. Remaining unread sources: Todorov's earlier papers (1981/1984/1985) and Mills' survey; the claim stays “to our knowledge, no prior proof”.
+**Conclusion (as of this round):** neither paper proves any of our lower bounds, so no claim was downgraded on the strength of Todorov or Bryant et al. Remaining unread sources: Todorov's earlier papers (1981/1984/1985) and Mills' survey. The later correction at the top of this file qualifies four lower bounds by Hall, Horsley and Stinson (2024). For the other ten, the claim stays "to our knowledge, no prior proof".
 
 ## 5. Gardiner's index
 

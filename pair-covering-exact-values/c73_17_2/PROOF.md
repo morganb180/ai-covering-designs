@@ -1,10 +1,10 @@
 # C(73,17,2) = 23: 22 blocks are impossible
 
-Status (5 Dec 2026, about 4:30 AM PT): candidate new exact value. Not submitted, posted or sent anywhere.
+Status (corrected 6 Dec 2026): exact value C(73,17,2)=23 proved here. Not submitted, posted or sent anywhere. The lower bound 23 already follows from Hall–Horsley–Stinson 2024, Theorem 1.5 and Lemma 3.4: F(22)=(239+sqrt(3529))/1276 > 17/73 (see ../NOVELTY.md). The repository had recorded only the Schönheim bound 22. The exact value was not found previously recorded, and the proof in this folder is independent of that paper.
 - Upper bound 23: Franco Atzeni, local search (live coveringrepository.com entry dated 12/11/2024; LJCR / Zenodo 1.2.1 lists the same 23).
   The block list is in `witness23_atzeni.txt`, taken from the archived LJCR page. It is checked here: 23 blocks of 17 points, all 2,628 pairs covered.
-- Previous lower bound 22 (Schönheim), on both LJCR 1.2.1 and the live site.
-- Novelty check, see `../NOVELTY.md`. Nothing found that covers (73,17,2). Brink's 14-block theorem, Xiong's Max-Cut bound
+- Previous lower bound recorded on LJCR 1.2.1 and the live site: 22 (Schönheim). Hall–Horsley–Stinson 2024 already gives 23.
+- Novelty check, see `../NOVELTY.md`. The lower bound follows from that 2024 theorem; the exact value was not found previously recorded. Brink's 14-block theorem, Xiong's Max-Cut bound
   (needs v = r(k-1)+1, but 72/16 is not an integer) and Ball's C(41,9,2), C(36,8,2), C(51,11,2), C(56,12,2) preprints don't apply.
   Todorov (1989) and Bryant et al. (2011) were read in full (5 Dec 2026): neither gives anything beyond Schoenheim 22 for (73,17) (see ../NOVELTY.md).
 

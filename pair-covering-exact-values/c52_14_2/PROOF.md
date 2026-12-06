@@ -1,5 +1,5 @@
 # C(52,14,2) = 19: 18 blocks are impossible
-Status: candidate new exact value (live: 18 <= C <= 19; no prior proof found, see ../NOVELTY.md). Nothing submitted, posted or sent.
+Status: exact value proved here (live: 18 <= C <= 19). To our knowledge the lower bound 19 is new: the best published bound we evaluated, including Hall–Horsley–Stinson 2024, is 18 (see ../NOVELTY.md). Nothing submitted, posted or sent.
 Upper bound 19: LJCR "Multiple of (26,7,2) covering"; `witness19.txt` covers all 1,326 pairs.
 
 Proof. Suppose 18 blocks of 14 points cover all pairs of 52 points.

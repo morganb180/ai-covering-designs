@@ -1,7 +1,7 @@
 # Pair-covering exact values: reproducibility archive (revision v6, 6 December 2026)
 
 Author: Morgan Brown, with computational assistance from Grok (xAI). Release candidate for external mathematical review. Not peer reviewed; not submitted to a journal and not posted to a preprint server.
-FOURTEEN exact values C(v,k,2) obtained by generalizing Thomas Ball's degree-counting proof of C(41,9,2)=27 with integer (Lagrangian) certificates that are verified exactly in Lean 4. Title of the paper: "Fourteen Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates". The research scope is frozen at these fourteen values.
+FOURTEEN exact values C(v,k,2) obtained by generalizing Thomas Ball's degree-counting proof of C(41,9,2)=27 with integer (Lagrangian) certificates that are verified exactly in Lean 4. Title of the paper: "Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates". Ten of the lower bounds are, to our knowledge, new. The lower bounds for (46,13), (62,17), (66,18) and (73,17) already follow from Hall, Horsley and Stinson, Des. Codes Cryptogr. 92 (2024) 2863-2879, Theorem 1.5 and Lemma 3.4; the exact values were not found previously recorded, and the proofs here are independent of that paper. The per-point model and the pooled certificate engine are incomparable (10 cells settled only by the pooled engine and 6 only by the per-point model, on a frozen set of 298 cells). The research scope is frozen at these fourteen values.
 Licenses: see `LICENSE` (MIT for code; CC BY 4.0 for text and our own data; third-party designs are credited there and in the paper).
 
 ## One command
@@ -34,4 +34,4 @@ and only then runs the pooled DP with those cells excluded. It is part of `--qui
 - `tool/sanity2_combined.log`: 527 of 527, 0 false exclusions.
 - (58,16) and (76,21) are conjectures (paper Section 6.3, Conjecture 13), not established equalities: the per-point solver-free check proved only the (58,16) cell (6,12); the other four cells were stopped without result when the scope was frozen. The upper bounds 18 are verified designs; the matching lower bounds are a two-solver statement only and are not formalized.
 - Not included: copyrighted PDFs (Todorov 1989, Bryant et al. 2011, other papers), the 100 MB LJCR `covers.json`, virtual environments, caches.
-- Pull request #2 (v5) was merged into `main` (commit 7e4ae52). This v6 archive is intended for PR #3, which is not opened and not merged. Nothing has been posted to a preprint server or submitted to a journal.
+- Pull request #2 (v5) was merged into `main` (commit 7e4ae52). This v6 archive, including the 6 December 2026 novelty correction, is on the open pull request #3 and is not merged. Nothing has been posted to a preprint server or submitted to a journal.

@@ -4,7 +4,7 @@ author: "Morgan Brown (with computational assistance from Grok, xAI)"
 date: "6 December 2026"
 ---
 
-We thank the referee for independently checking the 159 checksums of v4, the 19-block witness for $(48,13)$ and the three per-point implementations, and later for independently extracting the v5 archive, verifying both checksum manifests, and executing `verify_witnesses.sh` and `tool/check_certificates.py`. This document answers (Part I) the seven points of the third-round report, (Part II) the ten revision directions of round 4 (research scope frozen at fourteen values; paper reframed around the integer certificates and their Lean verification), and (Part III) the eleven points of the final referee review of v5. **Nothing has been posted to a preprint server or submitted to a journal.** Pull request #2, which added the v5 materials, was merged into `main` (merge commit `7e4ae52`) after CI passed at head `06c5167` (jobs `pure-python-checks`, `lean-covering`, `lean-kernel-replay`; https://github.com/morganb180/ai-covering-designs/pull/2). The v5 snapshot is therefore publicly visible in the repository. The v6 release candidate is intended for pull request #3 (https://github.com/morganb180/ai-covering-designs/pull/3), which is not opened and not merged at the time of writing. The archive is `pair-covering-revision-v6.tgz`; the paper is `preprint/main.pdf` (v6, 26 pages, no overfull boxes, no undefined references).
+We thank the referee for independently checking the 159 checksums of v4, the 19-block witness for $(48,13)$ and the three per-point implementations, and later for independently extracting the v5 archive, verifying both checksum manifests, and executing `verify_witnesses.sh` and `tool/check_certificates.py`. This document answers (Part I) the seven points of the third-round report, (Part II) the ten revision directions of round 4 (research scope frozen at fourteen values; paper reframed around the integer certificates and their Lean verification), and (Part III) the eleven points of the final referee review of v5. Part IV records the 6 December 2026 novelty correction. **Nothing has been posted to a preprint server or submitted to a journal.** The correction is an author-side exact-arithmetic check against published bounds. It is not an independent professional review. Pull request #2, which added the v5 materials, was merged into `main` (merge commit `7e4ae52`) after CI passed at head `06c5167` (jobs `pure-python-checks`, `lean-covering`, `lean-kernel-replay`; https://github.com/morganb180/ai-covering-designs/pull/2). The v5 snapshot is therefore publicly visible in the repository. The v6 release candidate is pull request #3 (https://github.com/morganb180/ai-covering-designs/pull/3), which is open and not merged. The novelty correction of Part IV is an additional commit on that pull request's existing branch. The archive is `pair-covering-revision-v6.tgz`; the paper is `preprint/main.pdf` (v6, 27 pages after the novelty correction, no overfull boxes, no undefined references).
 
 # Part I. Round 3
 
@@ -28,7 +28,7 @@ So this was a manuscript error only; the computations were not affected.
 
 ## R3.3 Promotion of $C(48,13,2)=19$ to the fourteenth main result
 
-*Done.* Upper bound: the LJCR 1.2.1 design (19 blocks of 13, 1,128/1,128 pairs; `c48_13_2/witness19_ljcr121.txt`). Lower bound by three implementations (CP-SAT and HiGHS on the per-point model, and the solver-free `perpoint_dp.py` + `promoted_check.py`), and, in v5, also in Lean (item R4.2). Novelty (free sources only): the Covering Repository lists $18\le C(48,13,2)\le19$ (D. Gordon, 2010), so the previous lower bound was $18$; Todorov (1989) and Bryant et al. (2011) give nothing beyond the Schönheim bound $15$ (`tool/paper_check.py` now includes $(48,13)$); Xiong's Remark 2.1 needs $v=r(k-1)+1$; Brink gives $15$; none of Ball's four cases applies; Gardiner's index has no $t=2$ record at $(48,13)$; the eight works citing Todorov 1989 contain no such bound. The claim stays "to our knowledge, no prior proof". Title, abstract, tables, domain table, provenance and prior-bounds tables, related work, data availability, `README.md`, `SUMMARY.md`, `NOVELTY.md` and `LITERATURE.md` all say fourteen.
+*Done.* Upper bound: the LJCR 1.2.1 design (19 blocks of 13, 1,128/1,128 pairs; `c48_13_2/witness19_ljcr121.txt`). Lower bound by three implementations (CP-SAT and HiGHS on the per-point model, and the solver-free `perpoint_dp.py` + `promoted_check.py`), and, in v5, also in Lean (item R4.2). Novelty (free sources only): the Covering Repository lists $18\le C(48,13,2)\le19$ (D. Gordon, 2010), so the previous lower bound was $18$; Todorov (1989) and Bryant et al. (2011) give nothing beyond the Schönheim bound $15$ (`tool/paper_check.py` now includes $(48,13)$); Xiong's Remark 2.1 needs $v=r(k-1)+1$; Brink gives $15$; none of Ball's four cases applies; Gardiner's index has no $t=2$ record at $(48,13)$; the eight works citing Todorov 1989 contain no such bound. The claim for $(48,13)$ stays "to our knowledge, no prior proof": Hall, Horsley and Stinson (2024) give 18, the previous repository bound (Part IV). Title, abstract, tables, domain table, provenance and prior-bounds tables, related work, data availability, `README.md`, `SUMMARY.md`, `NOVELTY.md` and `LITERATURE.md` all say fourteen, and they now separate the ten lower bounds that are, to our knowledge, new from the four that already follow from that 2024 paper.
 
 ## R3.4 Section 6 (Lean): indexed-family definition, no outdated PairCover text
 
@@ -55,7 +55,7 @@ No further covering-number searches were run. The `perpoint_dp.py` jobs for $(58
 
 ## R4.1 Title
 
-"Fourteen Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates."
+At that revision the title was "Fourteen Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates." Part IV changes it to "Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates."
 
 ## R4.2 Reframing around the certificate method and its Lean verification
 
@@ -79,7 +79,7 @@ Disclosed in the paper (Section 7) and the Lean README: replaying `CoveringC73.C
 
 ## R4.7 References, tables, scripts, CI jobs and novelty checks updated to fourteen
 
-Paper (abstract, introduction, tables 1 to 5, domain and provenance tables, Section 7 caveats, data availability, Section 6.3), `SUMMARY.md`, `NOVELTY.md` (new v5 freeze paragraph), `LITERATURE.md`, `README.md`, `verify_all.sh` (steps relabelled; new step 5c re-checks all 162 certificates), `verify_witnesses.sh`, `run_all_checks.sh` (picks up `c48_13_2` automatically), the CI workflow (all fourteen solver-free checks, `check_certificates.py`, the per-module replay matrix) and `tool/paper_check.py`. Wording about Mills and Todorov's 1981 to 1985 papers is unchanged: they could be checked only through reviews and citations, and the qualified claim "to our knowledge, no prior proof" stays.
+Paper (abstract, introduction, tables 1 to 5, domain and provenance tables, Section 7 caveats, data availability, Section 6.3), `SUMMARY.md`, `NOVELTY.md` (new v5 freeze paragraph), `LITERATURE.md`, `README.md`, `verify_all.sh` (steps relabelled; new step 5c re-checks all 162 certificates), `verify_witnesses.sh`, `run_all_checks.sh` (picks up `c48_13_2` automatically), the CI workflow (all fourteen solver-free checks, `check_certificates.py`, the per-module replay matrix) and `tool/paper_check.py`. Wording about Mills and Todorov's 1981 to 1985 papers is unchanged: they could be checked only through reviews and citations, and the qualified claim "to our knowledge, no prior proof" stays for the ten lower bounds that do not follow from Hall, Horsley and Stinson (2024); see Part IV.
 
 ## R4.8 Package and tests
 
@@ -136,4 +136,23 @@ ef{tab:prov}` now points to Table 3 (`tab:wit`, the provenance of the fourteen u
 
 ## R5.10--R5.11 The v6 archive, and the pull request
 
-The v6 manuscript, the reproducibility archive, the Lean source and the CI workflow are in `pair-covering-revision-v6.tgz`. Because pull request #2 was already merged (commit `7e4ae52`), these files are prepared for pull request #3, which is not opened and not merged. The v5 CI on pull request #2 was green at head `06c5167`. The v6 files have not yet been through GitHub CI; `lake build` and the axiom check are re-run on the v6 tree as part of preparing the archive. Nothing has been posted to Zenodo or submitted.
+The v6 manuscript, the reproducibility archive, the Lean source and the CI workflow are in `pair-covering-revision-v6.tgz`. Because pull request #2 was already merged (commit `7e4ae52`), these files are prepared for pull request #3. At the time of the first v6 commit that pull request had not yet been opened. The v5 CI on pull request #2 was green at head `06c5167`. Nothing has been posted to Zenodo or submitted.
+
+# Part IV. Novelty correction (6 December 2026)
+
+This part is an author-side correction of the novelty wording. It is not an independent professional review, and it does not change any of the fourteen proofs.
+
+The title is now "Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates", in the manuscript, the READMEs, `SUMMARY.md` and this response.
+
+Four lower bounds already follow from Hall, Horsley and Stinson, *Des. Codes Cryptogr.* 92(10) (2024) 2863–2879, arXiv:2309.00213, Theorem 1.5 (arXiv Theorem 1.3) and Lemma 3.4, because $k/v < F(m)$ implies $C(v,k,2)\ge m+1$:
+
+- $(46,13)$: $13/46 < F(16)=(139+\sqrt{1081})/608$, so $C\ge 17$.
+- $(62,17)$: $17/62 < F(17)=(147+\sqrt{937})/646$, so $C\ge 18$.
+- $(66,18)$: $3/11 < F(17)$, so $C\ge 18$.
+- $(73,17)$: $17/73 < F(22)=(239+\sqrt{3529})/1276$, so $C\ge 23$.
+
+The Covering Repository had not recorded these. We did not find the exact values previously stated. The proofs in the paper, including the Lean formalization, are independent of that fractional argument. The other ten lower bounds are, to our knowledge, new: the best published bound we evaluated is the previous repository value. The same theorem also gives $C(45,12,2)\ge 19$, $C(91,25,2)\ge 18$, and $C\ge 15$ for Brink's cells $(47,14)$, $(64,19)$, $(67,20)$, $(81,24)$ and $(84,25)$. Of Brink's cells, $(70,21)$ does not already follow from it. Brink remains credited for the Lean proof that $3v\ge 10k$ implies $C\ge 15$.
+
+The per-point model is not strictly stronger than the pooled model. On a frozen set of 298 cells, the pooled engine rules out ten cells the per-point model does not, and the per-point model rules out six the pooled engine does not. The implemented (F4) omits the block-composition coupling, so summing it does not imply (F1)–(F3). `tool/paper_check.py` now states the published Bryant et al. hypotheses, including $k\ge 4$, the equality-case parity and perfect-square clause, and the exception lists. The sixteen case verdicts are unchanged.
+
+The correction is on the existing head of pull request #3. That pull request stays open and unmerged. Nothing has been posted to Zenodo or submitted.
