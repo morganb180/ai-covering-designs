@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three Cases of Füredi's Conjecture on Fractional Matchings of Intersecting Hypergraphs},pdfauthor={Philip Morgan Brown},pdfsubject={Fractional matchings and pair coverings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{conjecture}{Conjecture}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\title{Three Cases of Füredi's Conjecture on Fractional Matchings of Intersecting Hypergraphs}
+\author{Philip Morgan Brown\\[3pt]\small Independent Researcher}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract} We prove Füredi's fractional matching conjecture at orders 3, 4 and 5. An intersecting hypergraph on at most 14, 22 or 32 vertices has fractional matching number at most 23/7, 38/9 or 57/11, respectively, and each bound is attained. The order-three proof uses exact incidence contradictions. For orders four and five a weighted vertex-cover estimate yields a large linear subfamily; an elementary completion and a price certificate give the final bound. The accompanying Lean development checks the unrestricted rational bounds and attaining constructions in one common model. By rational linear programming these imply the real-valued results.\end{abstract}
+\section{Introduction}
+
+A finite intersecting hypergraph is a finite family of nonempty subsets of a vertex set in which any two edges meet. A fractional matching has a nonnegative weight on each edge and total incident weight at most one at each vertex. The fractional matching number is the maximum total edge weight. Edges may be indexed: splitting one edge's weight over identical supports changes neither the loads nor the possible total weights.
+
+Dualize by taking one point per support and one block per vertex. Every two points, including a point paired with itself, lie in a common block. Normalize point weights to sum to one and minimize the largest block load. Its global minimum with at most $m$ blocks is $L(m)$, the reciprocal of the largest fractional matching number. Padding with empty blocks does not change the maximum load. Nonnegative unit-capacity matching weights of positive mass can be divided by their mass, and normalized covering weights can be divided by their maximal load to recover the reciprocal formulation. Rational optimal solutions exist for any such finite incidence system. In the converse direction a real counterexample to a strict rational bound can also be approximated from below coordinatewise by nonnegative rational weights, preserving all capacities while retaining strict excess. Indeed, if the excess is \(\epsilon>0\) and there are \(r>0\) positive coordinates, lower each by less than \(\epsilon/(2r)\) to a nonnegative rational. The total loss is below \(\epsilon/2\), and no incident sum increases. See \cite[Lemmas 3.1 and 3.4]{HHS}.
+
+\begin{center}\begin{tabular}{rrrrr}\toprule
+$q$ & Labels & Matching mass & $L(m)$ & Witness $(v,k)$\\\midrule
+3 & 14 & $23/7$ & $7/23$ & $(69,21)$\\
+4 & 22 & $38/9$ & $9/38$ & $(152,36)$\\
+5 & 32 & $57/11$ & $11/57$ & $(285,55)$\\\bottomrule\end{tabular}\end{center}
+
+Füredi formulated the problem in the study of pair coverings and later restated it in the language of intersecting designs \cite[Conjecture 6.3]{F90}\cite[Conjecture 4.9]{F94}. The proposed bound makes no restriction on edge size. When a projective plane of order \(q\) exists, a one-point extension gives the conjectured equality. The issue is to bound every competing incidence structure.
+
+\begin{conjecture}[Füredi]
+Let \(q\) be a positive integer. For an intersecting hypergraph on at most \(q^2+q+2\) vertices, the fractional matching number is at most \(q+2/(2q+1)\). Equality is attainable if a projective plane of order \(q\) exists.
+\end{conjecture}
+
+\begin{theorem}
+For \(q=3,4,5\), the stated bound is attained and holds for every finite intersecting hypergraph. Equivalently,
+\[
+ L(14)=\frac7{23},\qquad L(22)=\frac9{38},\qquad L(32)=\frac{11}{57}.
+\]
+\end{theorem}
+
+Guiduli and Király identify this parameter as the first Mills number, \(M_1(n)=L(n)\), and record its reciprocal fractional-matching formulation \cite[Secs.~1--2]{GK}. They credit Mills with determining the values through \(n=13\). Their second Mills number \(M_2(n)\) is a different parameter; their results and conjecture concerning it do not give the three values above.
+
+Balanced intersecting systems also arise in the graph edge-partitioning problem studied by Yakunin, Kupavskii, Sushin and Moiseev \cite[Defs.~6--9, Secs.~2.3--2.4 and~3.2]{YKSM}. Given two independently sampled edges, their system selects a label in the intersection according to a distribution depending on the pair. Balance requires the selected label to be uniform. They minimize the weighted average or maximum edge size under this constraint. In our problem the load of label \(j\) is the probability that one sampled edge contains \(j\), and we minimize the largest of these loads.
+
+We give proofs of the \(q=3,4,5\) cases. We are not aware of earlier unrestricted determinations of these three values. The attaining constructions are known. We prove optimality by reducing the number of positive supports. At order three a short list of incidence counts gives a contradiction to any strict improvement. At orders four and five we extract a family with pairwise single intersections, complete it to a plane, and use the resulting geometry to assign prices to the vertices. The general conjecture and the classification of all equality cases lie beyond this paper.
+
+\section{Order three}
+
+\subsection{An attaining covering}
+
+The table gives the supports of the fourteen point types and their integer multiplicities. Every support is nonempty, every pair intersects, and the sum of multiplicities is \(69\). The weighted incidence sum of each block label \(0,\ldots,13\) is \(21\). These identities can be checked directly from the table or in the accompanying Lean development. Expanding each row into the indicated number of identical point incidences gives a fourteen-block covering of a 69-point set with every block of size $21$.
+
+\begin{center}\begin{tabular}{rlr}\toprule Type & Incident labels & Multiplicity\\\midrule
+ 0   &  1, 4, 7, 10  &  3 \\
+ 1   &  0, 4, 5, 6  &  5 \\
+ 2   &  3, 4, 9, 11  &  5 \\
+ 3   &  2, 4, 8, 12  &  5 \\
+ 4   &  0, 1, 2, 3, 13  &  6 \\
+ 5   &  1, 6, 9, 12, 13  &  6 \\
+ 6   &  1, 5, 8, 11, 13  &  6 \\
+ 7   &  0, 10, 11, 12  &  5 \\
+ 8   &  3, 6, 8, 10  &  5 \\
+ 9   &  2, 5, 9, 10  &  5 \\
+ 10  &  0, 7, 8, 9  &  5 \\
+ 11  &  2, 6, 7, 11  &  5 \\
+ 12  &  3, 5, 7, 12  &  5 \\
+ 13  &  4, 7, 10, 13  &  3 \\\bottomrule\end{tabular}\end{center}
+
+This witness comes from a standard near-plane construction: in a plane of order three, choose a line and a point on it, adjoin a new label to the other three lines through the point, and add the edge consisting of that new label and the three remaining labels on the chosen line. Keep all other lines. The table above suffices independently of the construction and no novelty is asserted for the upper bound.
+
+\subsection{Support reduction and basic inequalities}
+
+Suppose a weighting with maximum load strictly below \(7/23\) exists. For its fixed incidence system let \(c\) be its maximum load. Introduce a nonnegative slack variable in every block equation so the sum of point weights and its slack equals \(c\). Among feasible weights and slacks with point mass at least the original total, take one minimizing the number of positive coordinates (points plus slacks).
+
+If it had more than fourteen positive coordinates, the corresponding columns of this fourteen-row equality system would be linearly dependent. Choose a nonzero dependence supported there, with sign chosen so that the sum of its point entries is nonnegative. It has a negative entry: a nonzero nonnegative vector cannot lie in the kernel of this nonnegative matrix with no zero columns. Walk along the dependence up to the first coordinate that reaches zero. All equations still hold, coordinates remain nonnegative, and point mass does not decrease. This contradicts minimality. Removing zero-weight points thus leaves at most fourteen positive types; if there are exactly fourteen, every slack is zero. This argument works over the rationals or the reals. Renormalize to total mass \(69\), writing \(\ell<21\) for the resulting upper bound on loads. In the full-support case all loads equal \(\ell\).
+
+For a type \(x\) of weight \(w_x\) and replication \(d\), summing loads over its incident blocks gives 
+
+\[
+ d\ell\ge 69+(d-1)w_x.
+\]
+
+ Every other type is counted at least once, and \(x\) is counted \(d\) times. Thus \(d\ge4\). Call a type \emph{low} if \(d=4\), \emph{high} otherwise. Every low weighs strictly less than $5$ and a high of degree $5$ weighs strictly less than $9$. Let \(M\) be the number of lows, \(H\) the total mass of the highs, and 
+
+\[
+ E=\sum_{\text{high }x}(d_x-4)w_x,\qquad
+ D=5M-(69-H).
+\]
+
+ The total block load is \(276+E\). Hence \(H\le E<18\). The nonnegative number \(D\) is the total low-type deficit from the cap $5$. A block with \(p\) lows and high subtotal \(Y\) has load between \(5p+Y-D\) and \(5p+Y\).
+
+The low mass exceeds $51$, so \(M\ge11\). Counting incidences of lows with blocks gives \(4M\). Every high meets every low, so the sum of low incidences over the blocks of any one high is at least \(M\).
+
+\subsection{Fewer high types}
+
+\textbf{Eleven lows.} Here \(D=H-14<4\). No block has five lows, since those alone would weigh more than $21$. No block is empty of lows: omitting such a block would still leave every type incident to at least four of the remaining thirteen, giving total load at least \(276>13\cdot21\). If a block contained exactly one low, the four low counts on that low's blocks would sum to at most \(1+3\cdot4=13\). They must sum to at least \(11+3=14\) by pair coverage and the three extra occurrences of the chosen low. So every block's low count \(p_j\) is $2$, $3$ or $4$. For these integers \(p_j^2+8\le6p_j\). Therefore \(\sum_j p_j^2\le6\cdot44-8\cdot14=152\). But counting ordered pairs of lows gives at least \(11\cdot10+44=154\): all distinct pairs occur, and each diagonal occurs four times. Contradiction.
+
+\textbf{No highs.} The cap $5$ on each low forces fourteen positive types, so all fourteen loads are tight and \(14\ell=276\). The row bound strengthens each low's cap to \((4\ell-69)/3\). Fourteen times this cap is less than $69$, impossible.
+
+\textbf{Twelve lows and one high.} Its weight \(h\) exceeds $9$, since the low mass is below $60$. The degree \(s\) of the high must be five, from \((s-4)h<18\). A block on this high with \(p\) lows weighs at least \(5p+h-(h-9)=5p+9\), hence has at most two lows. Five blocks cannot meet all twelve lows.
+
+\textbf{Thirteen lows and one high.} All fourteen loads are tight. The high's mass \(h\) is above four, so \(14\ell=276+(s-4)h>280\), where \(s\) is its degree. Thus \(\ell>20\). Each block outside the high's support contains at least five lows. Inside the support there are at least thirteen low incidences. Counting all $52$ low incidences yields \(52\ge5(14-s)+13\), so \(s\ge7\), and \((s-4)h<18\) gives \(h<6\). The deficit \(D=h-4<2\). The support cannot have size fourteen (then \(10h<18\) while \(h>4\)). Any block outside it with at least five lows therefore weighs at least \(25-D>23\), impossible. This proof does not invoke Füredi's rank classification.
+
+\subsection{Twelve lows and two highs}
+
+This is the only remaining case by the support count. All loads are tight. Let the high weights be \(a,b\), with total \(H=a+b>9\) and deficit \(D=H-9\). The weighted degree excess \(E<18\) forces at least one high to have degree five, since otherwise \(E\ge2H>18\). Name that high \(a\); then \(a<9\). Since \(E\ge H>9\), we have \(\ell=(276+E)/14>20\).
+
+Suppose the degree \(s\) of the other high is at least six. Its weight \(b\) must exceed three: otherwise a block of \(a\) with \(p\) lows weighs at least \(5p+9-b\), so \(p\le2\); the five blocks of \(a\) could not meet all twelve lows. The inequality 
+
+\[
+ E=H+(s-5)b<18
+\]
+
+ then forces \(s\in\{6,7\}\). Moreover \(D<b\) by \(a<9\), and \(D+(s-5)b<9\), so \(D<9/(s-4)\). The two highs intersect, and at least \(10-s\) blocks are outside their union. Every such block has at least five lows because \(\ell>20\), so it uses more than four units of low deficit because \(\ell<21\). Each low meets the union of high supports, so its deficit is counted at most three times outside it. Thus 
+
+\[
+ 4(10-s)<3D<\frac{27}{s-4},
+\]
+
+ impossible for either \(s=6\) or \(7\).
+
+The two highs therefore both have degree five. Any block with neither high needs at least five lows. With exactly one high it needs at least three, since each high weighs less than nine. With both it needs at least one, since \(H<18\). If \(z\) blocks contain both, these three counts are \(4+z\), \(10-2z\) and \(z\). They require at least 
+
+\[
+ 5(4+z)+3(10-2z)+z=50
+\]
+
+ low incidences, but the twelve lows supply only $48$. This final contradiction proves the lower bound. Together with the displayed construction it proves the theorem.
+
+\section{Orders four and five}
+
+\subsection{Common setup}
+
+On at most $b=q^2+q+2$ labels, take an intersecting family of nonempty edges. Aggregate duplicate edges, pad unused labels, and assign each label capacity $\Lambda =q(2q+1)$. The threshold normalized matching mass is $T=q\Lambda +2q$. Restrict attention first to an extreme point of the feasible weight polytope attaining the maximum $t\ge T$. If there are $m$ positive edges, at least $m$ of the $b$ label loads equal $\Lambda$: otherwise a kernel vector of the tight-label constraints on the positive coordinates permits a small perturbation of either sign. In particular $m\le b$. On any positive edge $E$, sum the loads: every other edge meets $E$, and $E$ itself contributes $|E|w_E$, so $|E|\ge q+1$. Call edges of size $q+1$ lows and larger edges highs.
+
+Use $M$,$h$ for the numbers of lows and highs, $H$ for total high mass, $E$ for the weighted excess of all edge sizes above $q+1$ (the highs' sum), $U=2q-1$, and $D=MU-(t-H)$ for total low deficit. Let $S$ be the sum of unused capacity over all labels. Direct double counting gives 
+
+\[\begin{aligned}
+ E+S &= b\Lambda-(q+1)t\le 2q^2, &H&\le E,\\
+ \sum_{i\text{ low}}w_i &\ge(q+2)t-b\Lambda\ge(q^2+2)U-(2q-2),\\
+ M&\ge q^2+2, &D&\le 2q-2+(M-q^2-2)U.
+\end{aligned}\]
+
+ Call a high of size $q+2$ a minimum high. It weighs at most $W=((q+2)\Lambda-T)/(q+1)$, by summing loads on it. Oversized high mass $B$ is $\le E-H$. The graph on lows joins repeated intersections (at least two common labels). The same double count locally gives $q(U-w_i)\ge\sum_{j\sim i}w_j$. Hence its minimum vertex cover obeys \(\tau\le\lfloor(q+1)D/(2U)\rfloor\) by the graph theorem. Removing a minimum vertex cover leaves $M-\tau$ low edges, every two of which meet in exactly one label. We call such a subfamily a seed.
+
+A tight label with no highs has at least $q+2$ lows because $(q+1)U=\Lambda -1$. If it has exactly $q+2$, rescaling to the threshold permits the application of \texttt{ReconstructionCounting.\allowbreak{}exact\_card\_from\_classes} in \texttt{AnchorBridge.\allowbreak{}anchor\_min\_lows}, giving $M=q^2+2$. Thus whenever $M>q^2+2$ any tight high-free label has at least $q+3$ lows, costing at least $((q+3)U-\Lambda =4q-3)$ deficit in that label. Over labels outside any nonempty chosen high union, each low's deficit is counted at most $q$ times because each low meets that union.
+
+\subsection{Case reductions for orders four and five}
+
+At $q=4$, suppose by contradiction that the active configuration has no seed of $16$. Hence $\tau \ge M-15$, giving $D\ge 14(M-15)/5$. Here $T=152$, $\Lambda =36$, $U=7$, $E\le 32$, $W=64/5$. For $M=18$ the general budget $D\le 6$ leaves at least $16$ linear lows. At $M=19$, $H\ge 151/5$ and oversized mass $\le 9/5$; two or fewer minima give $H\le 2W+9/5<151/5$. Thus exactly three minima occur, $m=22$, all labels tight. Their union has $\le 16$ labels, so at least six tight high-free labels each cost $\ge 13$ deficit, exceeding outside budget $4D\le 52$. At $M=20$, $H\ge 26$ with at most two highs: two minima give $H\le 128/5$; one minimum gives $H\le 64/5+6$; none gives $H\le 16$. At $M=21$, $H\ge 109/5$ with at most one high, bounded by $\max(64/5,16)$. At $M=22$, $D\le 2$, contradicting $\tau \ge 7$. This exhausts the order-four cases.
+
+At $q=5$, suppose by contradiction that there is no seed of $24$. Thus $\tau \ge M-23$, $D\ge 3(M-23)$. Here $T=285$, $\Lambda =55$, $U=9$, $E\le 50$, $W=50/3$. At $M=27$ the general $D\le 8$ gives at least $25$ linear lows. At $M=29$, $H\ge 42$ and oversized mass $\le 8$; two minima and all oversized mass still give $\le 100/3+8<42$. Thus exactly three minima occur. All $32$ labels are tight, at least $13$ outside their union $(\le 19)$, each costs $\ge 17$, exceeding outside budget $5D\le 130$. At $M=30$, $H\ge 36$ with $\le 2$ highs: two minima weigh $\le 100/3$; one minimum and oversize give $\le 50/3+14$; none gives $\le 25$. At $M=31$, $H\ge 30$ with $\le 1$ high, bounded by $\max(50/3,25)$. At $M=32$, $D\le 3$, contradicting $\tau \ge 9$.
+
+The $M=28$ branch has $H\ge 48$ and oversized mass $\le 2$, so at least three minima. If there are only minima, $3$ or $4$ such highs span at most $6h+1$ labels; at least $(28+h)-(6h+1)\ge 7$ tight low-only labels cost $\ge 17$ each, exceeding $5D\le 85$. Otherwise there are three minima and one oversized edge, all $32$ labels tight. Any tight low-only label would force $D\ge 17$ and hence $H\ge 50$, contradictory to $E\le 50$ and positive oversized mass. The three minima span at most $19$ labels and the oversized edge covers the remaining $\ge 13$ while meeting a minimum high, so its size is $\ge 14$ and its mass $\le (50-H)/7\le 2/7$. Each of the $\ge 13$ tight exterior labels needs $\ge 7$ lows, since six lows plus the single oversized weight weigh $<55$. Each costs $\ge 8$ deficit, exceeding $5D\le 85$. This finishes $q=5$ with no finite coordinate enumeration.
+
+\subsection{Fixed-ground-set completion}
+
+Let $q\ge 2$, let $V$ have $v=q^2+q+1$ points, and let $F$ be a nonempty family of distinct size-$(q+1)$ lines meeting pairwise at exactly one point. Put $h=v-|F|$. If $0\le h<q+2$, or $h=q+2$ is odd, the family extends on $V$ to a projective plane of order $q$. No existence of a plane is assumed.
+
+With $d(x)$ the line degree and $\delta (x)=q+1-d(x)$, count incidences and ordered line pairs (including the diagonal) to obtain $\sum d=(q+1)|F|$ and $\sum d^2=|F|(|F|+q)$. Hence $\sum \delta =(q+1)h$ and $\sum \delta (\delta -2)=h(h-q-2)$. Summing deficits down any one line gives $h$, since the other lines each hit it exactly once.
+
+For $0<h<q+2$ some $\delta =1$, since the integral product $\delta (\delta -2)$ is nonnegative at every other integer. At odd $h=q+2$, if no $\delta =1$ then equality forces every $\delta $ to be $0$ or $2$, contradicting an odd sum down a line.
+
+For such $x$, the $q$ lines through $x$ have pairwise-disjoint petals (each old line with $x$ removed), a total of $q^2$ points. The complement of their petals in $V$ is the new line. Each old line through $x$ meets it at $x$; an old line avoiding $x$ hits each petal in one distinct point and has exactly one remaining point. Thus the new line has size $q+1$, is distinct, preserves pairwise exact intersection, and reduces $h$ by one. Iteration gives $v$ lines, to which the square incidence criterion applies: no point pair occurs twice, and counting the pairs on all lines accounts for every point pair. The new line is forced: a completion needs one more line through $x$ and cannot reuse a pair through $x$.
+
+\subsection{Fitting the seed on the original labels}
+
+If the available set has $v+1$ labels and there are $M=q^2$ or $q^2-1$ seed lines, they fit in $v$ labels. A point of degree $q+1$ has a pencil spanning $v$ points; each nonincident line meets its $q+1$ petals distinctly and is contained there. Without a full pencil, every degree is at most $q$ (the petals give the upper bound $q+1$ on $v+1$ labels). On any seed line, $\sum (q-d)=q^2-M\le 1$, so every used point has degree $q-1$ or $q$. On the union $U$ of the lines, $q(q-1)|U|=(2q-1)\sum d-\sum d^2=M(2q^2-1-M)$; either $M$ gives $|U|=q^2+q$, so add one spare label. Completion therefore applies when the seed has $q^2$ lines, or $q^2-1$ lines with $q$ odd. The Lean bridge instantiates this at $16$ lines for $q=4$ and $24$ for $q=5$, for the active configurations derived from arbitrary finite inputs.
+
+\subsection{Geometric pricing}
+
+Assume $q\ge 4$, a ground set of exactly $v+1$ labels, a pairwise-intersecting weighted family with all positive supports of size at least $q+1$, and weights with load $\le 1$. Let its mass be at least $q+2/(2q+1)$. Suppose the family contains a seed of $q^2$ lines or, for $q$ odd, $q^2-1$ lines. Complete the seed on $V$ by the preceding theorem and let $z$ be the extra label.
+
+Uniform pricing $1/(q+1)$ on $V$ would cost $q+1/(q+1)$, strictly below the target. It fails only on a low support $B\cup \{z\}$, with $|B|=q$. A noncollinear $q$-set meets at most $q^2-q+3$ lines: order three noncollinear points first, let the first point contribute $q+1$ lines, the second $q$, and every subsequent point at most $q-1$ (at least two lines already hit). This bound is strictly below the seed size. Hence $B$ lies on a plane line, with missing point $p$. A seed line meeting $B$ either is $B\cup \{p\}$ or avoids $p$. The latter are the $q^2$ ordinary lines of the prospective split plane.
+
+If $B\cup \{p\}$ is not in the seed, replace $p$ by $z$ in the uniform cover. It would still be too cheap, so a low support $B'\cup \{p\}$ misses its unit price. If $z\in B'$, only $q-1$ points would meet the seed; $(q-1)$ points hit at most $q(q-1)+1$ lines, by the repeated line between each new point and the first one. Thus $B'\subseteq V$ and is collinear. If its line avoided $p$, $B'$ would hit $q$ distinct lines through $p$ and at most $q^2+1$ lines overall (a collinear $q$-set hits precisely $q^2+1)$, leaving at most $q^2-q+1$ ordinary lines hit, too few. Its line therefore contains $p$. The two low supports must intersect, so $B'\cap B$ is nonempty. The two completed lines have $p$ and a second common point and must coincide; $B'=B$. In either case both special lows are present and at most two ordinary lines are missing from the seed.
+
+Give integer prices $q$ on $p$,$z$, $2q$ on $B$, and $2q-1$ on the $q^2$ affine points, then divide by $\Lambda =q(2q+1)$. For a support use counts a in $\{p,z\}$, $s$ in $B$, $c$ among affine points. The $q$ ordinary lines of each direction indexed by a point of $B$ partition the affine points. Let $t=q-s$. Among the $q^2$ ordinary lines at most two are missing. Each direction not represented in the support has $q$ ordinary lines with disjoint affine parts, and every retained one must meet a different affine point of the support. As the $t$ unrepresented directions are disjoint as families of lines, summing their shortages gives
+
+
+
+\[
+t(q-c)\le 2.
+\]
+
+
+
+If $s=0$, the two specials force $a=2$, and $t=q\ge 4$ forces $c\ge q$. If $s=q$, support size gives $a+c\ge 1$. Otherwise if $c\ge q$ the price is already sufficient. If $c<q$, the shortage inequality leaves $t=1$ with $c\ge q-2$, or $t=2$ with $c\ge q-1$. In the last two cases the price exceeds $\Lambda$ by at least $2q^2-8q+2$ and $2q^2-8q+1$, respectively. Every support has price at least $\Lambda$. Write \(p_j\) for the integer price of label \(j\), so \(\sum_jp_j=T\). With unit capacities, double counting gives
+\[
+ \Lambda\sum_{e} w_e
+ \;\le\;\sum_{e} w_e\sum_{j\in e}p_j
+ \;=\;\sum_j p_j\sum_{e\ni j}w_e
+ \;\le\;\sum_j p_j=T.
+\]
+Thus the fractional matching mass is at most \(T/\Lambda=q+2/(2q+1)\). Equivalently, in the integer scaling of Section 3.1, every label has capacity \(\Lambda\) and the mass is at most \(T\).
+
+\subsection{Sharp constructions}
+
+Take a projective plane of order $q$ in affine coordinates over $\mathrm{GF}(q)$, with line at infinity $S\cup \{p\}$, and add one new vertex $z$. Retain the $q^2$ ordinary lines avoiding $p$; use special lines $S\cup \{p\}$ and $S\cup \{z\}$; add $z$ to each of the other $q$ lines through $p$. The resulting supports intersect pairwise: ordinary lines already intersect each other, each meets one point of $S$ and every old $p$-line, the two specials meet in $S$, and every enlarged $p$-line contains $p$,$z$. Give the ordinary, special and enlarged supports integer weights $2q-1$, $q$ and $2q$, respectively. Each affine point lies on $q$ ordinary lines and one enlarged line through $p$. Each point of $S$ lies on $q$ ordinary lines and both specials. The two special labels $p$ and $z$ each lie on one special and $q$ enlarged lines. Each load is $\Lambda$, and the total is $T$. For $q=4$ these are $\Lambda =36$,$T=152$, and for $q=5$ these are $\Lambda =55$,$T=285$, yielding the stated ratios. Replicating points according to integer weights gives ordinary equal-size-block witnesses.
+
+\section{Formalization and reproducibility}
+
+The rational-weight theorem is \texttt{ThreeCases.\allowbreak{}exact\_values}. At each order, the first part constructs a finite normalized weighting whose every load equals the claimed ratio. The second part quantifies over every finite rationally weighted pair covering and finds a block of at least that load. The unit-capacity statements are \texttt{ThreeCases.\allowbreak{}unit14}, \texttt{MatchingValues.\allowbreak{}order4}, and \texttt{MatchingValues.\allowbreak{}order5}. The integer witnesses expand the support types with their displayed multiplicities. The finite real-to-rational argument in the introduction is handwritten.
+
+The accompanying source distribution contains the finite incidences, multiplicities, Lean sources, locked dependency manifest, kernel replay report and manuscript cross-reference. From its root, run \texttt{bash verify.\allowbreak{}sh}. The verifier rebuilds all $51$ project modules using Lean \texttt{4.37.0-rc2}, compares the rational theorems with independent statements, and replays their compiled declarations using Lean's kernel checker. Its axiom report lists propositional extensionality, classical choice and quotient soundness. The upstream Mathlib dependencies use pinned source revisions and cached build artifacts. The separately replayed conditional reconstruction theorem belongs to the appendix. The two larger value proofs use its counting precursor; the order-three value proof uses neither result.
+
+\section{AI assistance}
+
+Philip Morgan Brown directed the project. ChatGPT, Dot and Grok contributed extensively to mathematical exploration, proof development, Lean formalization, verification and manuscript preparation. AI-assisted checking and kernel replay serve different purposes: the kernel checks formal proof terms, while the comparison of those terms with the mathematical claims requires judgment. This manuscript is a preprint and has not undergone professional peer review.
+
+\appendix
+
+\section{Weighted repeat-graph bound}
+
+Let $G$ be a finite simple graph, let $q\ge 3$, and let $x_v\in[0,1]$ satisfy \(qx_v\ge\sum_{u\sim v}(1-x_u)\). Then $G$ has a vertex cover of size at most \(\lfloor\frac{q+1}{2}\sum_v x_v\rfloor\). The coefficient is sharp for each $q$.
+
+\textbf{Path and cycle proof.} Take every vertex with $x_v\ge 2/(q+1)$. Its weight pays for itself at the coefficient $(q+1)/2$. Delete these vertices; the inequalities persist, and every remaining vertex has degree less than $2q/(q-1)\le 3$. Every remaining component is an isolate, path, or cycle. Along an edge the two endpoint inequalities give $x_u+x_v\ge 2/(q+1)$, enough for one cover vertex. Use alternate disjoint edges to pay for an alternating cover of a path or even cycle. An odd cycle of length $n$ costs at least $2n/(q+2)$ in total weight by summing the inequalities around it. This pays for its cover of size $(n+1)/2$. A single disjoint edge with both weights $1/(q+1)$ gives equality; disjoint copies also give equality. Triangle weights $1/(q+1)$ satisfy every edge inequality but not the neighborhood hypothesis, and fail the cover conclusion.
+
+\textbf{Formal proof over the rationals.} \texttt{RepeatCover.\allowbreak{}weighted\_cover} inducts on the active vertex set. It buys heavy vertices and removes isolates. If the remaining graph has a leaf, it buys the leaf's neighbor and charges the pair; both are removed. Repeating this accounts for alternating covers without enumerating paths. At the residual 2-regular core, summing the hypothesis pays for at least $(q+1)/(q+2)$ times the number of core vertices, which is more than two thirds. A greedy independent set has size at least one third of the core (select a vertex and remove its closed neighborhood of size at most three). Its complement is an affordable cover. This counts all cycle components without classifying their parity. \texttt{weighted\_integral\_bound} gives the integer rounding and \texttt{Sharp.\allowbreak{}one\_edge} gives the exact sharpness witness. The same proof works over the reals by using the corresponding ordered-field identities; the Lean module states the rational version.
+
+\section{The anchor lemma}
+
+The following handwritten reconstruction includes conclusions beyond the counting lemma used by the exact-value proofs.
+
+\subsection{Statement}
+
+Let $q\ge 2$ be an integer. Let $b=q^2+q+2$, $d=2q^2+q+2$, $N=qd$ and $\Lambda =q(2q+1)$. Take a finite intersecting family of nonempty supports on $b$ labelled vertices, with at most $b$ distinct positive-weight supports. Every support has positive weight, the total is $N$, and each label has load at most $\Lambda$. A \emph{low} support has size $q+1$, and a \emph{high} support has larger size. A label is \emph{tight} when its load equals $\Lambda$. A block means the set of supports through a given label.
+
+\textbf{Reconstruction theorem.} Suppose some tight block contains exactly $q+2$ positive supports, all low. Then the family, with its weights, is the one-point extension of an actual projective plane of order $q$. In particular it has exactly $q^2+2$ low and $q$ high types. The minimum low count is not assumed. This is a statement about positive supports, after merging duplicates; extra zero-weight edges are not constrained by its conclusion.
+
+\subsection{Proof}
+
+A support of size $s$ and weight $w$ satisfies $s\Lambda \ge N+(s-1)w$, by counting all intersections through its labels. Hence $s\ge q+1$. Put $U=2q-1$; a low weighs at most $U$. The high mass $H$ satisfies $H\le E\le 2q^2$, where $E$ is the weighted degree excess above $q+1$, by summing loads over all $b$ labels. Consequently the number $M$ of lows is at least $q^2+2$, directly from $N-2q^2=(q^2+1)U+1$. No form of the conjecture has been used. Write $M=q^2+2+k$. The number $h$ of highs is at most $q-k$.
+
+Let $B$ be the tight block of $q+2$ low types. Its types have aggregate deficit from $U$ equal to $(q+2)U-\Lambda =2q-2$. Any exterior low meets all $q+2$ of them on its $q+1$ labels, none equal to $B$'s label. Thus it meets a label other than $B$ containing at least two $B$ types. Call all those labels repeats. Their mass from $B$ is at least $2q$, since two $B$ types have combined deficit at most $2q-2$. Each repeat has capacity at most $\Lambda -2q=qU$ for exterior low mass. But the exterior low mass is at least $N-2q^2-\Lambda =q(q-1)U$. Hence at least $q-1$ repeats are needed.
+
+For $x\in B$, charge repeated partners beyond their first meeting to the row budget $(q+1)\Lambda -N-q$ $w_x=q(U-w_x)$. This is an upper bound even if some labels of $x$ are not tight. Summing over $B$ gives $2q(q-1)$. At a repeat with $p$ $B$ types the ordered-pair charge is $(p-1)$ times their combined mass, because $B$ already covers each pair once. Therefore every repeat spends $\ge 2q$. Both bounds saturate: there are exactly $q-1$ repeats; each has exactly two $B$ types with combined mass $2q$ and exactly $qU$ exterior low mass; all exterior lows are counted once there and no high occurs there. The lower bound on exterior mass is an equality, so $H=E=2q^2$, all $b$ labels are tight, and every high has size $q+2$.
+
+The two $B$ types at a repeat account for all $B$ deficit. Every capped $B$ type has zero repeat budget, so neither of the repeating pair is capped, and every repeat uses the same two $B$ types. Their masses $a$,$b'$ sum to $2q$ and satisfy $(q-1)b'\le q(U-a)$ and $(q-1)a\le q(U-b')$; thus each weighs $q$ and both budgets are exhausted. Write $S$ for their $q$ common labels $(B$ and the $q-1$ repeats), and $p$,$x$ for their respective unique other labels. The special pair cannot repeat with any third type. Every ordinary low appears in exactly one block of $S$, meets both special types there, and cannot appear at $p$ or $x$. All highs therefore contain $p$ and $x$: at each of those labels the only low contribution is $q$ and the needed high mass is the entire mass $2q^2$. Each high has $q$ labels outside $S\cup\{p,x\}$, the set of $q^2$ exterior labels.
+
+The ordinary lows split into $q$ classes indexed by $S$; each has mass $qU$ and hence at least $q$ members. The $q$ classes have $q^2+k$ members in total. A class with exactly $q$ members has every member capped and contributes precisely one type at every exterior label: its $q$ low supports have $q$ exterior labels each, these tails are pairwise disjoint (a capped type cannot repeat a partner), and there are $q^2$ exterior labels. If $t$ classes have more than $q$ members, the enlarged classes have $qt+k$ low types. At an exterior label the remaining load after the capped classes contribute is $(t+1)U+1$. Each enlarged-class low contributes $\le U$, and each high contributes $<2U$ by its size-$(q+2)$ row cap $4q^2/(q+1)$. If there are $i$ enlarged-class lows and $j$ highs at this label, it follows that $i+2j\ge t+2$. Counting over all $q^2$ exterior labels gives $q(qt+k)+2qh\ge q^2(t+2)$, or $k+2h\ge 2q$. Since $h\le q-k$, this forces $k=0$ and $h=q$.
+
+Every exterior label therefore has $q$ ordinary low types and requires high mass $2q$. Each high weighs at most $2q$ because it has a nonempty exterior tail. The $q$ highs have total mass $2q^2$, so each has weight $2q$ and their tails partition exterior labels.
+
+Delete $x$ and the special support containing $x$, and delete $x$ from the $q$ enlarged highs. The remaining $q^2+q+1$ supports have size $q+1$ on $q^2+q+1$ labels and meet pairwise exactly once: any ordinary support is capped, and pairs of the remaining special and highs meet only at $p$, as do pairs of highs. Each pair of labels lies in at most one support, and the total pair count gives equality for every pair of labels. These are the incidence axioms of a finite projective plane of order $q$. Reversing the deletion gives exactly the claimed one-point construction and its weights.
+
+\subsection{Weaker variants and separation of claims}
+
+If $M=q^2+2$ is known, any block with at least $q+2$ lows already saturates the entire local capacity: total low deficit is at most $2q-2$. It therefore is a tight low-only block with exactly $q+2$ lows, and the theorem applies. Conversely the theorem above needs no prior assumption about $M$. It does not show that arbitrary attainment yields such a block, or that the universal inequality holds. In particular, proving that equality is impossible at a specified $q$ would not rule out a strict counterexample.
+
+The formal files treat finite incidence structures and rational weights. The mathematical counting proof works also over the reals. No external projective-plane classification is an input.
+
+\subsection{Tightness of the anchor and the generalized reconstruction}
+
+The separately replayed supplement contains \texttt{ReconstructionTheorem.\allowbreak{}reconstruct\_plane}. Its final reconstruction is a separate result. The three value proofs use only the portions identified in the dependency records. The argument can start with \textbf{any} block consisting of exactly $q+2$ lows and no highs. For clarity write its load as $\Lambda -\delta $. Every low on it weighs at most $U-\delta /q$ by its individual row budget. Two types in the original block have combined weight at least $\Lambda -\delta -q(U-\delta /q)=2q$. Exterior low mass is at least $(q-1)qU+\delta $, giving at least $q-1$ repeats whose ordered charge is at least $2q$ each. But the summed anchor row budget is $2q(q-1)-2\delta $. Thus $\delta =0$, reducing to the tight case above.
+
+The supplemental formalization derives the minimum low count, repeat geometry, exact low and high counts, exact weights, and disjoint high tails. It then constructs the plane from the actual support and label types: remove the second special support $b$ and its private label $x$, erase $x$ from the remaining supports, and verify Mathlib'$s$ projective-plane axioms and order $q$ for this incidence system. In the retained plane, the first special support is the distinguished line through $p$. Every other line through $p$ is a high in the original family (ordinary lows avoid $p)$. Adding $x$ back to these highs and reinstating the second special recovers precisely the original weighted support. No projective plane existence or classification theorem is a hypothesis.
+\small
+\begin{thebibliography}{9}
+\bibitem{F90} Z. Füredi, Covering pairs by $q^2+q+1$ sets, \emph{Journal of Combinatorial Theory, Series A} \textbf{54} (1990), 248--271. \href{https://doi.org/10.1016/0097-3165(90)90034-T}{doi:10.1016/0097-3165(90)90034-T}.
+\bibitem{F94} Z. Füredi, Intersecting designs from linear programming and graphs of diameter two, \emph{Discrete Mathematics} \textbf{127} (1994), 187--207. \href{https://doi.org/10.1016/0012-365X(92)00478-A}{doi:10.1016/0012-365X(92)00478-A}.
+\bibitem{HHS} J. Hall, D. Horsley and D. R. Stinson, Bounds on data limits for all-to-all comparison from combinatorial designs, \emph{Designs, Codes and Cryptography} \textbf{92} (2024), 2863--2879. \href{https://doi.org/10.1007/s10623-024-01418-6}{doi:10.1007/s10623-024-01418-6}.
+\bibitem{GK} B. Guiduli and Z. Király, On intersecting hypergraphs, \emph{Discrete Mathematics} \textbf{182} (1998), 139--151. \href{https://doi.org/10.1016/S0012-365X(97)00136-2}{doi:10.1016/S0012-365X(97)00136-2}.
+\bibitem{YKSM} A. Yakunin, A. Kupavskii, A. Sushin and S. Moiseev, Near-optimal edge partitioning via intersecting families, \href{https://arxiv.org/abs/2505.18026v6}{arXiv:2505.18026v6}, 29 September 2026. First version posted 23 May 2025.
+\end{thebibliography}
+\end{document}

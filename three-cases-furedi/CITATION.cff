@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this work using the metadata below."
+title: "Three Cases of Füredi’s Conjecture on Fractional Matchings of Intersecting Hypergraphs"
+authors:
+  - family-names: Brown
+    given-names: Philip Morgan
+    affiliation: Independent Researcher

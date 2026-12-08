@@ -1,0 +1,10 @@
+Three Cases of Füredi’s Conjecture on Fractional Matchings of Intersecting Hypergraphs
+Copyright © 2026 Philip Morgan Brown
+
+Lean proof and verification code, verification scripts, and build configuration are licensed under the MIT License. The full notice is in LICENSES/MIT.txt.
+
+The manuscript (PDF and LaTeX source), accompanying documentation, and construction data (including incidence tables and multiplicities embedded in Lean files) are licensed under Creative Commons Attribution 4.0 International. The full terms are in LICENSES/CC-BY-4.0.txt and at https://creativecommons.org/licenses/by/4.0/.
+
+Attribution for the manuscript and construction data: Philip Morgan Brown, Independent Researcher, “Three Cases of Füredi’s Conjecture on Fractional Matchings of Intersecting Hypergraphs,” 2026, CC BY 4.0.
+
+Third-party dependencies and cited works retain their respective licenses.

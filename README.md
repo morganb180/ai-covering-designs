@@ -1,14 +1,18 @@
 # AI-assisted covering designs
 
+## Three cases of Füredi’s fractional matching conjecture
+
+Philip Morgan Brown, Independent Researcher, proves L(14)=7/23, L(22)=9/38 and L(32)=11/57. The [preprint](three-cases-furedi/preprint/three-cases.pdf) gives the proofs and attaining constructions. The [verification guide](three-cases-furedi/README.md) explains how to replay the rational-weight results in Lean. The manuscript gives the real-weight argument and describes the contributions of ChatGPT, Dot and Grok.
+
 ## C(94,6,2) ≤ 302
 
-Discovered December 4, 2026, by Morgan Brown in collaboration with Grok (xAI). This 302-block design is a candidate record: the live coveringrepository.com upper bound remains 303, by Jan de Heer and Steve Muir (April 11, 2011). It has not been submitted to the Covering Repository and has not been independently verified there. Optimality is not claimed.
+Discovered December 4, 2026, by Philip Morgan Brown in collaboration with Grok (xAI). This 302-block design is a candidate record: the live coveringrepository.com upper bound remains 303, by Jan de Heer and Steve Muir (April 11, 2011). It has not been submitted to the Covering Repository and has not been independently verified there. Optimality is not claimed.
 
 The [construction](C_94_6_2_302.txt) consists of 302 distinct six-element blocks on points 1–94, covering all 4,371 unordered pairs.
 
 ## Attribution
 
-- Morgan Brown: research direction and coordination.
+- Philip Morgan Brown: research direction and coordination.
 - Grok (xAI): computational discovery, solver development and execution.
 - ChatGPT (OpenAI): documentation assistance.
 - Jan de Heer and Steve Muir: original 303-block construction underlying the search.
@@ -27,7 +31,7 @@ Reference: https://www.coveringrepository.com/
 
 The original third-party construction and checker are not redistributed here pending license review. The search source and full research logs are not yet included.
 
-This repository's own files are released under the MIT License. The 302-block design was found by local search starting from the de Heer–Muir 303-block covering in the La Jolla Covering Repository (CC-BY-4.0); that source design is not redistributed here.
+Root-level code uses the MIT License. Each research directory documents its licensing. The 302-block design was found by local search starting from the de Heer–Muir 303-block covering in the La Jolla Covering Repository (CC-BY-4.0); that source design is not redistributed here.
 
 ## Fourteen exact pair-covering numbers
 

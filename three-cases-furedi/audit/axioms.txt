@@ -1,0 +1,4 @@
+'ThreeCases.exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCases.unit14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingValues.order4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingValues.order5' depends on axioms: [propext, Classical.choice, Quot.sound]

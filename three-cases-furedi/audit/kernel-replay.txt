@@ -1,0 +1,67 @@
+Source build and kernel replay, 8 December 2026. Project build outputs initially empty. Upstream dependencies from the pinned cache. Selected verifier output follows.
+
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc
+plausible 10a034bc597af9a00d9a375e525ec4a2cc927a07
+LeanSearchClient ea7f49dfb79d83c4be55752d361cac9a90586fb4
+importGraph 8ed31b1765ebc5b43f2076e6c166c578db04cc12
+proofwidgets 5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a
+aesop b6c08e4ab3d2e53692e6ff1d59c05756b30633a7
+Qq 7a1919c71246628c549c802b971212a21af77eb3
+batteries e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b
+Cli ede83ee5d3be8ccd213d851768a67f53536c52b1
+Kernel replay passed: ActiveOrders
+Kernel replay passed: ActivePreprocess
+Kernel replay passed: ActiveReduction
+Kernel replay passed: ActiveSeed
+Kernel replay passed: AffinePrice
+Kernel replay passed: AnchorBridge
+Kernel replay passed: Arithmetic
+Kernel replay passed: ClosedBounds
+Kernel replay passed: CompletionBridge
+Kernel replay passed: CompletionCounts
+Kernel replay passed: CompletionFit
+Kernel replay passed: CompletionStep
+Kernel replay passed: ExactValues
+Kernel replay passed: Exterior
+Kernel replay passed: GeneralPrice
+Kernel replay passed: HighUnion
+Kernel replay passed: Incidences
+Kernel replay passed: L14
+Kernel replay passed: LineHits
+Kernel replay passed: LinearSeed
+Kernel replay passed: MatchingValues
+Kernel replay passed: OrderFive
+Kernel replay passed: Oversize
+Kernel replay passed: PlaneHits
+Kernel replay passed: PriceControls
+Kernel replay passed: Q4Witness
+Kernel replay passed: Q5Witness
+Kernel replay passed: RankFree13
+Kernel replay passed: ReconstructionAnchor
+Kernel replay passed: ReconstructionArithmetic
+Kernel replay passed: ReconstructionClasses
+Kernel replay passed: ReconstructionClosure
+Kernel replay passed: ReconstructionCounting
+Kernel replay passed: ReconstructionGeometry
+Kernel replay passed: ReconstructionIncidence
+Kernel replay passed: ReconstructionModel
+Kernel replay passed: ReconstructionPair
+Kernel replay passed: ReconstructionPlane
+Kernel replay passed: ReconstructionSaturation
+Kernel replay passed: RepeatCover
+Kernel replay passed: RepeatGraphScalar
+Kernel replay passed: RepeatIncidence
+Kernel replay passed: SeedArithmetic
+Kernel replay passed: SeedBridge
+Kernel replay passed: SeedBudget
+Kernel replay passed: SeedSmoke
+Kernel replay passed: Specials
+Kernel replay passed: SplitPrice
+Kernel replay passed: ThreeCases
+Kernel replay passed: TwoHigh
+Kernel replay passed: Witness
+'ReconstructionFinish.anchored_exact_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+separate replay passed ReconstructionFinish
+'ReconstructionTheorem.reconstruct_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+separate replay passed ReconstructionTheorem

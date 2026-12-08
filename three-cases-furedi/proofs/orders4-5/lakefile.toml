@@ -1,0 +1,10 @@
+name = "FractionalCover14"
+version = "0.3.0"
+defaultTargets = ["ThreeCaseProofs"]
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+[[lean_lib]]
+name = "ThreeCaseProofs"
+roots = ["ActiveOrders", "ActivePreprocess", "ActiveReduction", "ActiveSeed", "AffinePrice", "AnchorBridge", "Arithmetic", "ClosedBounds", "CompletionBridge", "CompletionCounts", "CompletionFit", "CompletionStep", "ExactValues", "Exterior", "GeneralPrice", "HighUnion", "Incidences", "L14", "LineHits", "LinearSeed", "MatchingValues", "OrderFive", "Oversize", "PlaneHits", "PriceControls", "Q4Witness", "Q5Witness", "RankFree13", "ReconstructionAnchor", "ReconstructionArithmetic", "ReconstructionClasses", "ReconstructionClosure", "ReconstructionCounting", "ReconstructionGeometry", "ReconstructionIncidence", "ReconstructionModel", "ReconstructionPair", "ReconstructionPlane", "ReconstructionSaturation", "RepeatCover", "RepeatGraphScalar", "RepeatIncidence", "SeedArithmetic", "SeedBridge", "SeedBudget", "SeedSmoke", "Specials", "SplitPrice", "ThreeCases", "TwoHigh", "Witness"]
