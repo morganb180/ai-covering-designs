@@ -1,0 +1,173 @@
+\begin{thebibliography}{10}
+
+\bibitem{ball36}
+Thomas Ball.
+\newblock The covering number {$C(36,8,2)$} is 27.
+\newblock Zenodo preprint, 2026.
+\newblock 30 Nov 2026; not peer reviewed.
+
+\bibitem{ball51}
+Thomas Ball.
+\newblock The covering number {$C(51,11,2)$} is 28.
+\newblock Zenodo preprint, 2026.
+\newblock 30 Nov 2026; not peer reviewed.
+
+\bibitem{ball56}
+Thomas Ball.
+\newblock The covering number {$C(56,12,2)$} is 28.
+\newblock Zenodo preprint, 2026.
+\newblock 30 Nov 2026; not peer reviewed.
+
+\bibitem{ball41}
+Thomas Ball.
+\newblock The exact pair covering number {$C(41,9,2)$} is 27.
+\newblock Zenodo preprint, 2026.
+\newblock Also Zenodo 10.5281/zenodo.24696100 (30 Nov 2026); not peer reviewed.
+
+\bibitem{brink2026}
+Adam Brink.
+\newblock Fourteen blocks cannot cover all pairs when the point-to-block-size
+  ratio is at least 10/3.
+\newblock Zenodo, 2026.
+\newblock 23 Nov 2026; Lean 4 formalization.
+
+\bibitem{brownthree}
+Philip~Morgan Brown.
+\newblock Three cases of {F{\"u}redi}'s conjecture on fractional matchings of
+  intersecting hypergraphs.
+\newblock
+  \url{https://github.com/morganb180/ai-covering-designs/releases/tag/three-cases-furedi-v1.0},
+  2026.
+
+\bibitem{bbhms2011}
+D.~Bryant, M.~Buchanan, D.~Horsley, B.~Maenhaut, and V.~Scharaschkin.
+\newblock On the non-existence of pair covering designs with at least as many
+  points as blocks.
+\newblock {\em Combinatorica}, 31(5):507--528, 2011.
+
+\bibitem{canli2026}
+Arhan Canli.
+\newblock Covering design records from {Quantavane}.
+\newblock \url{https://github.com/arhancanli/quantavane-covering-records},
+  2026.
+\newblock Commit ad8554a (21 November 2026); CC BY 4.0.
+
+\bibitem{coveringrepository}
+The covering repository.
+\newblock \url{https://www.coveringrepository.com/}.
+\newblock Table of $(v,k,t)$ coverings with upper and lower bounds; consulted 5
+  December 2026.
+
+\bibitem{gardiner}
+Rob Gardiner.
+\newblock Numerical index of covering-number results (repository
+  \texttt{renidrag/covering}).
+\newblock \url{https://github.com/renidrag/covering}.
+\newblock Commit 26628d5f, 27 October 2026; file \texttt{RESULTS.json}; MIT
+  licence.
+
+\bibitem{ortools}
+{Google}.
+\newblock {OR-Tools} {CP-SAT} solver.
+\newblock \url{https://developers.google.com/optimization}.
+\newblock version 9.15.
+
+\bibitem{ljcr121}
+Daniel~M. Gordon.
+\newblock La {J}olla coverings repository, version 1.2.1.
+\newblock Zenodo dataset, 2026.
+\newblock Version 1.2.1, published 10 November 2026; CC BY 4.0.
+
+\bibitem{gkp1995}
+Daniel~M. Gordon, Greg Kuperberg, and Oren Patashnik.
+\newblock New constructions for covering designs.
+\newblock {\em Journal of Combinatorial Designs}, 3(4):269--284, 1995.
+\newblock arXiv:math/9502238.
+
+\bibitem{hhs2024}
+Joanne Hall, Daniel Horsley, and Douglas~R. Stinson.
+\newblock Bounds on data limits for all-to-all comparison from combinatorial
+  designs.
+\newblock {\em Des. Codes Cryptogr.}, 92(10):2863--2879, 2024.
+\newblock arXiv:2309.00213.
+
+\bibitem{horsley2017}
+Daniel Horsley.
+\newblock Generalising {F}isher's inequality to coverings and packings.
+\newblock {\em Combinatorica}, 37:673--696, 2017.
+\newblock arXiv:1409.0485.
+
+\bibitem{mills1974}
+W.~H. Mills.
+\newblock Covering problems.
+\newblock In {\em Proc.\ Fourth Southeastern Conf.\ on Combinatorics, Graph
+  Theory and Computing}, pages 563--581, Boca Raton, Florida, 1974. Florida
+  Atlantic University.
+
+\bibitem{mills1979}
+W.~H. Mills.
+\newblock Covering designs {I}: coverings by a small number of subsets.
+\newblock {\em Ars Combinatoria}, 8:199--315, 1979.
+\newblock MR 557075; Zbl 0445.05041.
+
+\bibitem{millsmullin1992}
+W.~H. Mills and R.~C. Mullin.
+\newblock Coverings and packings.
+\newblock In J.~H. Dinitz and D.~R. Stinson, editors, {\em Contemporary Design
+  Theory: A Collection of Surveys}, pages 371--399. Wiley, 1992.
+
+\bibitem{gippini2026}
+Alfonso~Gippini Requeijo.
+\newblock Links of minimum degree and exact covering numbers.
+\newblock arXiv:2610.31696, 2026.
+
+\bibitem{schonheim1964}
+J.~Sch{\"o}nheim.
+\newblock On coverings.
+\newblock {\em Pacific Journal of Mathematics}, 14:1405--1411, 1964.
+
+\bibitem{scipy}
+{SciPy developers}.
+\newblock {SciPy} (\texttt{scipy.optimize.milp}, highs backend).
+\newblock \url{https://scipy.org}.
+\newblock version 1.18.1.
+
+\bibitem{todorov1984}
+D.~T. Todorov.
+\newblock A method of constructing coverings.
+\newblock {\em Mathematical Notes}, 35:456--460, 1984.
+\newblock Translation of Mat.\ Zametki 35 (1984) 869--876; Zbl 0548.05020,
+  0564.05017.
+
+\bibitem{todorov1981}
+D.~T. Todorov.
+\newblock Some coverings derived from finite planes.
+\newblock In {\em Finite and Infinite Sets, Vol.\ II (Eger, 1981)}, volume~37
+  of {\em Colloq.\ Math.\ Soc.\ J\'anos Bolyai}, pages 697--710, 1984.
+\newblock Zbl 0565.05017; cited by Todorov (1989) as 1981.
+
+\bibitem{todorov1985a}
+D.~T. Todorov.
+\newblock On some covering designs.
+\newblock {\em J. Combin. Theory Ser. A}, 39:83--101, 1985.
+\newblock Zbl 0577.05012.
+
+\bibitem{todorov1985b}
+D.~T. Todorov.
+\newblock On the covering of pairs by 13 blocks.
+\newblock {\em C. R. Acad. Bulgare Sci.}, 38:691--694, 1985.
+\newblock Zbl 0577.05013.
+
+\bibitem{todorov1989}
+D.~T. Todorov.
+\newblock Lower bounds for coverings of pairs by large blocks.
+\newblock {\em Combinatorica}, 9(2):217--225, 1989.
+
+\bibitem{xiong2026}
+Zhiyu Xiong.
+\newblock The covering number {$C(61,11,2)$} is 39, with a max-cut improvement
+  to {H}orsley's covering bound.
+\newblock Zenodo preprint, 2026.
+\newblock 26 Nov 2026.
+
+\end{thebibliography}

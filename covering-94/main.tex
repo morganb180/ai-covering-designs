@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,hyperref}
+\hypersetup{pdfauthor={Philip Morgan Brown},pdftitle={A 302-block covering on 94 points}}
+\title{A 302-block covering on 94 points}
+\author{Philip Morgan Brown\\Independent Researcher}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit 302 distinct six-element subsets of a 94-point set whose union of covered pairs contains all 4,371 pairs. This gives the explicit upper bound $C(94,6,2)\le302$. We provide the block list and a deterministic checker. The construction improves on a 303-block design of Jan de Heer and Steve Muir. The exact covering number remains undetermined by this construction.
+\end{abstract}
+\section{Construction}
+Write $C(v,k,2)$ for the minimum number of $k$-subsets needed to cover every pair of a $v$-set. Our point set is $\{1,\ldots,94\}$. The accompanying file \texttt{C\_94\_6\_2\_302.txt} specifies one block per line. The starting design is the 303-block covering credited to Jan de Heer and Steve Muir on 11 April 2011 in the Covering Repository~\cite{repository}. According to the search record, deleting a block chosen to minimize uniquely covered pairs left four pairs uncovered. A simulated-annealing search produced the reported design, retaining 199 original blocks and replacing 103. The original seed was not recorded.
+\section{Verification}
+The included Python script checks the number and distinctness of the blocks and verifies that each contains six distinct integers in range. It inserts the unordered pairs from every block into a set and subtracts that set from the set of all pairs on the 94 points. The difference is empty: all $94\cdot93/2=4,371$ pairs occur. This proves the claimed upper bound. The verification is deterministic and independent of the search trajectory.
+\section{Attribution and availability}
+Philip Morgan Brown directed the research. Grok (xAI) assisted with computational discovery, solver development and execution. ChatGPT assisted with documentation, and Dot assisted with preparation of the publication package. The block list and verifier accompany this note. The comparison with 303 is to the cited construction; no claim of optimality or definitive priority is made.
+\begin{thebibliography}{1}
+\bibitem{repository} J. de Heer and S. Muir, 303-block covering for $(94,6,2)$, 11 April 2011, La Jolla Covering Repository, accessible through the \href{https://www.coveringrepository.com/}{Covering Repository}.
+\end{thebibliography}
+\end{document}

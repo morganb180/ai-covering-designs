@@ -1,0 +1,1 @@
+Fourteen exact finite covering numbers with verified witnesses and Lean certificates. This version incorporates the corrected Hall–Horsley–Stinson attribution for four lower bounds and explains the exact fractional obstruction from the companion paper for (73,17,2).

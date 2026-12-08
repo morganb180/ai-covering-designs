@@ -1,3 +1,7 @@
+# Historical search record
+
+The entries below record intermediate search results. The final attribution is in [the manuscript](preprint/main.pdf) and [the literature assessment](LITERATURE.md). Four lower bounds follow from Hall, Horsley and Stinson; the other ten have qualified novelty in the literature examined.
+
 # Novelty / prior-work check for the 23 cases ruled out by local_ip.py (5 Dec 2026, about 4:00-4:40 AM PT)
 
 Sources checked:
@@ -55,7 +59,7 @@ Horsley's bounds, which improve on Todorov's corollary and are what LJCR records
 - Brink's 3v >= 10k theorem only concerns 14 blocks.
 
 ## Status after round 2 (about 4:30 AM PT)
-See SUMMARY.md for the full table. 13 cases passed all three checks with no prior proof found (the fourteenth case, (48,13), was added in v5 and checked the same way, see the (48,13) paragraph below):
+See SUMMARY.md for the full table. 13 cases passed all three checks with no prior proof found at that time (the fourteenth case, (48,13), was added in v5 and checked the same way, see the (48,13) paragraph below). The 6 Dec 2026 correction at the end of this file finds that the lower bounds for (46,13), (62,17), (66,18) and (73,17) already follow from Hall–Horsley–Stinson 2024; the other ten remain, to our knowledge, new:
 (73,17) (36,10) (46,13) (52,14) (56,15) (66,18) (69,19) (80,22) (67,18) (70,15) (73,13) (62,17) (65,14), and (48,13).
 For each, a regex search of all Zenodo hit titles and descriptions for "C(v, k, 2)" found nothing, and Xiong's q-cut and Brink's theorem don't apply.
 Already known: (77,20), from Xiong's q-cut with q=5.
@@ -78,7 +82,7 @@ Bryant, Buchanan, Horsley, Maenhaut, Scharaschkin, Combinatorica 31(5) 507-528:
 - Thm 3.4 (lambda=1): (v+1)=0 mod (k-1), v(v+1)=0 mod k(k-1), v<=k^2-k-1 (+exceptions) => C>=L+1. Fails for all 15 cases.
 - Thm 4.2 (lambda=1): v=0 mod (k-1), v^2+k-1=0 mod k(k-1), v<=k^2-2k+1 => C>=L+1. Holds only for (56,15) (the paper lists it): C(56,15,2)>=16. Ours 19.
 - 'Well-known' C>=L+1 if (v-1)=0 mod (k-1) and v(v-1)=1 mod k: fails for (73,13) (=4 mod 13) and (81,21) (=12 mod 21).
-VERDICT: neither paper proves any of our 13 lower bounds (nor (91,25), (81,21)). Weaker bounds: (56,15)>=16 (BBHMS), (73,13)>=38 and (81,21)>=19 (Todorov 3.1(A)). Nothing beyond Schoenheim for the other 12. No claim downgraded.
+VERDICT: neither paper proves any of our 14 lower bounds (nor (91,25), (81,21), which are not claimed). Weaker bounds: (56,15)>=16 (BBHMS), (73,13)>=38 and (81,21)>=19 (Todorov 3.1(A)). Nothing beyond Schoenheim for the other cases among the sixteen checked. No claim downgraded.
 The earlier 'Todorov unresolved' caveat is closed for these papers. Still unread: Todorov's 1985/1984 papers, Mills' survey.
 
 
@@ -87,7 +91,28 @@ See LITERATURE.md. Mills 1979 (blocks < 14 / n <= 3k for t=2), Todorov 1981 (fin
 
 
 ## Round 4: novelty check for C(48,13,2)=19 (5 Dec 2026, free sources only)
-LJCR/Covering Repository live entry (tool/results_gap1.jsonl and live/live_t2.json): 18 <= C(48,13,2) <= 19, upper bound 'Simple construction from (49,13,2)', D. Gordon (LJCR), 04/04/2010; entry page not readable (subscriber-only). Schonheim = 15. tool/paper_check.py (Todorov 1989 Thm 2.1/3.1/4.4, BBHMS Thm 3.4/4.2, 'well-known' bound): nothing beyond 15. Brink (3v >= 10k => 15): irrelevant. Xiong Remark 2.1 (q-cut) requires v = r(k-1)+1; 47 is not divisible by 12. Ball: (41,9),(56,12),(51,11),(36,8) only. Gardiner RESULTS.json: t=2 records with k=13 are at v=52, 65, 78; none at v=48. Citing works of Todorov 1989 / 1985 (OpenAlex, Semantic Scholar): none contains a pair-covering bound at these parameters. Zenodo search (lit/zenodo_search.jsonl): no hit for C(48,13). VERDICT: no prior proof found; claim kept qualified ('to our knowledge').
+LJCR/Covering Repository live entry (tool/results_gap1.jsonl and live/live_t2.json): 18 <= C(48,13,2) <= 19, upper bound 'Simple construction from (49,13,2)', D. Gordon (LJCR), 04/04/2010; entry page not readable (subscriber-only). Schonheim = 15. tool/paper_check.py (Todorov 1989 Thm 2.1/3.1/4.4, BBHMS Thm 3.4/4.2, 'well-known' bound): nothing beyond 15. Brink (3v >= 10k => 15): irrelevant. Xiong Remark 2.1 (q-cut) requires v = r(k-1)+1; 47 is not divisible by 12. Ball: (41,9),(56,12),(51,11),(36,8) only. Gardiner RESULTS.json: t=2 records with k=13 are at v=52, 65, 78; none at v=48. Citing works of Todorov 1989 / 1985 (OpenAlex, Semantic Scholar): none contains a pair-covering bound at these parameters. Zenodo search (lit/zenodo_search.jsonl): no hit for C(48,13). VERDICT at that time: no prior proof found; claim kept qualified ('to our knowledge'). The 6 Dec 2026 correction agrees for (48,13): Hall–Horsley–Stinson 2024 gives 18, the previous repository bound.
 
 ## v5 freeze (5 Dec 2026)
 The research scope is frozen at fourteen exact values: the novelty checks above and in the paper cover exactly these fourteen (the original thirteen plus (48,13)). No further search for covering numbers was run in v5. (58,16) and (76,21) are unresolved further cases, not claimed (paper Section 6.3).
+
+## v6 (6 Dec 2026)
+No further search for covering numbers was run in v6. The two unresolved further cases are stated only as a conjecture (paper Section 6.3, Conjecture 13): we conjecture $C(58,16,2)=18$ and $C(76,21,2)=18$. The upper bounds are verified LJCR 1.2.1 designs; the matching lower bounds are not established (two-solver evidence only; the solver-free cell checks are unfinished; they are not formalized).
+
+## Novelty correction (6 Dec 2026)
+
+This note corrects the "no prior proof" wording above. It is an author-side exact-arithmetic check against published bounds, not an independent professional review. Nothing here was posted or submitted.
+
+Hall, Horsley and Stinson, Des. Codes Cryptogr. 92(10) (2024) 2863-2879 (arXiv:2309.00213), Theorem 1.5 and Lemma 3.4: k/v < F(m) implies C(v,k,2) ≥ m+1.
+
+Lower bound already implied (exact value not found previously recorded; our proof is independent):
+- (46,13): 13/46 < F(16) = (139+sqrt(1081))/608, so C ≥ 17.
+- (62,17): 17/62 < F(17) = (147+sqrt(937))/646, so C ≥ 18.
+- (66,18): 3/11 < F(17), so C ≥ 18.
+- (73,17): 17/73 < F(22) = (239+sqrt(3529))/1276, so C ≥ 23.
+
+To our knowledge the lower bound is new (best published bound we evaluated is the previous repository value): (36,10), (48,13), (52,14), (56,15), (65,14), (67,18), (69,19), (70,15), (73,13), (80,22). Horsley 2017 (Theorems 1, 11 and 14), Todorov 1989, BBHMS 2011, Mills via the HHS table, and Hall–Kelly–Tian do not reach U for these ten. HHS misses them by between about 6e-5 ((80,22)) and 3.7e-3 in F(U-1) - k/v.
+
+Other cells already mentioned here that HHS also settles: (91,25) ≥ 18 = U (the Todorov/BBHMS row "nothing beyond Schönheim" is only about those two papers); (45,12) ≥ 19; and Brink's five cells (47,14), (64,19), (67,20), (81,24), (84,25) ≥ 15. (70,21) is the Brink cell that does not already follow from HHS. Xiong's preprint is still the source we cite for the q-cut argument; HHS is the earlier refereed source for (45,12).
+
+BBHMS in tool/paper_check.py now includes k≥4, the equality/parity/perfect-square clause and the exceptions (5,3), (8,4), (9,6), (14,6) for Theorem 3.4, and the exception (4,3) for Theorem 4.2. Verdicts on the sixteen checked cells are unchanged. (56,15) still receives Theorem 4.2, giving 16.

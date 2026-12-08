@@ -40,13 +40,39 @@ for v,k,val in cases:
         if 0<=j<k-1 and j*j>=q-1 and k>=(j+1)*(q*q-q+1): ok.append((q,j))
     cand=[(q,q*(k-1)-(v-1)) for q in range(5,200) if 0<=q*(k-1)-(v-1)<k-1]
     out.append(f"T4.4: q with 0<=j<k-1: {cand}; min k needed (j+1)(q^2-q+1)="+str([(j+1)*(q*q-q+1) for q,j in cand])+f" vs k={k}; applies={ok}")
-    # BBHMS (lambda=1)
-    t34=((v+1)%(k-1)==0) and ((v*(v+1))%(k*(k-1))==0) and v<=k*k-k-1
-    t42=(v%(k-1)==0) and ((v*v+k-1)%(k*(k-1))==0) and v<=k*k-2*k+1
-    out.append(f"BBHMS T3.4 conditions: (v+1)%(k-1)={(v+1)%(k-1)}, v(v+1)%k(k-1)={(v*(v+1))%(k*(k-1))}, v<=k^2-k-1:{v<=k*k-k-1} -> applies={t34}")
-    out.append(f"BBHMS T4.2 conditions: v%(k-1)={v%(k-1)}, (v^2+k-1)%k(k-1)={(v*v+k-1)%(k*(k-1))}, v<=k^2-2k+1:{v<=k*k-2*k+1} -> applies={t42}")
+    # BBHMS (lambda=1), published hypotheses.
+    # Thm 3.4: k>=4, the two divisibility conditions, v<=k^2-k-1, and in the equality case
+    # v=k^2-k-1 the point set is even and neither k-3 nor k+1 is a perfect square;
+    # exceptions (v,k) in {(5,3),(8,4),(9,6),(14,6)}.
+    # Thm 4.2: the two divisibility conditions, v<=k^2-2k+1, exception (v,k)!=(4,3)
+    # (without it the conditions hold for (4,3) and would assert the false bound C(4,3,2)>=4).
+    # Plus the 'well-known' +1 from the introduction.
+    def _issq(x):
+        return x>=0 and isqrt(x)**2==x
+    t34_div=((v+1)%(k-1)==0) and ((v*(v+1))%(k*(k-1))==0) and v<=k*k-k-1
+    t34_eq=(v!=k*k-k-1) or (v%2==0 and not _issq(k-3) and not _issq(k+1))
+    t34_exc=(v,k) not in {(5,3),(8,4),(9,6),(14,6)}
+    t34=k>=4 and t34_div and t34_eq and t34_exc
+    t42_div=(v%(k-1)==0) and ((v*v+k-1)%(k*(k-1))==0) and v<=k*k-2*k+1
+    t42=k>=3 and t42_div and (v,k)!=(4,3)
+    out.append(f"BBHMS T3.4 conditions: k>=4:{k>=4}, (v+1)%(k-1)={(v+1)%(k-1)}, v(v+1)%k(k-1)={(v*(v+1))%(k*(k-1))}, v<=k^2-k-1:{v<=k*k-k-1}, equality/parity/square ok:{t34_eq}, not an exception:{t34_exc} -> applies={t34}")
+    out.append(f"BBHMS T4.2 conditions: k>=3:{k>=3}, v%(k-1)={v%(k-1)}, (v^2+k-1)%k(k-1)={(v*v+k-1)%(k*(k-1))}, v<=k^2-2k+1:{v<=k*k-2*k+1}, (v,k)!=(4,3):{(v,k)!=(4,3)} -> applies={t42}")
     wk=((v-1)%(k-1)==0) and ((v*(v-1))%k==1)
     out.append(f"BBHMS intro ('well-known'): (v-1)%(k-1)==0 and v(v-1)%k==1 -> applies={wk}")
     best=Lk+(1 if (t34 or t42 or wk) else 0)
     print(f"C({v},{k},2): Schoenheim L={Lk}; our value {val} (we rule out b={val-1}); best bound from the two papers' theorems: >= {best}")
     for o in out: print("    ",o)
+
+# The (4,3) exception is load-bearing: Schonheim gives L(4,3)=3 and C(4,3,2)=3, but the
+# divisibility conditions of Theorem 4.2 hold, so dropping the exception asserts C>=4.
+def _bbhms_applies(v,k):
+    def _issq(x):
+        return x>=0 and isqrt(x)**2==x
+    t34_div=((v+1)%(k-1)==0) and ((v*(v+1))%(k*(k-1))==0) and v<=k*k-k-1
+    t34_eq=(v!=k*k-k-1) or (v%2==0 and not _issq(k-3) and not _issq(k+1))
+    t34=k>=4 and t34_div and t34_eq and (v,k) not in {(5,3),(8,4),(9,6),(14,6)}
+    t42=k>=3 and (v%(k-1)==0) and ((v*v+k-1)%(k*(k-1))==0) and v<=k*k-2*k+1 and (v,k)!=(4,3)
+    wk=((v-1)%(k-1)==0) and ((v*(v-1))%k==1)
+    return t34 or t42 or wk
+assert not _bbhms_applies(4,3), "BBHMS must not assert the false bound C(4,3,2)>=4"
+assert _bbhms_applies(56,15), "Theorem 4.2 still applies to (56,15)"

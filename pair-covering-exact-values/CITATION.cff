@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this work using the metadata below."
+title: "Exact Pair-Covering Numbers via Degree Counting and Formally Verified Integer Certificates"
+authors:
+  - family-names: Brown
+    given-names: Philip Morgan
+    affiliation: Independent Researcher

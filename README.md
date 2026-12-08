@@ -1,44 +1,17 @@
-# AI-assisted covering designs
+# Covering designs and fractional matchings
 
-## Three cases of Füredi’s fractional matching conjecture
+**Philip Morgan Brown · Independent Researcher**
 
-Philip Morgan Brown, Independent Researcher, proves L(14)=7/23, L(22)=9/38 and L(32)=11/57. The [preprint](three-cases-furedi/preprint/three-cases.pdf) gives the proofs and attaining constructions. The [verification guide](three-cases-furedi/README.md) explains how to replay the rational-weight results in Lean. The manuscript gives the real-weight argument and describes the contributions of ChatGPT, Dot and Grok.
+These three preprints study how efficiently blocks can cover all pairs. The first gives a construction. The second matches explicit constructions with lower bounds for finite covering numbers. The third determines a sharp weighted bound for each of three block budgets.
 
-## C(94,6,2) ≤ 302
+| Paper | Result | Manuscript and verification |
+|---|---|---|
+| 1. A 302-block covering on 94 points | C(94,6,2) ≤ 302. All 4,371 pairs are checked directly. | [PDF](covering-94/main.pdf) · [construction and checker](covering-94/) |
+| 2. Exact Pair-Covering Numbers | Fourteen exact values. Four lower bounds follow from Hall, Horsley and Stinson. The other ten have qualified novelty in the literature examined. | [PDF](pair-covering-exact-values/preprint/main.pdf) · [certificates and Lean proofs](pair-covering-exact-values/) |
+| 3. Three Cases of Füredi’s Conjecture | L(14)=7/23, L(22)=9/38 and L(32)=11/57. The second threshold also excludes 22 blocks for Paper 2’s (73,17,2) row. | [PDF](three-cases-furedi/preprint/three-cases.pdf) · [published release](https://github.com/morganb180/ai-covering-designs/releases/tag/three-cases-furedi-v1.0) |
 
-Discovered December 4, 2026, by Philip Morgan Brown in collaboration with Grok (xAI). This 302-block design is a candidate record: the live coveringrepository.com upper bound remains 303, by Jan de Heer and Steve Muir (April 11, 2011). It has not been submitted to the Covering Repository and has not been independently verified there. Optimality is not claimed.
+## Reproduce the results
 
-The [construction](C_94_6_2_302.txt) consists of 302 distinct six-element blocks on points 1–94, covering all 4,371 unordered pairs.
+For Paper 1, run `python3 verify.py` in the repository root or the paper directory. For Paper 2, run `bash verify_all.sh --quick` in its directory; the independent Lean build and replay commands are in its [Lean README](pair-covering-exact-values/lean/CoveringC73/README.md). For Paper 3, run `bash verify.sh` in its directory. The published manuscript explains the handwritten real-weight bridge.
 
-## Attribution
-
-- Philip Morgan Brown: research direction and coordination.
-- Grok (xAI): computational discovery, solver development and execution.
-- ChatGPT (OpenAI): documentation assistance.
-- Jan de Heer and Steve Muir: original 303-block construction underlying the search.
-
-## Method
-
-The supplied research notes report deletion of a block with the fewest uniquely covered pairs, leaving four uncovered pairs, followed by Nurmela–Östergård-style simulated annealing. The successful result retained 199 original blocks and replaced 103. The original random seed was not logged, so exact replay of the search is not guaranteed. Verification of the resulting construction is deterministic.
-
-## Verification
-
-Run `python3 verify.py` from the repository root. No external dependencies are required. The verifier checks block counts, sizes, point ranges, duplicate blocks and exhaustive pair coverage.
-
-Expected output: `Blocks: 302; covered: 4371/4371; missing: 0`.
-
-Reference: https://www.coveringrepository.com/
-
-The original third-party construction and checker are not redistributed here pending license review. The search source and full research logs are not yet included.
-
-Root-level code uses the MIT License. Each research directory documents its licensing. The 302-block design was found by local search starting from the de Heer–Muir 303-block covering in the La Jolla Covering Repository (CC-BY-4.0); that source design is not redistributed here.
-
-## Fourteen exact pair-covering numbers
-
-[pair-covering-exact-values/](pair-covering-exact-values/) records fourteen exact values: C(36,10,2)=18, C(46,13,2)=17, C(48,13,2)=19, C(52,14,2)=19, C(56,15,2)=19, C(62,17,2)=18, C(65,14,2)=28, C(66,18,2)=18, C(67,18,2)=19, C(69,19,2)=18, C(70,15,2)=28, C(73,13,2)=39, C(73,17,2)=23, and C(80,22,2)=18.
-
-This is a draft and has not been peer reviewed, and it has not been submitted or posted. To our knowledge, no prior proof of any of these fourteen values exists. The method generalizes Thomas Ball's degree-counting argument for C(41,9,2)=27, with integer certificates checked in Lean 4. Todorov (Combinatorica 1989) and Bryant et al. (Combinatorica 2011) have been read in full; neither proves these bounds. Cases already settled by Adam Brink (Zenodo 10.5281/zenodo.24484544), Thomas Ball (Zenodo 10.5281/zenodo.24697581), or Zhiyu Xiong (Zenodo 10.5281/zenodo.24550537) are not claimed. C(58,16,2)=18 and C(76,21,2)=18 remain unresolved further cases and are not among the fourteen.
-
-[lean/CoveringC73/](pair-covering-exact-values/lean/CoveringC73/) machine-checks all fourteen values. The recorded axioms are `propext`, `Classical.choice`, and `Quot.sound`. The project does not use `native_decide`.
-
-Code in the folder is MIT; text and data are CC BY 4.0 ([LICENSE](pair-covering-exact-values/LICENSE)). Reproduce with `bash pair-covering-exact-values/verify_all.sh --quick` and `bash pair-covering-exact-values/run_all_checks.sh`. The folder [README](pair-covering-exact-values/README.md) and the preprint give the sources and the remaining commands.
+Each paper includes citation metadata, provenance and license notices. The first construction builds on the de Heer–Muir design. Paper 2 credits the contributors of the attaining coverings individually. The manuscripts describe the AI assistance used for each project.

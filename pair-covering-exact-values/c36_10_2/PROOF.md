@@ -1,5 +1,5 @@
 # C(36,10,2) = 18: 17 blocks are impossible
-Status: candidate new exact value (live coveringrepository.com 5 Dec 2026: 17 <= C <= 18, LB from Horsley; no prior proof found, see ../NOVELTY.md).
+Status: exact value proved here (live coveringrepository.com 5 Dec 2026: 17 <= C <= 18, LB from Horsley). To our knowledge the lower bound 18 is new: Hall–Horsley–Stinson 2024 gives 17, equal to the previous repository bound (see ../NOVELTY.md).
 Nothing submitted, posted or sent.
 Upper bound 18: double an 18-block (18,5,2) covering (LJCR: "Multiple of (18,5,2) covering"; C(18,5,2)=18 is classical).
 `witness18_doubled.txt` was rebuilt here by `find_18_5_2.py` and covers all 630 pairs.
